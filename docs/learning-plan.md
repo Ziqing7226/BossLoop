@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | 1 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 58,958 | `repos-100/academic-research-skills` | 第 1 轮 | 已吸收 → v0.9.4：七类科研失效模式完整性扫描，改写为 [skills/research-integrity.md](../skills/research-integrity.md) 并由测试工程师引用 |
 | 2 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 58,845 | `repos-100/scientific-agent-skills` | 第 2 轮 | 已吸收 → v0.9.5：动手前设计纪律（对象区分、指名对手、伪重复禁令、功效诚实），改写为 [skills/experiment-design.md](../skills/experiment-design.md) 并由算法工程师引用 |
-| 3 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 13,822 | `repos-100/Supervisor-Skills` | 第 3 轮 | 待学 |
+| 3 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 13,822 | `repos-100/Supervisor-Skills` | 第 3 轮 | 已吸收 → v0.9.6：承诺前评估纪律（致命缺陷审计先于打分、五维价值检验、被否证前提禁令、三档裁决），改写为 [skills/idea-evaluation.md](../skills/idea-evaluation.md) 并由总工程师引用 |
 | 4 | [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury) | 1,242 | `repos-100/paperjury` | 第 4 轮 | 待学 |
 | 5 | [fcakyon/labrat](https://github.com/fcakyon/labrat) | 492 | `repos-100/labrat` | 第 5 轮 | 待学 |
 | 6 | [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills) | 482 | `repos-100/agent-research-skills` | 第 6 轮 | 待学 |

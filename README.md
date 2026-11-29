@@ -4,7 +4,7 @@
 
 **An AI team that keeps iterating on long-horizon tasks — verifying every round, resuming after every interrupt, reporting to you.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.5-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.6-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -73,9 +73,12 @@ The Research Iteration Loop distills lessons from these research-agent systems �
 - [leanprover/skills](https://github.com/leanprover/skills) & [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills) — machine-checked math proofs: the one-step-at-a-time proving discipline and the axiom doctrine (a proof counts only with zero sorries and standard axioms only) behind the math-proof skill
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) — the seven-mode research failure-mode sweep behind the research-integrity skill: research failures look like competent work, so each mode is ruled out explicitly
 - [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) — the pre-data design discipline behind the experiment-design skill: distinct objects, named rivals, replication at the randomization level, and an honestly powered comparison
+- [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) — the pre-commitment evaluation discipline behind the idea-evaluation skill: the fatal-flaws audit before any scoring, the five-dimension value test, and the rule that a data-beaten core mechanism is a refuted premise, never "a few more runs away from holding"
 
 The ScientistTwo paper's own Limitations section notes that the system "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs" — a reminder to hold moderate expectations of autonomous research loops, bossloop included.
 
 ## License & citation
 
 Docs: CC BY 4.0 (root `LICENSE`), attribution required; code: Apache-2.0 (`implementations/*/LICENSE-Apache-2.0`). See [CITATION.cff](CITATION.cff).
+
+Exception: `skills/idea-evaluation.md` is distilled from [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) and is distributed under CC BY-NC-SA 4.0 (non-commercial use, share-alike) — it is excluded from the license above.
