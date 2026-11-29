@@ -1,5 +1,5 @@
 /* zcode-workflow
-description: 鲁棒工程循环（v0.9.2）：把一句开发要求变成经过冷启动对抗验证的实现。总工只有三类出场：入账一次（编排器机械切句落盘需求台账骨架，总工补内涵解读/落点契约/建议句采纳/歧义判定/继承机制清单并承诺轮数）、按需裁决（危险操作/跳过/停点/打断/FromBoss 需求变更登记与随附剩余轮重排）、收官简报一次；任务卡与账本由编排器从台账机械拼装（单卡倾泻默认、单交付物默认 1 轮）；调研按需（总工判熟生度）。每轮开发+文档单笔提交 → 冷启动检查者门禁（自由看首步先行——好看吗/物理可能吗/像不像，再逐断言验证；六轴三束；断言两问；感知证据眼判；检查者从台账与 profile 出题 Agents/gate.py 并自测、编排器机械重跑进门禁，含必败金丝雀；验证记录按断言落盘）→ 先复现再返修（默认最小 diff，误诊须证据反驳；初级预算用尽升级高级工程师一次交付；未解经总工跳过裁决记账并在最终简报披露）→ amend 并入本轮提交；门禁全绿或经跳过裁决后才推送工作提交（打断邮件提交不受此限）；约定 remote 默认 GitCoffer，append-only 永不 force；账本机械行断点续跑；破坏性操作申报-裁决-执行三段核验、绝不转交用户；回复确认制（每轮首轮冷启动、此后确认回复与修复增量）；模型分档 tiered/uniform（档位是建议默认，每个角色接什么模型由部署者决定）。
+description: 鲁棒工程循环（v0.9.3）：把一句开发要求变成经过冷启动对抗验证的实现。总工只有三类出场：入账一次（编排器机械切句落盘需求台账骨架，总工补内涵解读/落点契约/建议句采纳/歧义判定/继承机制清单并承诺轮数）、按需裁决（危险操作/跳过/停点/打断/FromBoss 需求变更登记与随附剩余轮重排）、收官简报一次；任务卡与账本由编排器从台账机械拼装（单卡倾泻默认、单交付物默认 1 轮）；调研按需（总工判熟生度）。每轮开发+文档单笔提交 → 冷启动检查者门禁（自由看首步先行——好看吗/物理可能吗/像不像，再逐断言验证；六轴三束；断言两问；感知证据眼判；检查者从台账与 profile 出题 Agents/gate.py 并自测、编排器机械重跑进门禁，含必败金丝雀；验证记录按断言落盘）→ 先复现再返修（默认最小 diff，误诊须证据反驳；初级预算用尽升级高级工程师一次交付；未解经总工跳过裁决记账并在最终简报披露）→ amend 并入本轮提交；门禁全绿或经跳过裁决后才推送工作提交（打断邮件提交不受此限）；约定 remote 默认 GitCoffer，append-only 永不 force；账本机械行断点续跑；破坏性操作申报-裁决-执行三段核验、绝不转交用户；回复确认制（每轮首轮冷启动、此后确认回复与修复增量）；脚手架（Agents/LoopMail 内务）落 bossloop 分支工作树、主分支只收工作提交与交付物；模型分档 tiered/uniform（档位是建议默认，每个角色接什么模型由部署者决定）。
 args:
   requirement:
     type: string
@@ -298,7 +298,8 @@ if (requirement === "") {
 if (typeof args.remote === "undefined" && remoteDefault.length === 0) log("提示：remote 参数缺失（疑似续跑丢参）——脚本缺省未烤入，本轮无推送目标约定，请核对启动配置");
 const profile = typeof args.profile === "string" ? args.profile : "";
 const focus = typeof args.focus === "string" ? args.focus : "";
-const PROFILE_LINE = profile ? "\n项目约束（强制，覆盖默认）：" + profile : "";
+let scaffoldNote = "";
+let PROFILE_LINE = profile ? "\n项目约束（强制，覆盖默认）：" + profile : "";
 
 /** 模型分档：tiered = 强弱分档（常量在文件头部部署烤入区；本参考实现 GLM-5.3 / GLM-5.3-Flash）；uniform = 全随会话模型。模型名只在 tiered 时以字符串传入——uniform 下整个脚本不出现任何模型声明，任何套餐都能直接启动（实测：裸 model() 声明会在非参考套餐上启动失败） */
 const tiered = String(args.models ?? "tiered").toLowerCase() !== "uniform";
@@ -407,8 +408,46 @@ if (repoRoot === "") {
     }
   }
 }
+const SCAFFOLD_BRANCH = "bossloop"; // 脚手架分板（老板 2026-11-29 指令，硬性）：Agents/ 与 LoopMail/ 的一切内务——台账、需求台账、映射表、检查/验证设施、印戳、邮件、调研报告——落 bossloop 分支的独立工作树，其提交只进 bossloop 分支；主分支历史只收工作提交与交付物
+const SCAFFOLD_WT = repoRoot !== "" ? repoRoot.replace(/[\\/]+$/, "") + "-bossloop" : "";
+const scaffoldActive = repoRoot !== "";
+const inScaffold = (p: string): boolean => p.indexOf("Agents/") === 0 || p.indexOf("LoopMail/") === 0;
+const SG = (gitArgs: string[], timeoutMs = 120000): Promise<WorldRunResult> =>
+  scaffoldActive ? world.run("git", ["-C", SCAFFOLD_WT, ...gitArgs], { timeoutMs }) : G(gitArgs, timeoutMs);
+const SHEAD = async (): Promise<string> => {
+  if (!scaffoldActive) return "";
+  try { const h = await world.run("git", ["-C", SCAFFOLD_WT, "rev-parse", "HEAD"], { timeoutMs: 60000 }); return (h.stdout || "").trim(); } catch { return ""; }
+};
+{
+  if (scaffoldActive) {
+    try {
+      const wl = await world.run("git", ["-C", repoRoot, "worktree", "list"], { timeoutMs: 60000 });
+      if (!(wl.stdout || "").includes(SCAFFOLD_WT)) {
+        const w1 = await world.run("git", ["-C", repoRoot, "worktree", "add", SCAFFOLD_WT, "-b", SCAFFOLD_BRANCH], { timeoutMs: 120000 });
+        if (w1.exitCode !== 0) {
+          const w2 = await world.run("git", ["-C", repoRoot, "worktree", "add", SCAFFOLD_WT, SCAFFOLD_BRANCH], { timeoutMs: 120000 });
+          if (w2.exitCode !== 0) log("脚手架分板：bossloop 工作树创建失败（-b 与既有分支两种形态都未过）——如实记录");
+          else log("脚手架分板：bossloop 工作树挂载既有分支（" + SCAFFOLD_WT + "）");
+        } else log("脚手架分板：bossloop 工作树就绪（" + SCAFFOLD_WT + "）");
+      } else log("脚手架分板：bossloop 工作树已在（" + SCAFFOLD_WT + "）");
+    } catch { log("脚手架分板：工作树探测未运行（git 不可用）——如实记录"); }
+  }
+}
+scaffoldNote = scaffoldActive ? "\n【脚手架分板（硬性）】Agents/ 与 LoopMail/ 的一切文件——读写与 git 提交——一律在脚手架工作树 " + SCAFFOLD_WT + " 内进行（git -C \"" + SCAFFOLD_WT + "\" add/commit，提交只进 bossloop 分支）；主工作树只收工作文件提交（协议/实现、README、CITATION、skills 等交付物）——脚手架文件绝不写进主工作树、绝不提交进主分支。" : "";
+PROFILE_LINE += scaffoldNote;
 /** 世界读取层贯通（家族审计 #18）：files.* 按运行根解析——直帧优先（运行根=仓库根时的可靠形态，实测缺陷 2 教训 3），空/失败回落仓库根帧，再回落 git show HEAD:<路径> 第三帧；三帧皆空按原语义返回空串 */
 const readRepo = async (p: string): Promise<string> => {
+  if (scaffoldActive && inScaffold(p)) {
+    try {
+      const r = await world.run("node", ["-e", "const fs=require('fs');try{process.stdout.write(fs.readFileSync(process.argv[1],'utf8'))}catch(e){}", SCAFFOLD_WT + "/" + p], { timeoutMs: 60000, output: { tail: 16777216 } });
+      if ((r.stdout || "") !== "") return r.stdout;
+    } catch { /* 回落 git show 帧 */ }
+    try {
+      const g = await world.run("git", ["-C", SCAFFOLD_WT, "show", "HEAD:" + p], { timeoutMs: 60000, output: { tail: 1048576 } });
+      if ((g.stdout || "") !== "") return g.stdout;
+    } catch { /* 空语义 */ }
+    return "";
+  }
   try {
     const d = await files.read(p);
     if (d !== "") return d;
@@ -431,6 +470,7 @@ const readRepo = async (p: string): Promise<string> => {
   return "";
 };
 const globRepo = async (p: string): Promise<string[]> => {
+  if (scaffoldActive && inScaffold(p)) return await files.glob(SCAFFOLD_WT + "/" + p).catch((): string[] => []);
   const dG = await files.glob(p).catch((): string[] => []);
   if (dG.length > 0) return dG;
   if (repoRoot !== "") return await files.glob(repoRoot + "/" + p).catch((): string[] => []);
@@ -484,6 +524,7 @@ if (legacyLayout) log("检测到 LoopMail 之前的布局：开工前先整体�
 
 if (repoRoot !== "") repoDiscipline = "\n【仓库根纪律】本会话的工作目录未必是仓库根：开发仓库根是 " + repoRoot + "。git 命令一律写成 git -C \"" + repoRoot + "\" <子命令>（add/commit/log/reflog/status 全部如此）；读写仓库内文件一律用绝对路径（" + repoRoot + "/ 前缀）；绝不读写工作目录下的同名散落副本；不确定时先 git -C \"" + repoRoot + "\" status 核实。";
 const GC = repoRoot !== "" ? "git -C \"" + repoRoot + "\"" : "git"; // 问句文本层 git 贯通（家族审计 #16）：廉价档执行者跟最近最具体的指令——问句层的 git 链必须自带 -C（系统面由 persona 纪律覆盖）
+const SGC = scaffoldActive ? "git -C \"" + SCAFFOLD_WT + "\"" : GC; // 问句文本层脚手架 git 链（bossloop 分支工作树）
 let chief = agent("总工程师", persona(CHIEF_ZH + PROFILE_LINE, STRONG)); // 常驻实例（v0.6.9 老板方案）：全程唯一、固定名，面板可点击观察——每轮规划以账本为唯一依据（人设反锚定条款），检查点是账本不是任何人的会话记忆，跨运行=新运行=新实例；repoDiscipline 此时已填充，persona 带全纪律
 /** 编排器统一 git 入口：显式 -C 仓库根——工作区根≠仓库根时不再静默失效（实测缺陷） */
 const G = (gitArgs: string[], timeoutMs = 120000): Promise<WorldRunResult> =>
@@ -575,7 +616,7 @@ const mailPrecheck = async (mailHead: string, fullBriefChecks: boolean, gateRed:
 // 机械入账骨架（A1，老板 2026-11-22 批准）：编排器机械切句并落盘台账骨架/LoopMail 头注/账本头——总工只补五处判断，绝不重述机械内容（node argv 写盘：内容走参数不经 shell 转义）
 const writeFileMech = async (p: string, content: string): Promise<boolean> => {
   try {
-    const r = await world.run("node", ["-e", "const fs=require('fs');const path=require('path');fs.mkdirSync(path.dirname(process.argv[1]),{recursive:true});fs.writeFileSync(process.argv[1], process.argv[2], 'utf8');", repoRoot !== "" ? repoRoot + "/" + p : p, content], { timeoutMs: 60000 });
+    const r = await world.run("node", ["-e", "const fs=require('fs');const path=require('path');fs.mkdirSync(path.dirname(process.argv[1]),{recursive:true});fs.writeFileSync(process.argv[1], process.argv[2], 'utf8');", inScaffold(p) ? SCAFFOLD_WT + "/" + p : (repoRoot !== "" ? repoRoot + "/" + p : p), content], { timeoutMs: 60000 });
     if (r.exitCode !== 0) { log("机械落盘失败：" + p + "（退出码 " + r.exitCode + "）——如实记录"); return false; }
     return true;
   } catch {
@@ -624,8 +665,8 @@ if (!legacyLayout) { // 旧布局先迁移（commit0 ask 迁移分支＋迁移�
     if (await writeFileMech("Agents/ledger.md", ledHdr)) mechWritten.push("Agents/ledger.md");
   }
   if (mechWritten.length > 0) {
-    await G(["add", "--", ...mechWritten], 60000);
-    const cm = await G(["commit", "-m", "编排器机械入账：要求台账骨架+LoopMail 头注+账本头"], 60000);
+    await SG(["add", "--", ...mechWritten], 60000);
+    const cm = await SG(["commit", "-m", "编排器机械入账：要求台账骨架+LoopMail 头注+账本头（bossloop 分支）"], 60000);
     log("机械入账骨架：" + mechWritten.join("、") + (cm.exitCode === 0 ? "（已提交）" : "（提交退出码 " + cm.exitCode + "——如实记录）"));
   }
 }
@@ -647,10 +688,10 @@ const commit0 = await chief.ask<Commitment>(
   "老板的开发要求（原话逐字" + (mechSkeletonWritten ? "；编排器已机械切分并落盘 Agents/requirements.md 骨架——" + mechSentCount + " 句已编号 R1..R" + mechSentCount : "；续跑/迁移路径——台账已在档，本轮未重建骨架") + "）：" + requirement + "\n" + (focus ? "老板本次关注点（已并入切分）：" + focus + "\n" : "") +
   (repoRoot ? "当前仓库根：" + repoRoot + "（git 命令一律 git -C \"" + repoRoot + "\"，仓库内文件读写用绝对路径）。\n" : "") +
   (repoWarn !== "" ? "【环境警告】" + repoWarn + "——本轮照常推进，推送/提交核验可能不可用；在账本记明。\n" : "") +
-  (legacyLayout ? "【迁移】检测到旧版布局：把工作文件归位到新布局（目标位置已是新布局的项跳过）：docs/workflow/ 下的 ledger.md、requirements.md、requirement_map.md 若存在则 git mv 进 Agents/（同名归位）；仓库根的 selfcheck.py 若存在则 git mv 进 Agents/gate.py（更名归位；内容不符 gate.py 契约由检查者首轮改造），docs/boss_directives.md→LoopMail/FromBoss.md、docs/brief.md→LoopMail/ToBoss.md（git mv）；final_brief.md 历史简报并入 ToBoss 邮件表述后本体迁 Agents/；FromBoss.md/ToBoss.md 头注缺失时补一行 LoopMail 协议头注，" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit 后再续跑。迁移后若 Agents/requirements.md 不是五节骨架（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制），把它重建为此骨架（原话逐字切句编号 Rn），随后五处判断照旧；无旧账本可迁时创建 Agents/ledger.md 一行头（# 工程账本（Agents/ledger.md = 历史正本）＋权威分工行），机械记账才能续写。\n" : "") +
+  (legacyLayout ? "【迁移】检测到旧版布局（脚手架分板：Agents/ 与 LoopMail/ 的归位目标是脚手架工作树 " + SCAFFOLD_WT + "——文件复制到该处并在该工作树用 " + SGC + " 提交，主工作树的原件删除后 " + GC + " 提交）：把工作文件归位到新布局（目标位置已是新布局的项跳过）：docs/workflow/ 下的 ledger.md、requirements.md、requirement_map.md 若存在则 git mv 进 Agents/（同名归位）；仓库根的 selfcheck.py 若存在则 git mv 进 Agents/gate.py（更名归位；内容不符 gate.py 契约由检查者首轮改造），docs/boss_directives.md→LoopMail/FromBoss.md、docs/brief.md→LoopMail/ToBoss.md（git mv）；final_brief.md 历史简报并入 ToBoss 邮件表述后本体迁 Agents/；FromBoss.md/ToBoss.md 头注缺失时补一行 LoopMail 协议头注，" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit 后再续跑。迁移后若 Agents/requirements.md 不是五节骨架（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制），把它重建为此骨架（原话逐字切句编号 Rn），随后五处判断照旧；无旧账本可迁时创建 Agents/ledger.md 一行头（# 工程账本（Agents/ledger.md = 历史正本）＋权威分工行），机械记账才能续写。\n" : "") +
   (ledger ? "已有账本（续跑依据）：\n" + (ledger.length > 6000 ? ledger.slice(0, 1600) + "\n……（中间省略）……\n" + ledger.slice(-3200) : ledger) + "\n若显示本要求已完成 N 轮，resumeFrom = N（从第 N+1 轮续跑，不重做）；否则 0。\n" : "无账本：resumeFrom = 0。\n") +
   (mechSkeletonWritten ? "Agents/requirements.md 骨架（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制五节）与 LoopMail 两文件头注、账本头已由编排器机械落盘并提交——你绝不重写骨架、不写任何开局邮件、不写产物规格表节（命令可判面由检查者从 Rn 原句与 profile 派生，它出题它验证）。" : "台账已在档（续跑/迁移）——绝不重写既有台账、不写任何开局邮件、不另设产物规格表节（命令可判面由检查者从 Rn 原句与 profile 派生）。") + "Agents/scout_report.md 已在档时先读它（学习条目与真新颖处掂量进你的判断与承诺）。先实时读 LoopMail/FromBoss.md（HTML 注释是协议头注、不是老板的话）：老板指令逐条并入台账（同一 Rn 序列续编）。\n" +
-  "你的五处入账判断（写进 Agents/requirements.md：判断①-④写「要求与验收标准」节——其中老板原话点名其亲自拥有或编辑的文件逐一登记进「老板所有文件」节、判断⑤写「继承机制」节；骨架判断若已补齐则只核对缺漏、绝不重写既有内容，完成后一笔提交 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit）：①每条 Rn 下补一行内涵解释（对老板原话得出一个自洽的理解方向、正确把握主旨；定不准的绝不臆断——原句旁标注「不确定」，工程师在开发、测试中可能就理解了；逐字保真不等于语义保真：照抄字面而理解错，是最危险的失败）；②落点契约——每个交付物落在哪个按功能命名的目录（轮次号/日期/阶段号绝不进老板可见目录名；探针、中间数据、调试输出一律 Agents/），并把老板原话点名其亲自拥有或编辑的文件逐一补进「老板所有文件」节；③建议句采纳状态" + (mechSugAsk !== "" ? "（编排器机械标记的疑似建议句，逐条确认采纳与否，拿不准建议还是指令时按指令处理）：\n" + mechSugAsk : "（无疑似建议句则省）") + "；④歧义判定——原话存在改变范围的歧义时填 blocked.question（唯一开工前提问；矛盾要求、不可行要求同属开工前阻塞项），否则照常开工；⑤继承机制清单——迭代型任务（交付物扩展或重新渲染本仓库已有产物）时列出交付物依赖的继承机制（本仓库自有代码或数据中、交付物行为所依赖的机制，不含第三方库），每项一行写进「继承机制」节：机制名｜出处（提交短哈希或脚本文件名）｜已裁决（引 Rn）／未裁决／无需裁决｜一句白话；全新任务写「无」。\n" +
+  "你的五处入账判断（写进 Agents/requirements.md：判断①-④写「要求与验收标准」节——其中老板原话点名其亲自拥有或编辑的文件逐一登记进「老板所有文件」节、判断⑤写「继承机制」节；骨架判断若已补齐则只核对缺漏、绝不重写既有内容，完成后一笔提交 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit）：①每条 Rn 下补一行内涵解释（对老板原话得出一个自洽的理解方向、正确把握主旨；定不准的绝不臆断——原句旁标注「不确定」，工程师在开发、测试中可能就理解了；逐字保真不等于语义保真：照抄字面而理解错，是最危险的失败）；②落点契约——每个交付物落在哪个按功能命名的目录（轮次号/日期/阶段号绝不进老板可见目录名；探针、中间数据、调试输出一律 Agents/），并把老板原话点名其亲自拥有或编辑的文件逐一补进「老板所有文件」节；③建议句采纳状态" + (mechSugAsk !== "" ? "（编排器机械标记的疑似建议句，逐条确认采纳与否，拿不准建议还是指令时按指令处理）：\n" + mechSugAsk : "（无疑似建议句则省）") + "；④歧义判定——原话存在改变范围的歧义时填 blocked.question（唯一开工前提问；矛盾要求、不可行要求同属开工前阻塞项），否则照常开工；⑤继承机制清单——迭代型任务（交付物扩展或重新渲染本仓库已有产物）时列出交付物依赖的继承机制（本仓库自有代码或数据中、交付物行为所依赖的机制，不含第三方库），每项一行写进「继承机制」节：机制名｜出处（提交短哈希或脚本文件名）｜已裁决（引 Rn）／未裁决／无需裁决｜一句白话；全新任务写「无」。\n" +
   "同时返回 Commitment：roundsTotal（最少轮数：一轮能闭环承诺 1，绝不硬拆；单交付物任务默认 1 轮〔倾泻优先——卡面=老板原话逐字内嵌＋一句倾泻指令，由编排器机械拼装；拆分须举证一发必然给不出〕）与 roundsOutline（每轮一句话范围，理由逐轮写明）；resumeFrom；scoutNeeded/scoutReason（常规工程域你有扎实先验的填 false；生疏域、resemblance 类〔产物须像真实世界对象〕、老板原话点名要参考填 true）；blocked。承诺后立即开工——绝不为「等老板过目」停机。" + CHIEF_BLOCK_NOTE,
 );
 let fbRegisteredLen = 0; // FromBoss 明文已登记长度（需求变更登记按新增段触发，绝不重复登记）
@@ -673,7 +714,7 @@ if (legacyLayout) {
   } catch {
     migratedLedger = "";
   }
-  if (migratedLedger === "") await chief.ask<string>("迁移复核未通过：Agents/ledger.md 读取为空——旧布局迁移（git mv 归位）可能未完成或未提交。请补全迁移并 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话；确无账本可迁的如实说明。");
+  if (migratedLedger === "") await chief.ask<string>("迁移复核未通过：Agents/ledger.md 读取为空——旧布局迁移（git mv 归位）可能未完成或未提交。请补全迁移并 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话；确无账本可迁的如实说明。");
   try {
     migratedLedger = await readRepo("Agents/ledger.md");
   } catch {
@@ -703,8 +744,9 @@ let inheritedMailTail = "";
   }
   log(inheritedMailTail !== "" ? "继承机制呈报（随承诺邮件——仅首跑登记时到达）：" + inheritedMailTail : "继承机制呈报：台账无未裁决/无需裁决项（或台账不可读）——承诺邮件不追加");
 }
+const blockedReal = commit0.blocked && ((commit0.blocked.reason || "") !== "" || (commit0.blocked.question || "") !== ""); // 空 blocked 对象＝未阻塞（实测 v0.9.2 首跑：总工返回空对象曾误触发打断）
 // 承诺邮件（一行式，编排器机械登记——老板 2026-11-22 裁定：删叙事开局简报后保留一封一行承诺邮件，长任务中途老板随时可看到承诺；零模型 token，绝不重述台账内容）
-if (!commit0.blocked) {
+if (!blockedReal) {
   let tb0 = "";
   try { tb0 = await readRepo("LoopMail/ToBoss.md"); } catch { tb0 = ""; }
   if (tb0.replace(/<!--[\s\S]*?-->/g, "").trim() === "") { // 仅当 ToBoss 尚无任何邮件（续跑已有邮件绝不重复登记）
@@ -713,16 +755,16 @@ if (!commit0.blocked) {
     const cIdxM = tb0.indexOf("-->");
     const insertAtM = cIdxM >= 0 ? tb0.indexOf("\n", cIdxM) + 1 : 0;
     await writeFileMech("LoopMail/ToBoss.md", tb0.slice(0, insertAtM) + "\n" + mailLine + tb0.slice(insertAtM));
-    await G(["add", "--", "LoopMail/ToBoss.md"], 60000);
-    const cmMail = await G(["commit", "-m", "编排器机械登记：一行式承诺邮件"], 60000);
+    await SG(["add", "--", "LoopMail/ToBoss.md"], 60000);
+    const cmMail = await SG(["commit", "-m", "编排器机械登记：一行式承诺邮件（bossloop 分支）"], 60000);
     log("承诺邮件（一行式）已机械登记入 ToBoss 顶部" + (cmMail.exitCode === 0 ? "" : "（提交退出码 " + cmMail.exitCode + "——如实记录）"));
     try { toBossLen0 = (await readRepo("LoopMail/ToBoss.md")).length; checkedMailLen = toBossLen0; } catch { /* 基线照旧 */ } // 机械登记文本不进邮件预检窗口（与机械头注同待遇）
   }
 }
-if (commit0.blocked) {
+if (blockedReal) {
   phase("总工程师·重大问题打断");
   const ir = await chief.ask<string>(
-    "已按 blocked 打断。补全 LoopMail/ToBoss.md 头部的打断加急邮件（问题、已完成轮次与产物、需要老板决策的问题、建议选项）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话摘要供老板速览。",
+    "已按 blocked 打断。补全 LoopMail/ToBoss.md 头部的打断加急邮件（问题、已完成轮次与产物、需要老板决策的问题、建议选项）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话摘要供老板速览。",
   );
   {
     let headPre0 = "";
@@ -732,7 +774,7 @@ if (commit0.blocked) {
     if (winPre0.trim() !== "") {
       const vPre0 = await mailPrecheck(winPre0, false, true); // fullBriefChecks=false：打断邮件无要求对账；gateRed=true：此时尚无任何门禁结论
       if (vPre0.length > 0) {
-        await chief.ask<string>("启动打断邮件机械预检未过（一次性修订，修完落盘提交，绝不循环重写）：\n" + vPre0.join("\n") + "\n按 ToBoss 写作纪律修订 LoopMail/ToBoss.md 头部打断邮件，" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话摘要。");
+        await chief.ask<string>("启动打断邮件机械预检未过（一次性修订，修完落盘提交，绝不循环重写）：\n" + vPre0.join("\n") + "\n按 ToBoss 写作纪律修订 LoopMail/ToBoss.md 头部打断邮件，" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话摘要。");
         let recheckPre0 = "";
         try { recheckPre0 = await readRepo("LoopMail/ToBoss.md"); } catch { recheckPre0 = ""; }
         if (recheckPre0 === "") {
@@ -746,7 +788,7 @@ if (commit0.blocked) {
     }
   }
   await artifact.markdown("interrupt", "# 中断报告\n\n" + ir + "\n\n---\n待老板决策后，携带补充说明重跑本工作流（账本已记录断点）。\n", { title: "中断报告（投递副本）", description: "正本：LoopMail/ToBoss.md 加急邮件；重大问题，等待老板决策" });
-  return { conclusion: "已打断：" + commit0.blocked.reason, question: commit0.blocked.question, rounds_completed: 0, next_action: "老板决策后重跑（从账本续跑）" };
+  return { conclusion: "已打断：" + (commit0.blocked?.reason || ""), question: commit0.blocked?.question, rounds_completed: 0, next_action: "老板决策后重跑（从账本续跑）" };
 }
 log("总轮数承诺：" + roundsTotal + " 轮；规划：" + String(commit0.roundsOutline || "").replace(/\n/g, "；"));
 // 运行参数机械入账（A1）：承诺结果零模型 token 入账本（续跑时已有则跳过）
@@ -754,8 +796,8 @@ try {
   const lprev = await readRepo("Agents/ledger.md");
   if (lprev !== "" && !lprev.includes("## 运行参数")) {
     await writeFileMech("Agents/ledger.md", lprev + "\n## 运行参数（第 0 步承诺，编排器机械登记）\n\n- roundsTotal = " + roundsTotal + "\n- roundsOutline：\n" + String(commit0.roundsOutline || "").split("\n").map((s) => "  - " + s).join("\n") + "\n- resumeFrom = " + Math.round(commit0.resumeFrom) + "\n- scoutNeeded = " + commit0.scoutNeeded + (commit0.scoutReason ? "（" + String(commit0.scoutReason).slice(0, 160) + "）" : "") + "\n");
-    await G(["add", "--", "Agents/ledger.md"], 60000);
-    const lcP = await G(["commit", "-m", "编排器机械记账：运行参数入账本"], 60000);
+    await SG(["add", "--", "Agents/ledger.md"], 60000);
+    const lcP = await SG(["commit", "-m", "编排器机械记账：运行参数入账本（bossloop 分支）"], 60000);
     if (lcP.exitCode !== 0) log("运行参数机械提交退出码 " + lcP.exitCode + "——如实记录");
   }
 } catch {
@@ -822,7 +864,7 @@ const checkIntake = async (): Promise<void> => {
 await checkIntake();
 if (intakeMissing.length > 0) {
   await chief.ask<string>(
-    "入账完整性核查未通过：" + intakeMissing.join("；") + "。请补全并 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit（节标题固定为「逐句清点」「要求与验收标准」「待答问题」「老板所有文件」「继承机制」；本轮补记的节或行须标注「（补记）」），返回一句话。",
+    "入账完整性核查未通过：" + intakeMissing.join("；") + "。请补全并 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit（节标题固定为「逐句清点」「要求与验收标准」「待答问题」「老板所有文件」「继承机制」；本轮补记的节或行须标注「（补记）」），返回一句话。",
   );
   await checkIntake();
   log(intakeMissing.length === 0 ? "入账完整性：补齐后通过" : "入账完整性仍缺：" + intakeMissing.join("；") + "——如实记录并继续");
@@ -954,7 +996,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
         if (fbPlain.length > fbRegisteredLen && fbPlain.slice(fbRegisteredLen).trim() !== "") {
           phase("总工程师·需求变更登记");
           const regN = await chief.ask<BossChangeReg>(
-            "运行中老板指令到达（LoopMail/FromBoss.md 新增段，HTML 注释已剥离）：\n" + fbPlain.slice(fbRegisteredLen).slice(0, 2000) + "\n把其中需求变更句登记进 Agents/requirements.md：续编 Rn（逐字原句＋内涵解读＋落点契约＋建议采纳＋歧义判定，同一 Rn 序列；与既有要求冲突时以老板最新指令为准并如实标注）；纯运行指挥句（不改交付范围与验收）不登记。完成后一笔提交 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit。返回 JSON：registered=登记了哪些 Rn（无需求变更句返回「无需求变更」）；若剩余轮次装不下新要求（需加轮或改写剩余各轮范围），同时给 replan={roundsTotal, outline}（outline=剩余各轮范围每轮一行、从当前轮起）——绝不硬塞，装不下就提 replan（你保留重排权，只在改主意时出场这一次）；老板已用 rounds 配置锁定轮数且需扩轮时不直接扩，置 needsExtension=true 交编排器打断上报老板裁决。",
+            "运行中老板指令到达（LoopMail/FromBoss.md 新增段，HTML 注释已剥离）：\n" + fbPlain.slice(fbRegisteredLen).slice(0, 2000) + "\n把其中需求变更句登记进 Agents/requirements.md：续编 Rn（逐字原句＋内涵解读＋落点契约＋建议采纳＋歧义判定，同一 Rn 序列；与既有要求冲突时以老板最新指令为准并如实标注）；纯运行指挥句（不改交付范围与验收）不登记。完成后一笔提交 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit。返回 JSON：registered=登记了哪些 Rn（无需求变更句返回「无需求变更」）；若剩余轮次装不下新要求（需加轮或改写剩余各轮范围），同时给 replan={roundsTotal, outline}（outline=剩余各轮范围每轮一行、从当前轮起）——绝不硬塞，装不下就提 replan（你保留重排权，只在改主意时出场这一次）；老板已用 rounds 配置锁定轮数且需扩轮时不直接扩，置 needsExtension=true 交编排器打断上报老板裁决。",
           );
           log("需求变更登记（总工按需出场）：" + String(regN.registered || "").slice(0, 120));
           fbRegisteredLen = fbPlain.length;
@@ -981,8 +1023,8 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
                   const segNewR = headR + "- roundsOutline（FromBoss 重排，第 " + round + " 轮起）\n" + newOutlineR + "\n" + tailR;
                   const ledNewR = ledR.slice(0, opIdxR) + segNewR + ledR.slice(oeIdxR);
                   await writeFileMech("Agents/ledger.md", ledNewR);
-                  await G(["add", "--", "Agents/ledger.md"], 60000);
-                  const cmR = await G(["commit", "-m", "编排器机械记账：FromBoss 重排剩余轮次"], 60000);
+                  await SG(["add", "--", "Agents/ledger.md"], 60000);
+                  const cmR = await SG(["commit", "-m", "编排器机械记账：FromBoss 重排剩余轮次（bossloop 分支）"], 60000);
                   if (newTotalR !== roundsTotal) log("FromBoss 重排：roundsTotal " + roundsTotal + " → " + newTotalR + "；剩余轮大纲已机械更新，下一轮卡面即生效" + (cmR.exitCode === 0 ? "" : "（提交退出码 " + cmR.exitCode + "——如实记录）"));
                   else log("FromBoss 重排：轮数不变，剩余轮大纲已机械更新" + (cmR.exitCode === 0 ? "" : "（提交退出码 " + cmR.exitCode + "——如实记录）"));
                   roundsTotal = newTotalR;
@@ -1081,9 +1123,9 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
     bossExtPending = false;
     log("FromBoss 重排要求扩轮且轮数被老板锁定——打断上报老板裁决（机械卡作废，绝不带旧范围继续）");
   }
-  if (cards.blocked) {
+  if (cards.blocked && ((cards.blocked.reason || "") !== "" || (cards.blocked.question || "") !== "")) { // 空 blocked 对象＝未阻塞（与 commit0 同款守卫——实测 v0.9.2 首跑总工返回空对象曾误触发打断）
     const ir = await chief.ask<string>(
-      "已按 blocked 打断（第 " + round + " 轮开工前）。补全 LoopMail/ToBoss.md 头部的打断加急邮件——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话摘要。" + (stopSuspectNote !== "" ? "\n若本打断源于停点确认（见轮顶停点裁定）：回执注明「来源=总工直读确认」并逐字引用停点原话——直读未见独立标记行时不得声称老板停点（按误报如实说明检测异常）；与停点无关的重大问题打断则按一般重大问题回执，绝不借用停点名义。" : ""),
+      "已按 blocked 打断（第 " + round + " 轮开工前）。补全 LoopMail/ToBoss.md 头部的打断加急邮件——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话摘要。" + (stopSuspectNote !== "" ? "\n若本打断源于停点确认（见轮顶停点裁定）：回执注明「来源=总工直读确认」并逐字引用停点原话——直读未见独立标记行时不得声称老板停点（按误报如实说明检测异常）；与停点无关的重大问题打断则按一般重大问题回执，绝不借用停点名义。" : ""),
     );
     if (push0.target !== "" && branch !== "") {
       // 中断报告提交由编排器推送（树中只有已过门禁的工作与本次文档提交）；分叉预检（跨循环审计 F1）+ 续跑首轮不推送（F7：HEAD 可能含上轮未过门禁的遗留提交）
@@ -1253,13 +1295,11 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
           const addLines = approvedInh.map((r) => { const d = inhDecs.find((x) => x && x.name === r.name); const rnM = d && d.note ? String(d.note).match(/R\d+/) : null; const ruled = rnM ? "已裁决(" + rnM[0] + ")" : "未裁决"; return "- " + r.name + "｜" + (r.provenance || "出处未注") + "｜" + ruled + "｜" + (r.reason || "").slice(0, 120) + "（开发申报，总工批准；补记）"; }).join("\n") + "\n";
           const segU = reqInhU.slice(ihIdxU, ihEndU).replace(/\s+$/, "\n");
           await writeFileMech("Agents/requirements.md", reqInhU.slice(0, ihIdxU) + segU + addLines + reqInhU.slice(ihEndU));
-          await G(["add", "--", "Agents/requirements.md"], 60000);
-          // 提交形态随轮提交实态：本轮提交在（commitOk）→ amend 并入；不在 → 普通 commit——绝不 amend 本轮脚下的 baseline（amend 纪律）
+          await SG(["add", "--", "Agents/requirements.md"], 60000);
+          // 脚手架分板：获批项补记提交进 bossloop 分支——绝不 amend 主分支轮提交（主分支只收工作文件）
           let inhCommitted = false;
-          if (commitOk) { const cA = await G(["commit", "--amend", "--no-edit"], 60000); inhCommitted = cA.exitCode === 0; }
-          if (!inhCommitted) { const cP = await G(["commit", "-m", "编排器机械追加：继承机制获批项补记"], 60000); inhCommitted = cP.exitCode === 0; }
-          if (inhCommitted) { headA = await HEAD0(); commitOk = headA !== "" && headA !== baseline; }
-          log("继承机制获批项已补记进台账（机械提交" + (inhCommitted ? "" : "失败——如实记录") + "）：" + approvedInh.map((r) => r.name).join("、"));
+          { const cP = await SG(["commit", "-m", "编排器机械追加：继承机制获批项补记（bossloop 分支）"], 60000); inhCommitted = cP.exitCode === 0; }
+          log("继承机制获批项已补记进台账（脚手架分支机械提交" + (inhCommitted ? "" : "失败——如实记录") + "）：" + approvedInh.map((r) => r.name).join("、"));
         } else log("台账「继承机制」节未找到——获批项补记未执行（如实记录；检查者按台账现状核对）");
       } catch { log("继承机制获批项补记失败——如实记录"); }
     }
@@ -1322,7 +1362,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
           (beam === ""
             ? "【底配检查】按产物面→代码面→文档面顺序全束检查（三束定义见你人设）；产物面以自由看首步开路（先直接看产物本身、写下所有不对劲，再读台账逐断言验证——人设「自由看首步」；批量视觉产物上自由看从打样集看起——打样上的 FAIL 级 finding 先修复、打样重渲，再复审全量集）；Agents/gate.py（你出题并自测）、验证记录（Agents/requirement_map.md）与验证设施的提交由你独占。\n"
             : "【只读检查】你只负责" + beam + "（三束定义见你人设）——只读：不改任何文件、不提交；批量视觉产物上自由看从打样集看起；coverage 末尾附「验证记录行：」逐行给出本面断言（Rn｜断言｜怎么验｜结果｜证据｜未覆盖），随 coverage 返回——编排器机械记入账本轮行；Agents/requirement_map.md 本体只读不写。\n") +
-          "读 Agents/requirements.md 的五节（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制——没有产物规格表节：命令可判面由你从 Rn 原句与 profile 派生）——先读台账的继承机制节（含本轮开发后追加的获批项）：申报并获批的机制＝清单内，实现依赖台账清单里没有的机制即 finding，再审查 " + diffHint + " 与代码库本身与产物本来形态" + (beam === "文档面" ? "（以文档为准绳判文档内部自洽、无歧义无冗余、符合事实）" : beam === "产物面" ? "（可运行的交付物必须真实运行/渲染/交互——有视觉形态的产物用浏览器渲染并截图，接触/比例/姿态用特写眼判；行为断言两问之②逐条答——运行时什么证据证明它发生）" : "（diff 与代码对照文档读；行为断言两问之①逐条答——代码里谁实现它、接没接进最终渲染/执行路径）") + "；六轴逐条判断（本面承担的轴见你人设三束定义）、鲁棒性测试" + (readOnly ? "（复检只读：不改设施、不提交）" : "、Agents/gate.py（你出题并自测跑通：交付物存在性与落点/老板原话禁用技术与格式约束 grep/profile 严格构建/全量测试+鲁棒性/本地 CI 等价 + canary 标记并打印 CANARY: expected-FAIL observed-FAIL 行 + 从 Rn 原句与 profile 派生的内容断言——编排器随后机械重跑它进门禁，你跑通只是出题自测）、写 Agents/requirement_map.md 验证记录（每行一个断言：Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面；台账登记的每条 Rn 都要有对账行——不适用/需澄清/待答类登记句写处置行：断言列写「处置」，结果列如实写不适用/澄清去向/解答摘要）；这些验证设施的改动 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit --amend --no-edit 并入本轮提交（测试套件属于本轮交付）") + "。"
+          "读 Agents/requirements.md 的五节（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制——没有产物规格表节：命令可判面由你从 Rn 原句与 profile 派生）——先读台账的继承机制节（含本轮开发后追加的获批项）：申报并获批的机制＝清单内，实现依赖台账清单里没有的机制即 finding，再审查 " + diffHint + " 与代码库本身与产物本来形态" + (beam === "文档面" ? "（以文档为准绳判文档内部自洽、无歧义无冗余、符合事实）" : beam === "产物面" ? "（可运行的交付物必须真实运行/渲染/交互——有视觉形态的产物用浏览器渲染并截图，接触/比例/姿态用特写眼判；行为断言两问之②逐条答——运行时什么证据证明它发生）" : "（diff 与代码对照文档读；行为断言两问之①逐条答——代码里谁实现它、接没接进最终渲染/执行路径）") + "；六轴逐条判断（本面承担的轴见你人设三束定义）、鲁棒性测试" + (readOnly ? "（复检只读：不改设施、不提交）" : "、Agents/gate.py（你出题并自测跑通：交付物存在性与落点/老板原话禁用技术与格式约束 grep/profile 严格构建/全量测试+鲁棒性/本地 CI 等价 + canary 标记并打印 CANARY: expected-FAIL observed-FAIL 行 + 从 Rn 原句与 profile 派生的内容断言——编排器随后机械重跑它进门禁，你跑通只是出题自测）、写 Agents/requirement_map.md 验证记录（每行一个断言：Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面；台账登记的每条 Rn 都要有对账行——不适用/需澄清/待答类登记句写处置行：断言列写「处置」，结果列如实写不适用/澄清去向/解答摘要）；这些验证设施的改动 " + SGC + " add <显式路径> && " + SGC + " commit 落脚手架分支（测试与验证设施属运行脚手架——bossloop 分支，不进主分支轮提交）") + "。"
         : "回复确认模式（老板 2026-11-15 回复制：每轮只有第 1 次自检是全文冷启动；修复后的自检只确认回复与修复增量，绝不全文重审、绝不拆面〔复发触发的只报分歧复检除外——SPEC 复检条款〕）。\n" +
       "上一轮 findings 清单：" + prevFindingsNote + "\n" +
       (lastFix
@@ -1410,8 +1450,8 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
     if (canary) {
       try {
         const r = interpIsPy3
-          ? await world.run("python3", [repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py"], { timeoutMs: 3600000 })
-          : await world.run("python", [repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py"], { timeoutMs: 3600000 });
+          ? await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/gate.py" : (repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py")], { timeoutMs: 3600000 })
+          : await world.run("python", [scaffoldActive ? SCAFFOLD_WT + "/Agents/gate.py" : (repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py")], { timeoutMs: 3600000 });
         exitCode = r.exitCode;
         fullSelfOut = r.stdout || "";
         output = (r.stderr || r.stdout || "(no output)").slice(0, 1500);
@@ -1422,7 +1462,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
         if (!interpIsPy3) {
           interpIsPy3 = true;
           try {
-            const r = await world.run("python3", [repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py"], { timeoutMs: 3600000 });
+            const r = await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/gate.py" : (repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py")], { timeoutMs: 3600000 });
             exitCode = r.exitCode;
             fullSelfOut = r.stdout || "";
             output = (r.stderr || r.stdout || "(no output)").slice(0, 1500);
@@ -1487,7 +1527,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
       // 纯机械项失败（无问题清单）：Agents/gate.py 是检查者的设施，发回其所有者补齐——不占工程师生级通道
       lastFix = null;
       await tester.ask<string>(
-        "机械门禁未达标（verdict.passed=" + verdict.passed + "；commitOk=" + commitOk + "；危险操作三段一致=" + (dangerConsistent ? "是" : "否") + "；canary=" + (canary ? (canaryRun ? "有（已报告）" : "有（缺 CANARY 行）") : "无") + "；gate.py exit=" + (canary ? exitCode : "未运行") + "），" + (skippedBlockers.length > 0 ? "你 verdict 中的 blocker 已按老板裁定记账跳过（高级一次交付未解，总工绕过方案在账本）——它们不再是门禁对象，复检不再列出" : "而你的 verdict 没有 blocker/major 问题清单") + "（disposition=ledger 的 minor 已记账闭环入账本）。Agents/gate.py 归你所有：补齐或修复它；若某红项的依据属解读行/默认理解、而实现与 Rn 原句逐字一致（误读断言）：把该分歧立为 finding 走返修通道上报（在下一次 verdict 中正式提出，引 Rn 原句为证——经工程师的记账上报进最终简报「卡在老板的环节」），绝不静默自修断言了事，你的断言修复照常进行。改动 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit --amend --no-edit 并入本轮提交；若 gate.py 暴露的是实现缺陷，在下一次 verdict 中作为问题提出（附复现证据）。若实测它无缺陷，绝不虚构修复——直接返回「复检全绿、无补齐项」，复检全绿即放行（实测缺陷 6：要求确认不存在的修复＝让诚实代理卡死门禁）。返回一句话。",
+        "机械门禁未达标（verdict.passed=" + verdict.passed + "；commitOk=" + commitOk + "；危险操作三段一致=" + (dangerConsistent ? "是" : "否") + "；canary=" + (canary ? (canaryRun ? "有（已报告）" : "有（缺 CANARY 行）") : "无") + "；gate.py exit=" + (canary ? exitCode : "未运行") + "），" + (skippedBlockers.length > 0 ? "你 verdict 中的 blocker 已按老板裁定记账跳过（高级一次交付未解，总工绕过方案在账本）——它们不再是门禁对象，复检不再列出" : "而你的 verdict 没有 blocker/major 问题清单") + "（disposition=ledger 的 minor 已记账闭环入账本）。Agents/gate.py 归你所有：补齐或修复它；若某红项的依据属解读行/默认理解、而实现与 Rn 原句逐字一致（误读断言）：把该分歧立为 finding 走返修通道上报（在下一次 verdict 中正式提出，引 Rn 原句为证——经工程师的记账上报进最终简报「卡在老板的环节」），绝不静默自修断言了事，你的断言修复照常进行。改动 " + SGC + " add <显式路径> && " + SGC + " commit 落脚手架分支（bossloop）；若 gate.py 暴露的是实现缺陷，在下一次 verdict 中作为问题提出（附复现证据）。若实测它无缺陷，绝不虚构修复——直接返回「复检全绿、无补齐项」，复检全绿即放行（实测缺陷 6：要求确认不存在的修复＝让诚实代理卡死门禁）。返回一句话。",
       );
       headA = await HEAD0();
       if (attempt === ATTEMPT_MAX) {
@@ -1495,7 +1535,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
         try { canary = (await readRepo("Agents/gate.py")).includes("canary"); } catch { canary = false; }
         if (canary) {
           try {
-            const selfPath = repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py";
+            const selfPath = scaffoldActive ? SCAFFOLD_WT + "/Agents/gate.py" : (repoRoot !== "" ? repoRoot + "/Agents/gate.py" : "Agents/gate.py");
             let rR2 = interpIsPy3
               ? await world.run("python3", [selfPath], { timeoutMs: 3600000 })
               : await world.run("python", [selfPath], { timeoutMs: 3600000 });
@@ -1602,7 +1642,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
         }
         if (skipVerdictC.interrupt === true) {
           const irC = await chief.ask<string>(
-            "高级工程师一次交付未解且无可行绕过，属重大问题：把打断报告作为加急邮件插入 LoopMail/ToBoss.md 头部（未解 blocker 明细、高级工程师的交付尝试与结果、为什么全部绕过都违背老板原话主旨、已完成轮次与产物、需要老板决策的点、建议选项与各自代价）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit（不推送未过门禁的提交），返回一句话摘要。",
+            "高级工程师一次交付未解且无可行绕过，属重大问题：把打断报告作为加急邮件插入 LoopMail/ToBoss.md 头部（未解 blocker 明细、高级工程师的交付尝试与结果、为什么全部绕过都违背老板原话主旨、已完成轮次与产物、需要老板决策的点、建议选项与各自代价）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit（不推送未过门禁的提交），返回一句话摘要。",
           );
           await artifact.markdown("interrupt", "# 中断报告（第 " + round + " 轮，高级未解且无可行绕过）\n\n" + irC + "\n\n---\n未解 blocker：" + openBlockers.map((f) => f.id).join("/") + "\n待老板决策。\n", { title: "中断报告（投递副本）", description: "正本：LoopMail/ToBoss.md 加急邮件；高级未解 blocker 无可行绕过，等待老板决策" });
           finalVerdict = { verdict: "interrupted", requirementOutcomes: [], deviations: [], summary: "", deliverables: [], state: irC, decisionList: ["第 " + round + " 轮高级未解 blocker 且无可行绕过：" + openBlockers.map((f) => f.id).join("/")], advice: "高级工程师一次交付未解且全部绕过违背老板原话主旨，请老板介入" };
@@ -1629,7 +1669,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
   if (gate === "" || !gate.startsWith("pass")) {
     phase("总工程师·门禁超限打断");
     const ir = await chief.ask<string>(
-      "第 " + round + " 轮门禁复核 " + ATTEMPT_MAX + " 次仍未通过（" + gate + "）。属重大问题：把打断报告作为加急邮件插入 LoopMail/ToBoss.md 头部（当前状态、失败证据、已尝试的修复、需要老板决策的点）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit（不推送未过门禁的提交），返回一句话摘要。",
+      "第 " + round + " 轮门禁复核 " + ATTEMPT_MAX + " 次仍未通过（" + gate + "）。属重大问题：把打断报告作为加急邮件插入 LoopMail/ToBoss.md 头部（当前状态、失败证据、已尝试的修复、需要老板决策的点）——写前自查：正文零裸路径、链接一律可点（与机械预检同一张清单），" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit（不推送未过门禁的提交），返回一句话摘要。",
     );
     await artifact.markdown("interrupt", "# 中断报告（第 " + round + " 轮门禁）\n\n" + ir + "\n\n---\n门禁：" + gate + "\n待老板决策。\n", { title: "中断报告（投递副本）", description: "正本：LoopMail/ToBoss.md 加急邮件；门禁复核 " + ATTEMPT_MAX + " 次仍未过" });
     finalVerdict = { verdict: "interrupted", requirementOutcomes: [], deviations: [], summary: "", deliverables: [], state: ir, decisionList: ["第 " + round + " 轮门禁未过：" + gate], advice: "门禁持续未过，请老板介入" };
@@ -1683,6 +1723,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
 
   phase("编排器·机械记账");
   // A4（老板 2026-11-22 批准）：账本=编排器机械行（一行一轮目录+本轮机械事实）+判断块仅在有内容时（否办；教训收官追加）——总工不再写账本叙述（写而不读是纯税；同一信息只在 git 与验证记录一处维护）
+  const scaffoldHeadBefore = await SHEAD(); // 账本提交落地核验的基准（分板：读 bossloop 分支 HEAD；无 git 部署为空串，核验走主仓 HEAD0）
   {
     const dlN = await G(["log", "-1", "--format=%ad", "--date=short"], 60000);
     const todayN = (dlN.stdout || "").trim();
@@ -1716,25 +1757,25 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
         const stN = await G(["status", "--porcelain", "--untracked-files=all"], 60000);
         const untrackedN = (stN.stdout || "").split("\n").map((l) => l.slice(3).trim().replace(/^"|"$/g, "")).filter((p) => p.startsWith("Agents/") && p.indexOf(" -> ") < 0 && (/_r[a-z0-9_]+\.(?:log|json|py|txt)$/.test(p) || /\/_r[a-z0-9_]+\//.test(p)));
         if (untrackedN.length > 0) {
-          await G(["add", "--", ...untrackedN], 60000);
+          await SG(["add", "--", ...untrackedN], 60000);
           log("印戳收编（机械）：" + untrackedN.length + " 个未跟踪印戳/产物已并入账本提交");
         }
       } catch {
         log("印戳收编核对未运行（git status 不可用）——如实记录");
       }
-      await G(["add", "--", "Agents/ledger.md"], 60000);
-      const cmN = await G(["commit", "-m", "编排器机械记账：第 " + round + " 轮"], 60000);
+      await SG(["add", "--", "Agents/ledger.md"], 60000);
+      const cmN = await SG(["commit", "-m", "编排器机械记账：第 " + round + " 轮（bossloop 分支）"], 60000);
       if (cmN.exitCode !== 0) log("账本机械提交退出码 " + cmN.exitCode + "——如实记录");
     } else {
       log("账本读取为空——机械记账跳过（如实记录）");
     }
   }
-  let headLedger = await HEAD0();
-  if (headLedger === "" || headLedger === headA) {
+  let headLedger = scaffoldActive ? await SHEAD() : await HEAD0(); // 分板：账本落地核验读 bossloop 分支 HEAD
+  if (headLedger === "" || headLedger === (scaffoldActive ? scaffoldHeadBefore : headA)) {
     log("账本提交未落地（HEAD 未前进或 git 读取失败）——机械重试一次");
-    await G(["add", "--", "Agents/ledger.md"], 60000);
-    await G(["commit", "-m", "编排器机械记账：第 " + round + " 轮（重试）"], 60000);
-    headLedger = await HEAD0();
+    await SG(["add", "--", "Agents/ledger.md"], 60000);
+    await SG(["commit", "-m", "编排器机械记账：第 " + round + " 轮（重试，bossloop 分支）"], 60000);
+    headLedger = scaffoldActive ? await SHEAD() : await HEAD0();
   }
   // 印戳收编机械核对（实测 v0.8.3 P6/P12：返修链验证印戳漏入库——账本判决引用的证据必须同笔在库）
   {
@@ -1766,7 +1807,7 @@ for (let round = startRound; round <= roundsTotal && !interrupted; round++) {
       const gateRedIn = skippedBlockers.length > 0 || unverifiedNotes.some((n, i) => !unverifiedMinorFlags[i]) || bossReportNotes.length > 0 || (gate !== "" && !gate.startsWith("pass"));
       const vIn = await mailPrecheck(winIn, false, gateRedIn);
       if (vIn.length > 0) {
-        await chief.ask<string>("轮内邮件机械预检未过（一次性修订）——只修订违规行与要求形态，绝不重写未命中的段落；窗口外的旧邮件按纪律绝不改动：\n" + vIn.join("\n") + "\n按 ToBoss 写作纪律修订 LoopMail/ToBoss.md 窗口内邮件，" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit --amend --no-edit 并入账本提交（账本提交未落地时直接 commit），返回一句话。");
+        await chief.ask<string>("轮内邮件机械预检未过（一次性修订）——只修订违规行与要求形态，绝不重写未命中的段落；窗口外的旧邮件按纪律绝不改动：\n" + vIn.join("\n") + "\n按 ToBoss 写作纪律修订 LoopMail/ToBoss.md 窗口内邮件，" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit --amend --no-edit 并入账本提交（账本提交未落地时直接 commit），返回一句话。");
         let recheckIn = "";
         try { recheckIn = await readRepo("LoopMail/ToBoss.md"); } catch { recheckIn = ""; }
         if (recheckIn === "") {
@@ -1841,7 +1882,7 @@ if (startRound > roundsTotal && !interrupted) {
     let diffNoteS = "";
     try { const ds = await G(["diff", (baseLast !== "" ? baseLast : "HEAD") + "..HEAD", "--stat"]); diffNoteS = baseLast === "" ? "账本未记录 baseline——diff 体量不可得（如实记录）" : ((ds.stdout || "").split("\n").filter((l) => l.trim() !== "").slice(-1)[0] || "diff 体量读取失败（如实记录）"); } catch { diffNoteS = "diff 体量读取失败（如实记录）"; }
     const vS = await checkerS.ask<TestVerdict>(
-      "冷启动补验上岗（末轮工作因中断未过独立检查——据实补验）。baseline 提交：" + (baseLast !== "" ? baseLast.slice(0, 7) : "（账本未记录——如实注明并只审工作树现状）") + "。diff 体量：" + diffNoteS.slice(0, 200) + "。读 Agents/requirements.md 的五节（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制——无产物规格表节），再审查 diff(baseline..HEAD) 与代码库本身与产物本来形态（可运行的交付物真实运行/渲染/交互——有视觉形态的产物渲染截图特写眼判）：六轴逐条判断、行为断言两问逐条答、Agents/gate.py 真实运行（canary 照跑）" + (supp.recordDone ? "" : "、补写 Agents/requirement_map.md 验证记录（每行一个断言：Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面；台账登记的每条 Rn 都要有对账行——不适用/需澄清/待答类登记句写处置行：断言列写「处置」，结果列如实写不适用/澄清去向/解答摘要）") + "。发现问题照常带 severity 与复现证据；补验只审查不改实现代码（gate.py/验证记录等检查设施可修；对检查设施的修改用显式路径 " + GC + " add && " + GC + " commit 落库——账本判决引用的证据必须同笔在库）。返回 TestVerdict。",
+      "冷启动补验上岗（末轮工作因中断未过独立检查——据实补验）。baseline 提交：" + (baseLast !== "" ? baseLast.slice(0, 7) : "（账本未记录——如实注明并只审工作树现状）") + "。diff 体量：" + diffNoteS.slice(0, 200) + "。读 Agents/requirements.md 的五节（逐句清点/要求与验收标准/待答问题/老板所有文件/继承机制——无产物规格表节），再审查 diff(baseline..HEAD) 与代码库本身与产物本来形态（可运行的交付物真实运行/渲染/交互——有视觉形态的产物渲染截图特写眼判）：六轴逐条判断、行为断言两问逐条答、Agents/gate.py 真实运行（canary 照跑）" + (supp.recordDone ? "" : "、补写 Agents/requirement_map.md 验证记录（每行一个断言：Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面；台账登记的每条 Rn 都要有对账行——不适用/需澄清/待答类登记句写处置行：断言列写「处置」，结果列如实写不适用/澄清去向/解答摘要）") + "。发现问题照常带 severity 与复现证据；补验只审查不改实现代码（gate.py/验证记录等检查设施可修；对检查设施的修改用显式路径 " + SGC + " add && " + SGC + " commit 落脚手架分支（bossloop）——账本判决引用的证据必须同笔在库）。返回 TestVerdict。",
     );
     const redS = (vS.findings || []).filter((f) => f.severity !== "minor");
     if (redS.length > 0) {
@@ -1901,7 +1942,7 @@ if (!interrupted) {
   if (rnMissingF.length > 0) {
     const mapFixerC = agent("检查者-对账补行", persona(CHECKER_ZH + PROFILE_LINE, CHEAP)); // 验证记录检查者所有——补行走检查者一次性出场，绝不让总工碰检查者的记录行
     await mapFixerC.ask<string>(
-      "验证记录覆盖核查未过：Agents/requirement_map.md 缺少以下要求的对账条目：" + rnMissingF.join("、") + "——没有条目的要求不算完成。逐条补对账行（Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面）——行为断言照常补验；不适用/已放弃/待答类登记句写处置行（断言列写「处置」，结果列照台账标注如实写不适用/放弃原因/待答去向）。只读实现与代码库，绝不改实现代码；" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话。",
+      "验证记录覆盖核查未过：Agents/requirement_map.md 缺少以下要求的对账条目：" + rnMissingF.join("、") + "——没有条目的要求不算完成。逐条补对账行（Rn｜断言｜怎么验｜结果｜证据｜未覆盖，行首标注所属面）——行为断言照常补验；不适用/已放弃/待答类登记句写处置行（断言列写「处置」，结果列照台账标注如实写不适用/放弃原因/待答去向）。只读实现与代码库，绝不改实现代码；" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话。",
     );
     try {
       mapTextF = await readRepo("Agents/requirement_map.md");
@@ -1929,13 +1970,13 @@ let reported = await chief.ask<FinalReport>(
     "老板要求原话（逐字）：" + requirement + (focus ? "；本次关注点：" + focus : "") + "\n" +
     "收尾先实时读 LoopMail/FromBoss.md（编排器快照可能陈旧——你的直读才新鲜）：老板运行中写入、尚无轮次可落实的指令，逐条处置或在邮件「卡在老板的环节」节列明，绝不静默。\n" +
     (clampNote !== "" ? "【轮数钳制】" + clampNote + "——在《最终简报》的「卡在老板的环节」节列明（确需更多轮，老板用 rounds 参数锁定后重跑）。\n" : "") + (supplementNote !== "" ? supplementNote : "") + (procStats !== "" ? "【编排器过程记录（简报中一切过程性数字的唯一出处——与之矛盾即失实）】" + procStats + "\n" : "") + (docsFactN.length > 0 ? "【交付物机械盘点 docs/（交付清单以此为准，绝不列不存在的文件）】" + docsFactN.join("；") + "\n" : "") + mapGap + reqGapNote + interruptNote + (closingStopHit ? "【老板停点回执】收尾机械检测命中老板停点标记（疑似——总工直读核实）：确有整行独立的【老板停点】标记行才逐字引用停点原话回执（本次运行已完成/未完成状态、需要老板决策的点）；直读未见独立标记行则按机械误报如实说明检测异常，绝不虚构停点原话，绝不静默。\n" : "") + (skippedBlockers.length > 0 ? "【高级未解跳过】以下 blocker 高级工程师一次交付未解，已按总工绕过方案记账跳过——《最终简报》必须向老板逐项如实披露（现象、绕过方案、影响面），绝不静默；若后续轮已重开修复，按账本实际状态表述：" + skipNote + "\n" : "") + (unverifiedNotes.filter((n, i) => !unverifiedMinorFlags[i]).length > 0 ? "【修复未实测确认】以下问题的修复无法实测、只在逻辑上判断已修复——按事实向老板披露，绝不说成已解决（major/blocker 级未经实测确认即视为未确认修复；minor 级记账入账本不进老板邮件）：" + unverifiedNotes.filter((n, i) => !unverifiedMinorFlags[i]).join("；") + "\n" : "") + (bossReportNotes.length > 0 ? "【记账上报】以下问题与老板需求不符或需老板裁决，已记账上报——《最终简报》的「卡在老板的环节」节逐条呈现（什么事+为什么卡+可选方向）：" + bossReportNotes.join("；") + "\n" : "") + (interrupted || startRound > roundsTotal ? "" : roundsTotal + " 轮硬停（或提前完工）。") + resumeNoteE + (rawResume > roundsTotal ? "【轮数超限】账本申报已完成 " + rawResume + " 轮，超过本次承诺的 " + roundsTotal + " 轮——《最终简报》必须向老板如实说明申报与承诺的差值及本次零新轮次的事实。\n" : "") +
-    "以 Agents/requirements.md 与账本为唯一依据，对账正本 Agents/requirement_map.md 必读——对账条目在场但其未覆盖列有值的需求，最终简报必须按实情披露为未完成或部分完成，绝不报成已完成，" + briefDupAsk + "（2026-11-05 老板邮件化体系：ToBoss.md＝总工交付邮件正本，新邮件插头部、倒序追加、旧邮件永不删改；docs/＝正式内容如 REPORT.ipynb 与论文本体；正式文件在邮件中以相对链接作附件引用）。对账（要求逐条→结果→证据，requirementOutcomes 如实填写，没有条目的要求不算完成）是你的内部事务：明细只进 Agents/requirement_map.md 与台账（不动检查者的验证记录行），对账表不进邮件正文——但邮件第一节就是对老板原话的逐条直接回复（见①），这才是老板要看的。邮件写作纪律（2026-11-05 老板原话＋2026-11-15 表达纪律，硬性）：去冗余的艺术——最少的汇报、最快让老板把握主线和全貌；内部术语与编号要么不出现，要么首次出现即给白话括注（呈批件/改进意见/待决条目一律四字段白话：现状、改法、预期收益、代价——实测 P1：裸编号老板读不懂）；禁止与事实不符（数字与结论只引用命令输出与产物 manifest）；禁止堆砌代码段与路径指引（证据指针集中一节列，正文不堆路径）；一点只在一处说完整，绝不用「如上／见某节」式的跨节指代；优先简单句，语法规范、无歧义；用老板原话里的名词说话（老板怎么称呼，你就怎么称呼）。邮件正文=让老板一眼判断产出是不是所要的东西、有什么卡在自己这里。节固定如下：① 对老板原话的逐条直接回复（节首一句总括结论，来自 summary 字段；键=老板原话里的关键句，引用 ≤15 字；每条一句白话直接答复＋事实结果；老板的疑问句在此逐条回答，问「存在哪」时连形态一起答——是 raw 还是派生格式、有没有写出器；回答用老板自己的名词，绝不裸奔内部编号）；② 卡在老板的环节（decisionList：需要老板决策/批复/提供的事项逐条白话说清——每条=什么事+为什么卡在老板+可选方向各是什么；没有就写「无」；本节必须单独成节、一眼可见，绝不与其它内容混排）；③ 交付清单（deliverables：每个交付物一句话——是什么＋对应老板哪句要求＋可点击链接（老板点击即达，从 LoopMail/ 解析且必须指向存在的文件）；目录型交付物链接其清单文件（manifest/README）并至少链接一张代表图，绝不给裸目录路径（实测 P2：40 张图无一可点）；历史 AI 文档中值得采纳且有意义的内容在此合并表述）；④ 最终状态一段话（提交/推送/已知局限；验证通道全绿=一句带过——不列门禁数字、零 pytest/gate.py/selfcheck/CANARY 字样（selfcheck=旧版脚本名残留），证据指针指向账本；门禁有红/被拦/豁免才逐项详写：现象＋影响＋处置——老板 2026-11-16 原话：有问题就写清楚问题，没问题就别写到邮件里）；⑤ 与老板要求相悖的偏离逐条说明（deviations，没有则本节省略）；⑥ 自主决定清单（autonomousDecisions：决定→理由→若否决的后果→奥卡姆自评「增加复杂度还是删减」；凡增加复杂度的决定必须进这一节，不能只写账本；需求台账的建议句采纳状态（总工入账时标注）逐条披露——采纳的进对应节，未采纳的在此说明理由，绝不蒸发）。流程教训、缓办与否办、对账明细不进邮件——它们在账本与 Agents/ 里（deferred/declined/processLessons 字段照实返回，落账本；被否决的想法不得下轮重新提案）。邮件是决策层文档：不写过程流水账（第几次门禁通过、反驳几次、返修几轮——那些在账本）、每节开头一句结论、同一条要求只说一次、以 ≤2 页为目标。写完落盘前自查一遍（单次修订，绝不循环重写）：①节对每条老板原话都有直接回复；②节单独成节且说清楚；无未括注的内部术语；正文零裸路径（Agents/ 与目录路径一律写成可点链接）；链接全部可点击且指向存在的文件；全文简单句、无跨节指代。收尾清理（2026-11-05 老板规则，硬性；先全仓盘点历史冗余——包括此前各轮与各次运行遗留的——再动手，不只整理本轮产物）：① 凡非最终产出需要的代码与文档（实验脚本、被替换的实现版本、草稿与中间报告等历史冗余，包括代码和文档）→ 直接 git mv 进 Agents/；② AI 生成且已成历史的文档 → 只把值得采纳且有意义的内容并入 ToBoss 最新邮件的交付清单表述，文档本体算作历史冗余 git mv 进 Agents/；③ docs/ 只保留正式内容（老板原话提及的交付物本体），仓库根与 docs/ 不堆工作文件；④ LoopMail/FromBoss.md（老板写入）原样保留、绝不改动老板写下的内容；⑤ LoopMail/ 下异于 ToBoss.md/FromBoss.md 的文件逐一判定归属——老板放置的文件名加前缀 FromBoss_ 并原样保留，agent 自己散落的按①②归位，拿不准的一律按老板放置处理；⑥ 交付目录定稿：交付物按功能重命名归并（git mv；老板原话点名的交付物本体不改名；重命名若使此前邮件的相对链接断链，绝不回改旧邮件——断链逐条写进《最终简报》交付清单节作映射表：旧路径→新路径→受影响邮件）；测试/探针/调试脚本一律 git mv 进 Agents/（仓库根与 docs/ 不放任何 test 代码）；Agents/delivery_directory_guide.md（每个目录一句：是什么、对应哪个检查点/要求条目）落盘，其内容并入《最终简报》交付清单节。全程绝不删除文件。" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回 FinalReport。",
+    "以 Agents/requirements.md 与账本为唯一依据，对账正本 Agents/requirement_map.md 必读——对账条目在场但其未覆盖列有值的需求，最终简报必须按实情披露为未完成或部分完成，绝不报成已完成，" + briefDupAsk + "（2026-11-05 老板邮件化体系：ToBoss.md＝总工交付邮件正本，新邮件插头部、倒序追加、旧邮件永不删改；docs/＝正式内容如 REPORT.ipynb 与论文本体；正式文件在邮件中以相对链接作附件引用）。对账（要求逐条→结果→证据，requirementOutcomes 如实填写，没有条目的要求不算完成）是你的内部事务：明细只进 Agents/requirement_map.md 与台账（不动检查者的验证记录行），对账表不进邮件正文——但邮件第一节就是对老板原话的逐条直接回复（见①），这才是老板要看的。邮件写作纪律（2026-11-05 老板原话＋2026-11-15 表达纪律，硬性）：去冗余的艺术——最少的汇报、最快让老板把握主线和全貌；内部术语与编号要么不出现，要么首次出现即给白话括注（呈批件/改进意见/待决条目一律四字段白话：现状、改法、预期收益、代价——实测 P1：裸编号老板读不懂）；禁止与事实不符（数字与结论只引用命令输出与产物 manifest）；禁止堆砌代码段与路径指引（证据指针集中一节列，正文不堆路径）；一点只在一处说完整，绝不用「如上／见某节」式的跨节指代；优先简单句，语法规范、无歧义；用老板原话里的名词说话（老板怎么称呼，你就怎么称呼）。邮件正文=让老板一眼判断产出是不是所要的东西、有什么卡在自己这里。节固定如下：① 对老板原话的逐条直接回复（节首一句总括结论，来自 summary 字段；键=老板原话里的关键句，引用 ≤15 字；每条一句白话直接答复＋事实结果；老板的疑问句在此逐条回答，问「存在哪」时连形态一起答——是 raw 还是派生格式、有没有写出器；回答用老板自己的名词，绝不裸奔内部编号）；② 卡在老板的环节（decisionList：需要老板决策/批复/提供的事项逐条白话说清——每条=什么事+为什么卡在老板+可选方向各是什么；没有就写「无」；本节必须单独成节、一眼可见，绝不与其它内容混排）；③ 交付清单（deliverables：每个交付物一句话——是什么＋对应老板哪句要求＋可点击链接（老板点击即达，从 LoopMail/ 解析且必须指向存在的文件）；目录型交付物链接其清单文件（manifest/README）并至少链接一张代表图，绝不给裸目录路径（实测 P2：40 张图无一可点）；历史 AI 文档中值得采纳且有意义的内容在此合并表述）；④ 最终状态一段话（提交/推送/已知局限；验证通道全绿=一句带过——不列门禁数字、零 pytest/gate.py/selfcheck/CANARY 字样（selfcheck=旧版脚本名残留），证据指针指向账本；门禁有红/被拦/豁免才逐项详写：现象＋影响＋处置——老板 2026-11-16 原话：有问题就写清楚问题，没问题就别写到邮件里）；⑤ 与老板要求相悖的偏离逐条说明（deviations，没有则本节省略）；⑥ 自主决定清单（autonomousDecisions：决定→理由→若否决的后果→奥卡姆自评「增加复杂度还是删减」；凡增加复杂度的决定必须进这一节，不能只写账本；需求台账的建议句采纳状态（总工入账时标注）逐条披露——采纳的进对应节，未采纳的在此说明理由，绝不蒸发）。流程教训、缓办与否办、对账明细不进邮件——它们在账本与 Agents/ 里（deferred/declined/processLessons 字段照实返回，落账本；被否决的想法不得下轮重新提案）。邮件是决策层文档：不写过程流水账（第几次门禁通过、反驳几次、返修几轮——那些在账本）、每节开头一句结论、同一条要求只说一次、以 ≤2 页为目标。写完落盘前自查一遍（单次修订，绝不循环重写）：①节对每条老板原话都有直接回复；②节单独成节且说清楚；无未括注的内部术语；正文零裸路径（Agents/ 与目录路径一律写成可点链接）；链接全部可点击且指向存在的文件；全文简单句、无跨节指代。收尾清理（2026-11-05 老板规则，硬性；先全仓盘点历史冗余——包括此前各轮与各次运行遗留的——再动手，不只整理本轮产物）：① 凡非最终产出需要的代码与文档（实验脚本、被替换的实现版本、草稿与中间报告等历史冗余，包括代码和文档）→ 直接 git mv 进 Agents/；② AI 生成且已成历史的文档 → 只把值得采纳且有意义的内容并入 ToBoss 最新邮件的交付清单表述，文档本体算作历史冗余 git mv 进 Agents/；③ docs/ 只保留正式内容（老板原话提及的交付物本体），仓库根与 docs/ 不堆工作文件；④ LoopMail/FromBoss.md（老板写入）原样保留、绝不改动老板写下的内容；⑤ LoopMail/ 下异于 ToBoss.md/FromBoss.md 的文件逐一判定归属——老板放置的文件名加前缀 FromBoss_ 并原样保留，agent 自己散落的按①②归位，拿不准的一律按老板放置处理；⑥ 交付目录定稿：交付物按功能重命名归并（git mv；老板原话点名的交付物本体不改名；重命名若使此前邮件的相对链接断链，绝不回改旧邮件——断链逐条写进《最终简报》交付清单节作映射表：旧路径→新路径→受影响邮件）；测试/探针/调试脚本一律 git mv 进 Agents/（仓库根与 docs/ 不放任何 test 代码）；Agents/delivery_directory_guide.md（每个目录一句：是什么、对应哪个检查点/要求条目）落盘，其内容并入《最终简报》交付清单节。全程绝不删除文件。" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回 FinalReport。",
 );
 // 疑问句防蒸发（机械）：老板原话含疑问而汇报没有答案即视为漏需求——补答一次，仍缺则如实记录
 const askedQ = ((requirement + " " + focus + " " + closingBossNote).match(/？|\?/g) || []).length;
 if (askedQ > 0 && (!reported.questionAnswers || reported.questionAnswers.length === 0)) {
   reported = await chief.ask<FinalReport>(
-    "老板要求原话（逐字）：" + requirement + (focus ? "；本次关注点：" + focus : "") + "\n老板原话含 " + askedQ + " 处疑问，但 FinalReport.questionAnswers 为空——疑问句在登记环节蒸发属漏需求。逐条补答（问题原文→直接答案，含形态：是 raw 还是派生格式、有没有写出器→证据位置；确实无法作答的写「无法作答：原因」），写回 LoopMail/ToBoss.md 最新邮件（正文零裸路径、链接可点——与机械预检同一张清单）并 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit --amend --no-edit，返回完整 FinalReport。",
+    "老板要求原话（逐字）：" + requirement + (focus ? "；本次关注点：" + focus : "") + "\n老板原话含 " + askedQ + " 处疑问，但 FinalReport.questionAnswers 为空——疑问句在登记环节蒸发属漏需求。逐条补答（问题原文→直接答案，含形态：是 raw 还是派生格式、有没有写出器→证据位置；确实无法作答的写「无法作答：原因」），写回 LoopMail/ToBoss.md 最新邮件（正文零裸路径、链接可点——与机械预检同一张清单）并 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit --amend --no-edit，返回完整 FinalReport。",
   );
   if (!reported.questionAnswers || reported.questionAnswers.length === 0) log("汇报仍缺待答问题（已如实记录，老板原话含 " + askedQ + " 处疑问）");
 }
@@ -1953,8 +1994,8 @@ try {
       if (declinedN.length > 0) lnextC += "\n## 否办（收官登记；被否的想法不得下轮重新提案）\n\n" + declinedN.join("\n") + "\n";
       if (supplementMinors.length > 0) lnextC += "\n## 收官补验 minor 发现（机械登记——不进老板邮件，绝不蒸发）\n\n" + supplementMinors.join("\n") + "\n";
       await writeFileMech("Agents/ledger.md", lnextC);
-      await G(["add", "--", "Agents/ledger.md"], 60000);
-      const cmC = await G(["commit", "-m", "编排器机械记账：收官判断块（教训/缓办/否办/补验minor）"], 60000);
+      await SG(["add", "--", "Agents/ledger.md"], 60000);
+      const cmC = await SG(["commit", "-m", "编排器机械记账：收官判断块（教训/缓办/否办/补验minor，bossloop 分支）"], 60000);
       if (cmC.exitCode !== 0) log("收官判断块机械提交退出码 " + cmC.exitCode + "——如实记录");
     }
   }
@@ -1972,7 +2013,7 @@ let briefLanded = briefDup
   ? /^#[ \t]*[《【"“「（(]?\s*简报补差/m.test(briefOnDisk.slice(0, 2000))
   : /^#[ \t]*[《【"“「（(]?\s*最终简报/m.test(briefOnDisk.slice(0, 2000)); // 落盘核验按标题行锚定、分收官形态（补差形态查补差标题、正本形态查正本标题——头部 2000 字窗；子串判定曾被更早运行的正本标题满足）
 if (!briefLanded) {
-  await chief.ask<string>("最终简报未落盘（LoopMail/ToBoss.md 头部未见《最终简报》/《简报补差》邮件）：按本运行的实际收官形态（正本或补差）把邮件插入 LoopMail/ToBoss.md 头部（正文零裸路径、链接可点——与机械预检同一张清单）并 " + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话。");
+  await chief.ask<string>("最终简报未落盘（LoopMail/ToBoss.md 头部未见《最终简报》/《简报补差》邮件）：按本运行的实际收官形态（正本或补差）把邮件插入 LoopMail/ToBoss.md 头部（正文零裸路径、链接可点——与机械预检同一张清单）并 " + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话。");
   try {
     briefOnDisk = await readRepo("LoopMail/ToBoss.md");
   } catch {
@@ -1991,7 +2032,7 @@ if (!briefLanded) {
   if (briefOnDisk === "") log("邮件机械预检：ToBoss 读取失败——预检未运行（如实记录）");
   else if (vP.length > 0) {
     await chief.ask<string>(
-      "邮件机械预检未过（一次性修订，修完落盘提交，绝不循环重写）——只修订下列违规行与要求形态，绝不重写未命中的段落；已写成的旧邮件绝不改动（其命中按残留如实登记）：\n" + vP.join("\n") + "\n按《最终简报》写作纪律修订 LoopMail/ToBoss.md 窗口内邮件，" + GC + " add <本轮改动文件逐个显式路径> && " + GC + " commit，返回一句话。",
+      "邮件机械预检未过（一次性修订，修完落盘提交，绝不循环重写）——只修订下列违规行与要求形态，绝不重写未命中的段落；已写成的旧邮件绝不改动（其命中按残留如实登记）：\n" + vP.join("\n") + "\n按《最终简报》写作纪律修订 LoopMail/ToBoss.md 窗口内邮件，" + SGC + " add <本轮改动文件逐个显式路径> && " + SGC + " commit，返回一句话。",
     );
     let recheckP = "";
     try { recheckP = await readRepo("LoopMail/ToBoss.md"); } catch { recheckP = ""; }
