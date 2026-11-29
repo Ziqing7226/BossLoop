@@ -4,7 +4,7 @@
 
 **An AI team that keeps iterating on long-horizon tasks — verifying every round, resuming after every interrupt, reporting to you.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.7-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.8-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -75,6 +75,7 @@ The Research Iteration Loop distills lessons from these research-agent systems �
 - [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) — the pre-data design discipline behind the experiment-design skill: distinct objects, named rivals, replication at the randomization level, and an honestly powered comparison
 - [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) — the pre-commitment evaluation discipline behind the idea-evaluation skill: the fatal-flaws audit before any scoring, the five-dimension value test, and the rule that a data-beaten core mechanism is a refuted premise, never "a few more runs away from holding"
 - [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury) — the due-process discipline behind the review-adjudication skill: the three-way verdict on every review issue (valid-fixable with a close criterion / author-required / invalid-drop on record after an independent recheck) and the drift-guarded revision (frozen claim anchors under the four-state meaning audit)
+- [fcakyon/labrat](https://github.com/fcakyon/labrat) — the execution-time run discipline behind the experiment-operations skill: the pre-flight checklist before long runs (config diffed against a reference run, paths verified by real listings, the code committed with its hash recorded), same-point comparison (proxy and downstream metrics in separate rows — a delta without its progress point is a non-finding), and the probe-hypothesis-smoke-control-claim diagnosis order
 
 The ScientistTwo paper's own Limitations section notes that the system "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs" — a reminder to hold moderate expectations of autonomous research loops, bossloop included.
 
