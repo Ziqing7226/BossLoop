@@ -1,6 +1,6 @@
 # Robust Engineering Loop
 
-**v0.9.9** · collection: `bossloop` · sibling: [Research Iteration Loop](../research-iteration-loop/SPEC.md) · Chinese translation: [SPEC.zh-CN.md](SPEC.zh-CN.md)
+**v0.9.10** · collection: `bossloop` · sibling: [Research Iteration Loop](../research-iteration-loop/SPEC.md) · Chinese translation: [SPEC.zh-CN.md](SPEC.zh-CN.md)
 
 > Give it a requirement. Get back a tested, zero-warning, pushed implementation — one honest round at a time.
 
