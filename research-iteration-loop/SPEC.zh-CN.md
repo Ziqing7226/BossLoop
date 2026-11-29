@@ -1,6 +1,6 @@
 # 科研迭代循环
 
-**v0.9.3** · collection: `bossloop` · sibling: [鲁棒工程循环](../robust-engineering-loop/SPEC.zh-CN.md) · 英文原件：[SPEC.md](SPEC.md)（协议核心）
+**v0.9.4** · collection: `bossloop` · sibling: [鲁棒工程循环](../robust-engineering-loop/SPEC.zh-CN.md) · 英文原件：[SPEC.md](SPEC.md)（协议核心）
 
 > 从一个粗糙的想法出发，在有界、对抗式的循环中打磨它。按期停下，汇报它值不值得你继续投入。
 
@@ -75,6 +75,7 @@
 - **验证手段：** 文件级断言走按路径过滤的 git 命令，绝不 grep `git status --porcelain` 的输出（非 ASCII 路径八进制转义）；账本或交付物的版本号变更须在同一提交内更新所有依赖版本串的断言。
 - 机械断言钉住不变量（相对顺序、唯一性、内容自证），绝不钉住合法操作会改变的快照值——合法的 LoopMail 顶部插入不得被门禁误杀（「第一封邮件」断言是自建的红门）。
 - **中间态诊断：** 端到端通过不等于实质成立——缓存命中、过期产物、静默降级与抄近路都能让结果好看；抽查流水线中间态（阶段产物、日志行、不变量）：异常中间态本身就是带证据的 finding。
+- **完整性扫描（skills/research-integrity.md）：** 裁决前对七类科研失效模式逐类显式排除——实现缺陷过自检、幻觉引用、幻觉结果、捷径依赖、缺陷重铸为洞见、方法造假、框架锁死——每类以证据排除或标记：这类失效看起来像合格的工作，枚举排查是唯一防线。标记即 finding，按失败三分类归类、走正常修复流。
 - 本轮带形式化卡时，selfcheck 对每个戳重跑 Lean 机械门（skills/math-proof.md §4），并把每条写成「已证明」的定理对着它的戳与 claim-map 行核验——无戳的「已证明」是红线；如实降格的失败证明是账本行，不是 finding。
 
 ### 2.5 视觉审阅员 *(强档)*
@@ -217,7 +218,7 @@
 
 - **ZCode** — `implementations/zcode/*.dwf.ts`：ZCode 专属格式；复制进 `~/.zcode/workflows/`，在受测研究仓库内运行。门禁调用 `python Agents/selfcheck.py`，自动回退 `python3`。
 - **任意框架** — 角色 → 子代理，步骤 1–8 → 图节点或编排脚本，门禁 → CI 任务，账本 → 仓库文件，`profile` → 项目配置。按可移植设计；已在一个引擎（ZCode）上验证。
-- **Skills** — `skills/paper-writing.md`、`skills/paper-search.md` 与 `skills/math-proof.md`（集合仓根）：前两者逐页提炼自大学系列课程的论文写作与文献检索纪律，后者是机器验证的数学证明纪律（Lean 4 + Mathlib——类型检查器是唯一的裁判：零 sorry、只认标准公理）。研究员遵循写作 skill；调研员的调研遵循检索 skill；形式化卡遵循 math-proof skill——角色卡内联了必需要点使循环可独立运行，skill 文件是完整参考。移植时把它们与工作流一并复制。
+- **Skills** — `skills/paper-writing.md`、`skills/paper-search.md`、`skills/math-proof.md` 与 `skills/research-integrity.md`（集合仓根）：前两者逐页提炼自大学系列课程的论文写作与文献检索纪律，math-proof 是机器验证的数学证明纪律（Lean 4 + Mathlib——类型检查器是唯一的裁判：零 sorry、只认标准公理），research-integrity 是七类科研失效模式扫描（这类失效看起来像合格的工作——逐类显式排除）。研究员遵循写作 skill；调研员的调研遵循检索 skill；形式化卡遵循 math-proof skill；验证遵循完整性扫描 skill——角色卡内联了必需要点使循环可独立运行，skill 文件是完整参考。移植时把它们与工作流一并复制。
 - **范围** — 本仓库交付的是*迭代*协议。一个更重的深度研究变体（固定的专家评审席、领域护栏）不包含在内。`claim_map` 的标准化 JSON schema 是可能的未来扩展。
 
 ## 12. 许可

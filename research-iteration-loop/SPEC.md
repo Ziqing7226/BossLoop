@@ -1,6 +1,6 @@
 # Research Iteration Loop
 
-**v0.9.3** · collection: `bossloop` · sibling: [Robust Engineering Loop](../robust-engineering-loop/SPEC.md) · Chinese translation: [SPEC.zh-CN.md](SPEC.zh-CN.md)
+**v0.9.4** · collection: `bossloop` · sibling: [Robust Engineering Loop](../robust-engineering-loop/SPEC.md) · Chinese translation: [SPEC.zh-CN.md](SPEC.zh-CN.md)
 
 > Start from a rough idea. Iterate it through bounded, adversarial cycles. Stop on schedule and report whether it deserves more of your life.
 
@@ -75,6 +75,7 @@ The tier annotations are the shipped default and a suggestion only — which mod
 - **Verification means:** file-level assertions go through path-filtered git commands, never a grep over `git status --porcelain` output (non-ASCII paths octal-escape); a version bump of the ledger or a deliverable updates every version-string-dependent assertion in the same commit.
 - Mechanical assertions pin invariants (relative order, uniqueness, content self-attestation), never snapshot values that legal operations change — a legal LoopMail top-insertion must not falsify a gate (a "first mail" assertion is a self-built red gate).
 - **Intermediate-state diagnosis:** a passing end-to-end result does not certify substance — cache hits, stale artifacts, silent degradation and shortcuts can all make a result look good; spot-check intermediate pipeline states (stage artifacts, log lines, invariants): an abnormal intermediate state is a finding with evidence in its own right.
+- **Integrity sweep (`skills/research-integrity.md`):** before the verdict, each of the seven research failure modes — implementation bug passing self-review, hallucinated citation, hallucinated result, shortcut reliance, bug reframed as an insight, methodology fabrication, frame-lock — is explicitly ruled out with evidence or flagged: these failures look like competent work, and enumeration is the only defense. A flag is a finding in its failure-triage class and rides the normal fix flow.
 - When the round carries formalization cards, the selfcheck re-runs the Lean mechanical gate (skills/math-proof.md §4) on every stamp and checks every theorem written as "proven" against its stamp and claim-map row — a proven word without a stamp is a red line; an honestly downgraded failed proof is a ledger row, not a finding.
 
 ### 2.5 Visual Reviewer *(strong tier)*
@@ -217,7 +218,7 @@ Project-specific constraints travel in a `profile` string injected into every ro
 
 - **ZCode** — `implementations/zcode/*.dwf.ts`: ZCode-specific format; copy into `~/.zcode/workflows/` and run from inside the research repo. The gate calls `python Agents/selfcheck.py` and falls back to `python3` automatically.
 - **Any framework** — roles → subagents, steps 1–8 → graph nodes or an orchestration script, the gate → a CI job, the ledger → a repo file, `profile` → project config. Portable by design; validated on one engine (ZCode).
-- **Skills** — `skills/paper-writing.md`, `skills/paper-search.md` and `skills/math-proof.md` (collection repo root) distill paper-writing and literature-search discipline from university lecture series, page by page, and machine-checked math-proof discipline (Lean 4 + Mathlib — the type checker is the only referee: zero sorries, standard axioms only). The Researcher follows the writing skill; the Scout's survey follows the search skill; formalization cards follow the math-proof skill — their personas carry the inline essentials so the loop runs standalone, and the skill files are the full reference. Copy them alongside the workflow when porting.
+- **Skills** — `skills/paper-writing.md`, `skills/paper-search.md`, `skills/math-proof.md` and `skills/research-integrity.md` (collection repo root) distill paper-writing and literature-search discipline from university lecture series, page by page, machine-checked math-proof discipline (Lean 4 + Mathlib — the type checker is the only referee: zero sorries, standard axioms only), and the seven-mode research failure-mode sweep (failures look like competent work — each mode is ruled out explicitly). The Researcher follows the writing skill; the Scout's survey follows the search skill; formalization cards follow the math-proof skill; verification follows the integrity skill — their personas carry the inline essentials so the loop runs standalone, and the skill files are the full reference. Copy them alongside the workflow when porting.
 - **Scope** — this repository ships the *iteration* protocol. A heavier deep-research variant (fixed specialist reviewer bench, domain guardrails) is not included here. `claim_map` as a standardized JSON schema is a possible future extension.
 
 ## 12. License
