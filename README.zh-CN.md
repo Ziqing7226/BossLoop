@@ -4,7 +4,7 @@
 
 **一支在长周期任务上持续自主迭代的 AI 团队——每轮独立验证，中断后从断点续跑，并向你如实汇报。**
 
-[![Version](https://img.shields.io/badge/version-v0.9.6-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.7-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -74,6 +74,7 @@ cp robust-engineering-loop/implementations/zcode/robust-engineering-loop.dwf.ts 
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)——research-integrity skill 背后的七类科研失效模式扫描：科研失效看起来像合格的工作，所以逐类显式排除
 - [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)——experiment-design skill 背后的动手前设计纪律：对象区分、对手指名、重复层级对齐随机化层级、诚实功效的对比
 - [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills)——idea-evaluation skill 背后的承诺前评估纪律：致命缺陷审计先于任何打分、五维价值检验，以及「核心机制被数据打败＝被否证的前提，绝不是再多跑几次就能成立」的规则
+- [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury)——review-adjudication skill 背后的意见裁定纪律：每条评审意见的三档裁定（成立可修带修复标准／须作者或老板定夺／不成立经独立对质记录在案）与防漂移修订（冻结主张锚句的四态含义审计）
 
 ScientistTwo 论文的 Limitations 一节自述该系统 "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs"（尚未能稳定达到引入范式级概念突破的 spotlight 或 oral 水准）——对自主科研循环，包括 bossloop，都宜保持适度预期。
 
