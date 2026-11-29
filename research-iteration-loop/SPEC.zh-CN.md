@@ -1,6 +1,6 @@
 # 科研迭代循环
 
-**v0.9.4** · collection: `bossloop` · sibling: [鲁棒工程循环](../robust-engineering-loop/SPEC.zh-CN.md) · 英文原件：[SPEC.md](SPEC.md)（协议核心）
+**v0.9.5** · collection: `bossloop` · sibling: [鲁棒工程循环](../robust-engineering-loop/SPEC.zh-CN.md) · 英文原件：[SPEC.md](SPEC.md)（协议核心）
 
 > 从一个粗糙的想法出发，在有界、对抗式的循环中打磨它。按期停下，汇报它值不值得你继续投入。
 
@@ -63,6 +63,7 @@
 - **按显式路径提交：** `git add` 在 `git status --porcelain` 盘点后按显式路径执行——绝不 `git add -A` 或 `git add -u`；开局邮件老板所有文件一节里的文件，没有显式卡绝不加、绝不改。
 - 戳记与运行日志的产物名带轮号与尝试号——更早的戳绝不覆盖（覆盖毁掉门禁证据）。
 - **零成本锚点与边界探针：** 搭完整方法之前，先用标准工具锚实验框住表征与预处理假设；每轮跑一个边界实验（方法在哪里断），每条主张写明证据范围——支撑它的数据集与条件。
+- **动手前设计纪律（`skills/experiment-design.md`）：** 每张对比卡在代码动手前过清单——对象标签不合并（机制故事不是预测、预测不是证据、拒绝一个零假设不证明机制）；对手解释先于测试生成（测量伪影、混杂、选择、反向因果——claim map 的区分性证据检查必须针对一个指名的对手，绝不泛泛对照「替代解释」）；重复层级落在随机化层级（同一单元的重复读数只计一次——伪重复）；每个可命名的混杂因子逐个块化或跨其随机化（处理与批次/日期/操作员对齐＝分析救不回的混杂）；功效契约动手前写明——n、效应量、α、功效，效应量绝不编造（能改变决策的最小重要效应优先、带不确定性的试点估计次之、惯例最后且明说），报敏感性范围而非单点，禁事后功效。
 - **数学形式化（math-proof skill）：** 卡片形式化承重主张时，命题即契约——一次写成，绝不为了迁就证明而改；机械门 = 编译退出码 0 ＋ 证明体内零 sorry/admit ＋ `#print axioms` 只列三条标准公理，归档为戳——戳是「已证明」的唯一凭证。工具链缺失就在环境里装齐（安装；通过报告告知用户），绝不找替代。证明失败绝不阻塞本轮：每卡认真一试，先找反例，失败与其证据入账本，该主张在稿件中降格为猜想，开放问题量级的问题记为太难并放弃——只有总工基于新理由重新开卡才重试。
 
 ### 2.4 测试工程师 *(廉价档)*
@@ -218,7 +219,7 @@
 
 - **ZCode** — `implementations/zcode/*.dwf.ts`：ZCode 专属格式；复制进 `~/.zcode/workflows/`，在受测研究仓库内运行。门禁调用 `python Agents/selfcheck.py`，自动回退 `python3`。
 - **任意框架** — 角色 → 子代理，步骤 1–8 → 图节点或编排脚本，门禁 → CI 任务，账本 → 仓库文件，`profile` → 项目配置。按可移植设计；已在一个引擎（ZCode）上验证。
-- **Skills** — `skills/paper-writing.md`、`skills/paper-search.md`、`skills/math-proof.md` 与 `skills/research-integrity.md`（集合仓根）：前两者逐页提炼自大学系列课程的论文写作与文献检索纪律，math-proof 是机器验证的数学证明纪律（Lean 4 + Mathlib——类型检查器是唯一的裁判：零 sorry、只认标准公理），research-integrity 是七类科研失效模式扫描（这类失效看起来像合格的工作——逐类显式排除）。研究员遵循写作 skill；调研员的调研遵循检索 skill；形式化卡遵循 math-proof skill；验证遵循完整性扫描 skill——角色卡内联了必需要点使循环可独立运行，skill 文件是完整参考。移植时把它们与工作流一并复制。
+- **Skills** — `skills/paper-writing.md`、`skills/paper-search.md`、`skills/math-proof.md`、`skills/research-integrity.md` 与 `skills/experiment-design.md`（集合仓根）：前两者逐页提炼自大学系列课程的论文写作与文献检索纪律，math-proof 是机器验证的数学证明纪律（Lean 4 + Mathlib——类型检查器是唯一的裁判：零 sorry、只认标准公理），research-integrity 是七类科研失效模式扫描（这类失效看起来像合格的工作——逐类显式排除），experiment-design 是动手前设计纪律（对象区分、对手指名、重复层级对齐随机化层级、诚实功效）。研究员遵循写作 skill；调研员的调研遵循检索 skill；形式化卡遵循 math-proof skill；验证遵循完整性扫描 skill；对比卡遵循设计 skill——角色卡内联了必需要点使循环可独立运行，skill 文件是完整参考。移植时把它们与工作流一并复制。
 - **范围** — 本仓库交付的是*迭代*协议。一个更重的深度研究变体（固定的专家评审席、领域护栏）不包含在内。`claim_map` 的标准化 JSON schema 是可能的未来扩展。
 
 ## 12. 许可

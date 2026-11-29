@@ -4,7 +4,7 @@
 
 **一支在长周期任务上持续自主迭代的 AI 团队——每轮独立验证，中断后从断点续跑，并向你如实汇报。**
 
-[![Version](https://img.shields.io/badge/version-v0.9.4-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.5-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -72,6 +72,7 @@ cp robust-engineering-loop/implementations/zcode/robust-engineering-loop.dwf.ts 
 - [ScientistTwo](https://scientist-two.github.io/)（[arXiv:2609.19644](https://arxiv.org/abs/2609.19644)）——科研迭代循环的证据归因纪律（区分性证据、协议面指纹、失败三分类、以证据闭环的审稿回应）借鉴自 ScientistTwo 论文
 - [leanprover/skills](https://github.com/leanprover/skills) 与 [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills)——机器验证的数学证明：math-proof skill 背后的一步一验证明纪律与公理教义（零 sorry 且仅标准公理才算证明）
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)——research-integrity skill 背后的七类科研失效模式扫描：科研失效看起来像合格的工作，所以逐类显式排除
+- [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)——experiment-design skill 背后的动手前设计纪律：对象区分、对手指名、重复层级对齐随机化层级、诚实功效的对比
 
 ScientistTwo 论文的 Limitations 一节自述该系统 "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs"（尚未能稳定达到引入范式级概念突破的 spotlight 或 oral 水准）——对自主科研循环，包括 bossloop，都宜保持适度预期。
 
