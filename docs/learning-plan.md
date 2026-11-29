@@ -9,7 +9,7 @@
 | 3 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 13,822 | `repos-100/Supervisor-Skills` | 第 3 轮 | 已吸收 → v0.9.6：承诺前评估纪律（致命缺陷审计先于打分、五维价值检验、被否证前提禁令、三档裁决），改写为 [skills/idea-evaluation.md](../skills/idea-evaluation.md) 并由总工程师引用 |
 | 4 | [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury) | 1,242 | `repos-100/paperjury` | 第 4 轮 | 已吸收 → v0.9.7：评审意见先裁定后处置（三档裁定——成立可修带修复标准／须作者或老板定夺／不成立经独立对质记录在案）＋修订防漂移（冻结主张锚句四态审计），改写为 [skills/review-adjudication.md](../skills/review-adjudication.md) 并由总工程师与研究员引用 |
 | 5 | [fcakyon/labrat](https://github.com/fcakyon/labrat) | 492 | `repos-100/labrat` | 第 5 轮 | 已吸收 → v0.9.8：执行期运行纪律（长运行发射前检查单——配置逐行对照参考运行、路径实测核验、代码与提交哈希同记；同进度点对比——代理/下游分报、不报进度点的差距不构成发现；探针-假设-冒烟-对照-断言诊断顺序），改写为 [skills/experiment-operations.md](../skills/experiment-operations.md) 并由算法工程师引用 |
-| 6 | [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills) | 482 | `repos-100/agent-research-skills` | 第 6 轮 | 待学 |
+| 6 | [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills) | 482 | `repos-100/agent-research-skills` | 第 6 轮 | 已吸收 → v0.9.9：调研作业过程纪律（阶段门——产物落盘且过预先写明的门槛才推进；摘要级总结绝不喂综合；来源分级向下引用并标注预印本状态；多轮新颖性检索循环；视角铺展检索），改写为 [skills/survey-operations.md](../skills/survey-operations.md) 并由调研员与资深读者引用 |
 | 7 | [ShZhao27208/Aut_Sci_Write](https://github.com/ShZhao27208/Aut_Sci_Write) | 294 | `repos-100/Aut_Sci_Write` | 第 7 轮 | 待学 |
 | 8 | [xf686/Meet-Reviewer-2](https://github.com/xf686/Meet-Reviewer-2) | 53 | `repos-100/Meet-Reviewer-2` | 第 8 轮 | 待学 |
 
