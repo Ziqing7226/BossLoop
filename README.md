@@ -4,7 +4,7 @@
 
 **An AI team that keeps iterating on long-horizon tasks — verifying every round, resuming after every interrupt, reporting to you.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.10-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.11-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -78,6 +78,7 @@ The Research Iteration Loop distills lessons from these research-agent systems �
 - [fcakyon/labrat](https://github.com/fcakyon/labrat) — the execution-time run discipline behind the experiment-operations skill: the pre-flight checklist before long runs (config diffed against a reference run, paths verified by real listings, the code committed with its hash recorded), same-point comparison (proxy and downstream metrics in separate rows — a delta without its progress point is a non-finding), and the probe-hypothesis-smoke-control-claim diagnosis order
 - [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills) — the survey-time process discipline behind the survey-operations skill: phase gates (a survey advances only past artifacts on disk meeting a threshold declared before the stage starts), the line that abstract-level summaries never feed a synthesis, source tiers cited downward with preprint status marked, the multi-round novelty loop, and perspective-spread retrieval
 - [ShZhao27208/Aut_Sci_Write](https://github.com/ShZhao27208/Aut_Sci_Write) — the deep-read capture discipline behind the paper-extraction skill: evidence and judgment in two artifacts that never merge, the paper typed before its frame (a review-family paper never forced through a research frame), first-person attribution markers with citations drawn only from searches actually run, honest coverage badges with provenance, and the ordered full-text fallthrough
+- [xf686/Meet-Reviewer-2](https://github.com/xf686/Meet-Reviewer-2) — the pre-verdict review form behind the review-redteam skill: criticism pinned to the draft with missing/unlocated dual states and no naked critiques, the fairness firewall of named illegitimate critiques (deleted or downgraded on a hit), three-color grading that never swaps substance for polish, an adversarial panel that keeps its disagreement and marks predicted outcomes "simulated, never a verdict", and the fix list ordered by impact × cost with honest feasibility labels
 
 The ScientistTwo paper's own Limitations section notes that the system "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs" — a reminder to hold moderate expectations of autonomous research loops, bossloop included.
 
