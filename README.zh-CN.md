@@ -4,7 +4,7 @@
 
 **一支在长周期任务上持续自主迭代的 AI 团队——每轮独立验证，中断后从断点续跑，并向你如实汇报。**
 
-[![Version](https://img.shields.io/badge/version-v0.9.15-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v1.0.0--pre-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -77,13 +77,13 @@ cp robust-engineering-loop/implementations/zcode/robust-engineering-loop.dwf.ts 
 - [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury)——review-adjudication skill 背后的意见裁定纪律：每条评审意见的三档裁定（成立可修带修复标准／须作者或老板定夺／不成立经独立对质记录在案）与防漂移修订（冻结主张锚句的四态含义审计）
 - [fcakyon/labrat](https://github.com/fcakyon/labrat)——experiment-discipline skill 运行半背后的执行期运行纪律：长运行的发射前检查单（配置逐行对照参考运行、路径用真实列表核验、代码已提交且记录哈希）、同进度点对比（代理与下游指标分两行分开报，不报进度点的差距不构成发现）与探针-假设-冒烟-对照-断言的诊断顺序
 - [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills)——survey-operations skill 背后的调研作业过程纪律：阶段门（调研只在产物落盘且过预先写明的门槛后推进）、摘要级总结绝不喂综合的红线、来源分级向下引用并标注预印本状态、多轮新颖性检索循环与视角铺展检索
-- [ShZhao27208/Aut_Sci_Write](https://github.com/ShZhao27208/Aut_Sci_Write)——paper-extraction skill 背后的深读捕获纪律：证据与判断以两份永不合并的产物落盘、先分类论文类型再选框架（综述族文献绝不被硬塞进研究框架）、第一人称归因标记与只出自本轮实跑检索的外引、诚实覆盖徽章＋出处块、有序全文回退
+- [ShZhao27208/Aut_Sci_Write](https://github.com/ShZhao27208/Aut_Sci_Write)——paper-extraction skill 背后的深读捕获纪律：证据与判断以两份永不合并的产物落盘、先分类论文类型再选框架（综述族文献绝不被硬塞进研究框架）、第一人称归因标记与只出自本轮实跑检索的外引、诚实覆盖徽章＋出处块、有序全文回退——并取 [Future-House/paper-qa](https://github.com/Future-House/paper-qa) 的引用落证（引用键对照证据映射剥离、引用格式反例随问句携带）
 - [xf686/Meet-Reviewer-2](https://github.com/xf686/Meet-Reviewer-2)——review-redteam skill 背后的判决前评审形态：批评钉死稿件位置、缺失/未定位双态、绝不裸批评，不正当批评黑名单的公正性防火墙（命中即删或降级为温和建议），三色分级绝不把实质粉饰成打磨，对抗面板保留分歧、预测结局标注「模拟，非判决」，修补清单按影响×成本排序＋可行性三档诚实标注
 
 ScientistTwo 论文的 Limitations 一节自述该系统 "does not yet consistently achieve the caliber of spotlight or oral presentations that introduce paradigm-shifting conceptual breakthroughs"（尚未能稳定达到引入范式级概念突破的 spotlight 或 oral 水准）——对自主科研循环，包括 bossloop，都宜保持适度预期。
 
 ## 许可与引用
 
-文档：CC BY 4.0（根 `LICENSE`），须署名；代码：Apache-2.0（`implementations/*/LICENSE-Apache-2.0`）。见 [CITATION.cff](CITATION.cff)。
+文档：CC BY 4.0（根 `LICENSE`），须署名；代码：Apache-2.0（`*/implementations/zcode/LICENSE-Apache-2.0`）。见 [CITATION.cff](CITATION.cff)。
 
 例外：`skills/idea-evaluation.md` 提炼自 [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills)，按 CC BY-NC-SA 4.0（非商业使用、相同方式共享）分发，不受上述许可覆盖。
