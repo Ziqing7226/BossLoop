@@ -4,7 +4,7 @@
 
 **An AI team that keeps iterating on long-horizon tasks — verifying every round, resuming after every interrupt, reporting to you.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.14-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.15-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
