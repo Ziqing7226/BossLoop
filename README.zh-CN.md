@@ -4,7 +4,7 @@
 
 **一支在长周期任务上持续自主迭代的 AI 团队——每轮独立验证，中断后从断点续跑，并向你如实汇报。**
 
-[![Version](https://img.shields.io/badge/version-v0.9.13-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v0.9.14-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -72,10 +72,10 @@ cp robust-engineering-loop/implementations/zcode/robust-engineering-loop.dwf.ts 
 - [ScientistTwo](https://scientist-two.github.io/)（[arXiv:2609.19644](https://arxiv.org/abs/2609.19644)）——科研迭代循环的证据归因纪律（区分性证据、协议面指纹、失败三分类、以证据闭环的审稿回应）借鉴自 ScientistTwo 论文
 - [leanprover/skills](https://github.com/leanprover/skills) 与 [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills)——机器验证的数学证明：math-proof skill 背后的一步一验证明纪律与公理教义（零 sorry 且仅标准公理才算证明）
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)——research-integrity skill 背后的七类科研失效模式扫描：科研失效看起来像合格的工作，所以逐类显式排除
-- [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)——experiment-design skill 背后的动手前设计纪律：对象区分、对手指名、重复层级对齐随机化层级、诚实功效的对比
+- [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)——experiment-discipline skill 设计半背后的动手前设计纪律：对象区分、对手指名、重复层级对齐随机化层级、诚实功效的对比
 - [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills)——idea-evaluation skill 背后的承诺前评估纪律：致命缺陷审计先于任何打分、五维价值检验，以及「核心机制被数据打败＝被否证的前提，绝不是再多跑几次就能成立」的规则
 - [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury)——review-adjudication skill 背后的意见裁定纪律：每条评审意见的三档裁定（成立可修带修复标准／须作者或老板定夺／不成立经独立对质记录在案）与防漂移修订（冻结主张锚句的四态含义审计）
-- [fcakyon/labrat](https://github.com/fcakyon/labrat)——experiment-operations skill 背后的执行期运行纪律：长运行的发射前检查单（配置逐行对照参考运行、路径用真实列表核验、代码已提交且记录哈希）、同进度点对比（代理与下游指标分两行分开报，不报进度点的差距不构成发现）与探针-假设-冒烟-对照-断言的诊断顺序
+- [fcakyon/labrat](https://github.com/fcakyon/labrat)——experiment-discipline skill 运行半背后的执行期运行纪律：长运行的发射前检查单（配置逐行对照参考运行、路径用真实列表核验、代码已提交且记录哈希）、同进度点对比（代理与下游指标分两行分开报，不报进度点的差距不构成发现）与探针-假设-冒烟-对照-断言的诊断顺序
 - [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills)——survey-operations skill 背后的调研作业过程纪律：阶段门（调研只在产物落盘且过预先写明的门槛后推进）、摘要级总结绝不喂综合的红线、来源分级向下引用并标注预印本状态、多轮新颖性检索循环与视角铺展检索
 - [ShZhao27208/Aut_Sci_Write](https://github.com/ShZhao27208/Aut_Sci_Write)——paper-extraction skill 背后的深读捕获纪律：证据与判断以两份永不合并的产物落盘、先分类论文类型再选框架（综述族文献绝不被硬塞进研究框架）、第一人称归因标记与只出自本轮实跑检索的外引、诚实覆盖徽章＋出处块、有序全文回退
 - [xf686/Meet-Reviewer-2](https://github.com/xf686/Meet-Reviewer-2)——review-redteam skill 背后的判决前评审形态：批评钉死稿件位置、缺失/未定位双态、绝不裸批评，不正当批评黑名单的公正性防火墙（命中即删或降级为温和建议），三色分级绝不把实质粉饰成打磨，对抗面板保留分歧、预测结局标注「模拟，非判决」，修补清单按影响×成本排序＋可行性三档诚实标注
