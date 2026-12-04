@@ -4,8 +4,8 @@ message: >-
   please mention this work.
 type: software
 title: bossloop
-version: v1.0.0-pre
-date-released: "2026-12-03"
+version: v0.9.16
+date-released: "2026-12-04"
 authors:
   - alias: Ziqing7226
 repository-code: "https://github.com/Ziqing7226/BossLoop"
@@ -14,7 +14,7 @@ abstract: >-
   implementations) for bounded loops run by autonomous AI teams:
   idea validation through build-test cycles with completion-gated
   peer review, and robust
-  engineering development through plan-build-cold-test-amend-push
+  engineering development through plan-build-cold-test-rework-push
   rounds — each loop hard-stops on schedule and reports honestly
   to the boss. Each member's model is configurable per role; the
   shipped tiering (strong for planning and review, cheap for build
