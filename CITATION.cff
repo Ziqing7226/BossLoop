@@ -4,8 +4,8 @@ message: >-
   please mention this work.
 type: software
 title: bossloop
-version: v0.9.16
-date-released: "2026-12-04"
+version: v0.9.19
+date-released: "2026-12-15"
 authors:
   - alias: Ziqing7226
 repository-code: "https://github.com/Ziqing7226/BossLoop"
