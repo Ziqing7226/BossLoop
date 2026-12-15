@@ -1,5 +1,5 @@
 /* zcode-workflow
-description: 科研迭代循环（v0.9.19）：从一个粗糙想法出发，N 轮有界迭代判断它值不值得深挖。开局调研员先行检索参考（许可分诊＋参考覆盖度分诊），总工做任务形态判定（单卡默认、分解须理由、判据现象化）。每轮：总工依据最新审稿重组方案组合（1–3；审稿意见先裁定后处置——成立可修带修复标准／须作者或老板定夺绝不静默搁置／不成立经独立对质记录在案；实证类审稿质询只以证据闭环）→ 算法工程师三级执行（数字只出自 FULL 级端到端对比；长运行先过发射前检查单——配置逐行对照参考运行、路径实测核验、代码与提交哈希同记，跨运行读数对齐同进度点且代理/下游分报，失败诊断按探针→假设→冒烟→对照→断言走）→ 测试工程师独立验证（claim→evidence 映射表——机制类主张须附区分性证据 + 七类科研失效模式完整性扫描（这类失效看起来像合格的工作，逐类显式排除）+ 含 canary 与提交隐私断言的 selfcheck 机械门禁 + 协议面指纹防评测面漂移，测试基建归其所有；失败三分类定流向）＋承重数学主张的 Lean 形式化（机械门：编译零 sorry＋仅标准公理）→ 修复补充 → 研究员修订稿件（冻结主张锚句的四态防漂移审计）→ 编辑盲审（相邻领域审稿人 + 通读文献的资深读者，每轮新颖性核查与实验死亡率入档，评审生成过证据绑定＋公正性防火墙——批评钉死出处、缺失/未定位双态、三色分级不换装、分歧保留共识置顶、模拟非判决，修订按影响×成本排序）；N 轮硬停出《初步评估报告》，账本断点续跑；破坏性操作只申报、强档总工裁决后按批准执行，不转交用户；盲审完工门控（中间轮工程门禁+轻量查新）；自检回复制（修复后确认回复，红线不可用重定界或上报绕过）；开局并入同仓既往老板确立且未取代的验收规则、老板建议句登记期待项；调研员深挖文献自带仓库与互引、资源归档 Agents/refs/，深调研走阶段门（逐阶段产物落盘过门槛才推进、摘要级总结绝不喂综合、来源分级引用带预印本标记、查新至少三轮检索-评估循环）；协议面指纹改用 sha256/node（脱离 git）；脚手架（Agents/LoopMail 内务）落 bossloop 分支工作树、主分支只收工作提交与交付物；模型分档 tiered/uniform（档位是建议默认，每角色可自由配置）。
+description: 科研迭代循环（v0.9.20）：从一个粗糙想法出发，N 轮有界迭代判断它值不值得深挖。开局调研员先行检索参考（许可分诊＋参考覆盖度分诊），总工做任务形态判定（单卡默认、分解须理由、判据现象化）。每轮：总工依据最新审稿重组方案组合（1–3；审稿意见先裁定后处置——成立可修带修复标准／须作者或老板定夺绝不静默搁置／不成立经独立对质记录在案；实证类审稿质询只以证据闭环）→ 算法工程师三级执行（数字只出自 FULL 级端到端对比；长运行先过发射前检查单——配置逐行对照参考运行、路径实测核验、代码与提交哈希同记，跨运行读数对齐同进度点且代理/下游分报，失败诊断按探针→假设→冒烟→对照→断言走）→ 测试工程师独立验证（claim→evidence 映射表——机制类主张须附区分性证据 + 七类科研失效模式完整性扫描（这类失效看起来像合格的工作，逐类显式排除）+ 含 canary 与提交隐私断言的 selfcheck 机械门禁 + 协议面指纹防评测面漂移，测试基建归其所有；失败三分类定流向）＋承重数学主张的 Lean 形式化（机械门：编译零 sorry＋仅标准公理）→ 修复补充 → 研究员修订稿件（冻结主张锚句的四态防漂移审计）→ 编辑盲审（相邻领域审稿人 + 通读文献的资深读者，每轮新颖性核查与实验死亡率入档，评审生成过证据绑定＋公正性防火墙——批评钉死出处、缺失/未定位双态、三色分级不换装、分歧保留共识置顶、模拟非判决，修订按影响×成本排序）；N 轮硬停出《初步评估报告》，账本断点续跑；破坏性操作只申报、强档总工裁决后按批准执行，不转交用户；盲审完工门控（中间轮工程门禁+轻量查新）；自检回复制（修复后确认回复，红线不可用重定界或上报绕过）；开局并入同仓既往老板确立且未取代的验收规则、老板建议句登记期待项；调研员深挖文献自带仓库与互引、资源归档 Agents/refs/，深调研走阶段门（逐阶段产物落盘过门槛才推进、摘要级总结绝不喂综合、来源分级引用带预印本标记、查新至少三轮检索-评估循环）；协议面指纹改用 sha256/node（脱离 git）；脚手架（Agents/LoopMail 内务）落 bossloop 分支工作树、主分支只收工作提交与交付物；模型分档 tiered/uniform（档位是建议默认，每角色可自由配置）。
 args:
   requirement:
     type: string
@@ -778,8 +778,8 @@ if (branchR === "HEAD") {
 }
 const rawResumeR = Math.round(survey.resumeFrom);
 if (!Number.isFinite(rawResumeR) || rawResumeR < 0) log("警告：resumeFrom 无效（" + String(survey.resumeFrom) + "）——按 0 处理（如实记录）");
-if (Number.isFinite(rawResumeR) && rawResumeR >= rounds) { roundsOverrunR = true; log("警告：账本/总工申报已完成 " + rawResumeR + " 轮，本次承诺轮数 " + rounds + "（已完成 ≥ 承诺）——startRound=" + (rawResumeR + 1) + " 越过轮数上限，本次运行零新轮可执行；如非有意全完成续跑，请把 rounds 设为 已完成轮数＋想要的新轮数 后重发"); } // 披露条件与零轮判据对齐（startRound>rounds 当且仅当 resumeFrom>=rounds）：原 > 号在 resumeFrom==rounds 时漏披露、把零轮伪装成正常「全完成续跑」；旗标注入评估问句（家族审计 #2）
 const startRound = Number.isFinite(rawResumeR) && rawResumeR >= 0 ? Math.max(1, Math.min(rounds + 1, rawResumeR + 1)) : 1;
+if (Number.isFinite(rawResumeR) && rawResumeR >= rounds) { roundsOverrunR = true; log("警告：账本/总工申报已完成 " + rawResumeR + " 轮，本次承诺轮数 " + rounds + "（已完成 ≥ 承诺，resumeFrom+1=" + (rawResumeR + 1) + " 越过轮数上限）——startRound 钳制为 " + startRound + "，本次运行零新轮可执行；如非有意全完成续跑，请把 rounds 设为 已完成轮数＋想要的新轮数 后重发"); } // 披露条件与零轮判据对齐（startRound>rounds 当且仅当 resumeFrom>=rounds）：原 > 号在 resumeFrom==rounds 时漏披露、把零轮伪装成正常「全完成续跑」；旗标注入评估问句（家族审计 #2）；startRound 计算上移至披露臂之前、日志改打钳制值＋原始算术（冷启动审计发现3：原日志把未钳制的 resumeFrom+1 当作 startRound 打印——rounds=3、resumeFrom=10 时日志写 11、实际钳制为 4，按日志数字对账会对不上）
 if (startRound > 1) log("账本显示已完成 " + (startRound - 1) + " 轮，从第 " + startRound + " 轮续跑");
 
 let algo = agent("算法工程师", persona(ALGO_ZH + PROFILE_LINE, CHEAP)); // 廉价模型档
@@ -1473,6 +1473,14 @@ for (let round = startRound; round <= rounds; round++) {
     bossBreakBasisR = (compR.stopBasis || "").slice(0, 200);
     log("完工判定（第 " + round + " 轮）：" + (reviewDueR ? "完工——开启盲审" : "未完工（" + completionBasisR + "）——跳过盲审与全稿修订，跑轻量查新") + (bossBreakR ? "；老板停机条件已满足（" + bossBreakBasisR + "）——本轮收尾后停机" : ""));
   }
+  else if ((round === rounds || bossReviewOrderR) && !bossStopR) { // 停机条件判定兜底（冷启动审计发现2，第3轮扩展）：round===rounds（末轮）与 bossReviewOrderR（老板【老板审稿】令强制轮）都让完工判定整体跳过——条件恰在本轮收尾满足时，持续型晚一轮才判、瞬态型永不判，报告按「硬停」口径交付、账本行不带条件原话，与 SPEC「原话逐字入评估报告与账本」相悖；bossStopR 真时老板已亲手写停点标记、由其既有通道逐字披露，不再问条件
+    const stopR = await chief.ask<{ stopNow: boolean; stopBasis: string }>(
+      "停机条件判定（老板口头可设）：本轮的完工判定被跳过——或因本轮是承诺的最后一轮（盲审已因末轮在即开启），或因老板【老板审稿】令强制本轮盲审、完工判定让路；完工与否可以不问，但老板口头停机条件恰在本轮收尾满足时仍须判定，否则报告只能按「硬停」口径交付、账本行不带条件原话。读老板原话（LoopMail/ToBoss.md 开局邮件的「要求与验收标准」与「逐句清点」两节——requirement 与 focus 的原话都在其中逐字在档、续跑重放也不丢——及 LoopMail/FromBoss.md）。老板要求无尽迭代、或根本没给停机条件 → stopNow=false（绝不臆造停机条件——默认永不会因完工而停机）。老板给出了停机条件（如「第 N 轮后停」「某指标达到即停」「跑完某方案即停」）→ 判本轮收尾后该条件是否已满足：已满足则 stopNow=true 且 stopBasis 逐字引用老板的停机条件原话；未满足则 stopNow=false。",
+    );
+    bossBreakR = stopR.stopNow === true;
+    bossBreakBasisR = (stopR.stopBasis || "").slice(0, 200);
+    log("停机条件判定（第 " + round + " 轮）：" + (bossBreakR ? "老板停机条件已满足（" + bossBreakBasisR + "）——本轮收尾即停出评估报告" : "老板未给停机条件或条件未满足——按承诺轮数硬停"));
+  }
   let paper = "";
   let digest = "";
   let reviews: Review[] = [];
@@ -1570,7 +1578,7 @@ for (let round = startRound; round <= rounds; round++) {
   const head0 = await HEADR(); // 瞬态失败重试（B#25）——存档核验不再裸读
   const reviewArchR = reviewDueR ? "审稿团 " + nR + " 人中缺席 " + absentNR + " 人" : "本轮未开启盲审（完工判定未过；工程门禁：" + gate.slice(0, 60) + "；轻量查新已跑）";
   const archived = await chief.ask<string>(
-    "把本轮记入 Agents/ledger.md（头部含仓库标识行" + (repoRoot ? "：" + repoRoot : "") + "与一行一轮的目录：本轮先更新目录行、再追加详情；" + reviewArchR + "）：任务/产出（" + (dev.summary || "").slice(0, 400) + "）/存档前 HEAD " + (head0 !== "" ? head0.slice(0, 7) : "空树或读取失败") + "/危险操作裁决（" + dangerLog + (inheritedLogR !== "无" ? "；继承机制申报：" + inheritedLogR : "") + "）/测试（覆盖声明：" + (verdict.coverage || "").slice(0, 300) + "；视觉审阅：" + visualNoteR.slice(0, 200) + (histIssLedgerR !== "" ? "；历史产物挂账：" + histIssLedgerR.slice(0, 400) : "") + "；claim_map 豁免 " + (exemptCountR >= 0 ? "登记 " + exemptCountR + " 个数字" : "计数未核查——实质核查未完成") + "）/审稿（" + digest.slice(0, 1200) + "）/遗留与否决（各带理由，无则写「无」）/下轮方向。然后两笔提交分开：先脚手架（账本）——" + SGC + " add Agents/ledger.md && " + SGC + " commit（进 bossloop 分支）；再本轮工作文件——" + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit（备份推送由编排器执行并核验，你不执行 push；向云端发布永远是老板的明确动作）。返回一句话。",
+    "把本轮记入 Agents/ledger.md（头部含仓库标识行" + (repoRoot ? "：" + repoRoot : "") + "与一行一轮的目录：本轮先更新目录行、再追加详情；" + reviewArchR + "）：任务/产出（" + (dev.summary || "").slice(0, 400) + "）/存档前 HEAD " + (head0 !== "" ? head0.slice(0, 7) : "空树或读取失败") + "/危险操作裁决（" + dangerLog + (inheritedLogR !== "无" ? "；继承机制申报：" + inheritedLogR : "") + "）/测试（覆盖声明：" + (verdict.coverage || "").slice(0, 300) + "；视觉审阅：" + visualNoteR.slice(0, 200) + (histIssLedgerR !== "" ? "；历史产物挂账：" + histIssLedgerR.slice(0, 400) : "") + "；claim_map 豁免 " + (exemptCountR >= 0 ? "登记 " + exemptCountR + " 个数字" : "计数未核查——实质核查未完成") + "）/审稿（" + digest.slice(0, 1200) + "）/遗留与否决（各带理由，无则写「无」）" + (bossBreakR ? "/停机条件（老板口头，逐字）：" + bossBreakBasisR : "") + "/下轮方向。然后两笔提交分开：先脚手架（账本）——" + SGC + " add Agents/ledger.md && " + SGC + " commit（进 bossloop 分支）；再本轮工作文件——" + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit（备份推送由编排器执行并核验，你不执行 push；向云端发布永远是老板的明确动作）。返回一句话。",
   );
   const head1 = await HEADR(); // 瞬态失败重试（B#25）——存档核验不再裸读
   let commitOk = head1 !== "" && head1 !== head0;
@@ -1707,7 +1715,7 @@ if (!bossStopR && closingBossNoteR.split(/\r?\n/).some((l) => l.trim() === "【�
 const resumeNote = rows.length === 0 && !bossStopR ? "账本显示全部轮次已完成，本次运行直接从账本与存档产物出评估报告。" : "";
 let evalResult = await chief.ask<EvalReport>(
   "老板原话（requirement，逐字）：" + idea + (focus ? "\n老板本次关注点：" + focus : "") + "\n" +
-  resumeNote + (bossStopR ? "老板停点：计划 " + rounds + " 轮，实际执行 " + rows.length + " 轮即停（老板在 FromBoss 写下【老板停点】）。" : bossBreakR ? "老板停机条件满足，计划 " + rounds + " 轮，实际执行 " + rows.length + " 轮即停（停机条件：" + bossBreakBasisR + "）。" : rounds + " 轮已完成，硬停。") + "最新一轮审稿意见（更早各轮见账本 rows 摘要）：\n" + plan.slice(0, 6000) + "\n" +
+  resumeNote + (bossStopR ? "老板停点：计划 " + rounds + " 轮，实际执行 " + rows.length + " 轮即停（老板在 FromBoss 写下【老板停点】）。" + (bossBreakR ? "另：本轮停机条件判定已满足——老板口头停机条件原话逐字如下（报告引用该条件时必须逐字照抄、不得转述）：" + bossBreakBasisR + "。" : "") : bossBreakR ? "老板停机条件满足，计划 " + rounds + " 轮，实际执行 " + rows.length + " 轮即停。停机条件原话逐字如下（报告引用该条件时必须逐字照抄、不得转述）：" + bossBreakBasisR + "。" : rounds + " 轮已完成，硬停。") + "最新一轮审稿意见（更早各轮见账本 rows 摘要）：\n" + plan.slice(0, 6000) + "\n" +
   "轮次记录（含每轮实验死亡率 experiments 字段）：" + JSON.stringify(rows) + "\n" +
   (roundsOverrunR ? "【轮数超限或已达上限】账本/总工申报的已完成轮数已达或超过本次承诺轮数——本次运行未执行任何轮次（零新轮），此异常已在本报告向老板如实说明；如需再跑新轮须把 rounds 调高后重发。\n" : "") +
   (reviewSkippedR > 0 ? "【盲审范围】本次运行共 " + reviewSkippedR + " 轮未开启盲审（完工判定未过；工程门禁照常）——报告必须显式注明盲审只覆盖已审轮次，绝不让老板误以为每轮都经过审稿团。\n" : "") +
@@ -1763,7 +1771,7 @@ try {
 }
 
 {
-  const gateRedR2 = reconGap !== "" || roundsOverrunR || reviewSkippedR > 0 || unverifiedNotesR.length > 0 || confirmRejectsR.length > 0 || dangerUnverifiedNote !== "" || misunderstandingNote !== "" || round1FullMissing || bossStopR;
+  const gateRedR2 = reconGap !== "" || roundsOverrunR || reviewSkippedR > 0 || unverifiedNotesR.length > 0 || confirmRejectsR.length > 0 || dangerUnverifiedNote !== "" || misunderstandingNote !== "" || round1FullMissing || bossStopR || bossBreakR;
   const vP = await mailPrecheckR(evalOnDisk.slice(0, Math.max(0, evalOnDisk.length - toBossLen0R)), gateRedR2, true);
   if (evalOnDisk === "") log("邮件机械预检：ToBoss 读取失败——预检未运行（如实记录）");
   else if (vP.length > 0) {
@@ -1841,7 +1849,7 @@ const md = [
   "---",
   "说明：预期成功率是定性判断的数值化表达，非校准概率；审稿人原话未经改写，可能与总判断不一致。",
 ].join("\n");
-await artifact.markdown("report", md, { title: "初步评估报告（投递副本）", description: (/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000)) ? "正本在 LoopMail/ToBoss.md 最新邮件" : "⚠ 正本未落盘（补写失败）——本副本为唯一交付表述") + "；" + (bossStopR ? "老板停点：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" : (startRound > rounds ? "全部 " + rounds + " 轮此前已完成（全完成续跑复核）的 go/no-go 评估" : rounds + " 轮硬停后的 go/no-go 评估")), primary: true });
+await artifact.markdown("report", md, { title: "初步评估报告（投递副本）", description: (/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000)) ? "正本在 LoopMail/ToBoss.md 最新邮件" : "⚠ 正本未落盘（补写失败）——本副本为唯一交付表述") + "；" + (bossStopR ? "老板停点：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" + (bossBreakR ? "（另：口头停机条件已满足——原话见报告与账本末轮行）" : "") : bossBreakR ? "老板停机条件满足：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" : (startRound > rounds ? "全部 " + rounds + " 轮此前已完成（全完成续跑复核）的 go/no-go 评估" : rounds + " 轮硬停后的 go/no-go 评估")), primary: true });
 
 return {
   conclusion: evalResult.advice,
