@@ -4,7 +4,9 @@
 
 **An AI team that keeps iterating on long-horizon tasks — verifying every round, resuming after every interrupt, reporting to you.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.20-blue)](CITATION.cff)
+*No matter how strong your AI employees get, you need a good organization — stronger models give you stronger employees; a good organization keeps long-horizon work steady.*
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -40,6 +42,7 @@ Cheaper tokens. Self-iteration. Solid output.
 
 ## Quick start
 
+- **Choose:** not sure which loop fits? Hand the task to your AI agent — it can judge from the protocols; the final call stays yours.
 - **Deploy:** have your AI coding agent do it; state the task's **core goal** and **suggested means** in the prompt.
 - **Models:** which model each member runs on is yours to configure — the shipped tiering is a suggested default, not a requirement; judge for yourself.
 - **Read reports:** each delivery report lands as a mail in `LoopMail/ToBoss.md` of **the repository being worked on**, newest first.

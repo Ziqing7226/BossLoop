@@ -4,7 +4,9 @@
 
 **一支在长周期任务上持续自主迭代的 AI 团队——每轮独立验证，中断后从断点续跑，并向你如实汇报。**
 
-[![Version](https://img.shields.io/badge/version-v0.9.20-blue)](CITATION.cff)
+*无论你的员工有多强，你都需要一个好的组织——模型进化给你更强的员工，好的组织让长程任务行稳致远。*
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -40,6 +42,7 @@ bossloop 是两个开源 Agent 工作流，为一个会话装不下的长任务�
 
 ## 快速开始
 
+- **选循环**：拿不定哪个循环合适？把任务交给 AI Agent，让它对照协议判断——最终决定由你做。
 - **部署**：让 AI 编码 Agent 来做；建议在提示词里说明任务的**核心目标**与**建议手段**。
 - **模型**：每个成员接什么模型由你配置；默认分档只是建议——由你自行判断。
 - **看汇报**：交付汇报以邮件形式出现在**要开发的仓库**的 `LoopMail/ToBoss.md`，新邮件在顶部。

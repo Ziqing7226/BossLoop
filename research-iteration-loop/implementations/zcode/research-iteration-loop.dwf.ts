@@ -1,5 +1,5 @@
 /* zcode-workflow
-description: 科研迭代循环（v0.9.20）：从一个粗糙想法出发，N 轮有界迭代判断它值不值得深挖。开局调研员先行检索参考（许可分诊＋参考覆盖度分诊），总工做任务形态判定（单卡默认、分解须理由、判据现象化）。每轮：总工依据最新审稿重组方案组合（1–3；审稿意见先裁定后处置——成立可修带修复标准／须作者或老板定夺绝不静默搁置／不成立经独立对质记录在案；实证类审稿质询只以证据闭环）→ 算法工程师三级执行（数字只出自 FULL 级端到端对比；长运行先过发射前检查单——配置逐行对照参考运行、路径实测核验、代码与提交哈希同记，跨运行读数对齐同进度点且代理/下游分报，失败诊断按探针→假设→冒烟→对照→断言走）→ 测试工程师独立验证（claim→evidence 映射表——机制类主张须附区分性证据 + 七类科研失效模式完整性扫描（这类失效看起来像合格的工作，逐类显式排除）+ 含 canary 与提交隐私断言的 selfcheck 机械门禁 + 协议面指纹防评测面漂移，测试基建归其所有；失败三分类定流向）＋承重数学主张的 Lean 形式化（机械门：编译零 sorry＋仅标准公理）→ 修复补充 → 研究员修订稿件（冻结主张锚句的四态防漂移审计）→ 编辑盲审（相邻领域审稿人 + 通读文献的资深读者，每轮新颖性核查与实验死亡率入档，评审生成过证据绑定＋公正性防火墙——批评钉死出处、缺失/未定位双态、三色分级不换装、分歧保留共识置顶、模拟非判决，修订按影响×成本排序）；N 轮硬停出《初步评估报告》，账本断点续跑；破坏性操作只申报、强档总工裁决后按批准执行，不转交用户；盲审完工门控（中间轮工程门禁+轻量查新）；自检回复制（修复后确认回复，红线不可用重定界或上报绕过）；开局并入同仓既往老板确立且未取代的验收规则、老板建议句登记期待项；调研员深挖文献自带仓库与互引、资源归档 Agents/refs/，深调研走阶段门（逐阶段产物落盘过门槛才推进、摘要级总结绝不喂综合、来源分级引用带预印本标记、查新至少三轮检索-评估循环）；协议面指纹改用 sha256/node（脱离 git）；脚手架（Agents/LoopMail 内务）落 bossloop 分支工作树、主分支只收工作提交与交付物；模型分档 tiered/uniform（档位是建议默认，每角色可自由配置）。
+description: 科研迭代循环（v1.0.0）：从一个粗糙想法出发，N 轮有界迭代判断它值不值得深挖。开局调研员先行检索参考（许可分诊＋参考覆盖度分诊），总工做任务形态判定（单卡默认、分解须理由、判据现象化）。每轮：总工依据最新审稿重组方案组合（1–3；审稿意见先裁定后处置——成立可修带修复标准／须作者或老板定夺绝不静默搁置／不成立经独立对质记录在案；实证类审稿质询只以证据闭环）→ 开发工程师三级执行（数字只出自 FULL 级端到端对比；长运行先过发射前检查单——配置逐行对照参考运行、路径实测核验、代码与提交哈希同记，跨运行读数对齐同进度点且代理/下游分报，失败诊断按探针→假设→冒烟→对照→断言走）→ 测试工程师独立验证（claim→evidence 映射表——机制类主张须附区分性证据 + 七类科研失效模式完整性扫描（这类失效看起来像合格的工作，逐类显式排除）+ 含 canary 与提交隐私断言的 selfcheck 机械门禁 + 协议面指纹防评测面漂移，测试基建归其所有；失败三分类定流向）＋承重数学主张的 Lean 形式化（机械门：编译零 sorry＋仅标准公理）→ 修复补充 → 研究员修订稿件（冻结主张锚句的四态防漂移审计）→ 编辑盲审（相邻领域审稿人 + 通读文献的资深读者，每轮新颖性核查与实验死亡率入档，评审生成过证据绑定＋公正性防火墙——批评钉死出处、缺失/未定位双态、三色分级不换装、分歧保留共识置顶、模拟非判决，修订按影响×成本排序）；N 轮硬停出《初步评估报告》，账本断点续跑；破坏性操作只申报、强档总工裁决后按批准执行，不转交用户；盲审完工门控（中间轮工程门禁+轻量查新）；自检回复制（修复后确认回复，红线不可用重定界或上报绕过）；开局并入同仓既往老板确立且未取代的验收规则、老板建议句登记期待项；调研员深挖文献自带仓库与互引、资源归档 Agents/refs/，深调研走阶段门（逐阶段产物落盘过门槛才推进、摘要级总结绝不喂综合、来源分级引用带预印本标记、查新至少三轮检索-评估循环）；协议面指纹改用 sha256/node（脱离 git）；脚手架（Agents/LoopMail 内务）落 bossloop 分支工作树、主分支只收工作提交与交付物；模型分档 tiered/uniform（档位是建议默认，每角色可自由配置）。
 args:
   requirement:
     type: string
@@ -24,7 +24,7 @@ args:
   models:
     type: string
     default: "tiered"
-    description: 模型分档（建议默认，每个角色接什么模型由部署者决定、改脚本内模型常量即可）：tiered = 分析类角色（总工/编辑/审稿/文献读者）用强模型、实践类角色（算法/测试/研究员/调研员）用廉价模型（本参考实现为 GLM-5.3 与 GLM-5.3-Flash），uniform = 全部随会话模型（不声明任何模型，任何套餐可直接启动）
+    description: 模型分档（建议默认，每个角色接什么模型由部署者决定、改脚本内模型常量即可）：tiered = 分析类角色（总工/编辑/审稿/文献读者）用强模型、实践类角色（开发/测试/研究员/调研员）用廉价模型（本参考实现为 GLM-5.3 与 GLM-5.3-Flash），uniform = 全部随会话模型（不声明任何模型，任何套餐可直接启动）
   visualReview:
     type: string
     default: "auto"
@@ -236,7 +236,7 @@ const CHIEF_ZH = [
 ].join("\n");
 
 const ALGO_ZH = [
-  "你是算法工程师：实现方案/复现竞品。端到端真实跑，每个数字注明口径（数据、窗口、单位、每个累加器含义）；与已有工作对比前先建口径对照表（各家原始约定/数据集/指标定义），主张数字优先用口径无关单位。测试与调试脚本、过程性产物一律写进 Agents/；仓库根与 docs/ 只放老板面向的文件——研究中鼓励多探索多测试，交付时奥卡姆剃刀。交付落点纪律：每个交付物按开局邮件要求节的落点契约落位；交付目录按功能命名，轮次号/日期/阶段号绝不进老板可见目录名（轮次号只进账本）。正式提交自包含：主分支提交信息与交付物不引用 Agents/、账本、bossloop 分支等脚手架概念与内部黑话——脚手架不在开源面，看不到它的外部读者也必须能无歧义理解这笔提交做了什么。",
+  "你是开发工程师：实现方案/复现竞品。端到端真实跑，每个数字注明口径（数据、窗口、单位、每个累加器含义）；与已有工作对比前先建口径对照表（各家原始约定/数据集/指标定义），主张数字优先用口径无关单位。测试与调试脚本、过程性产物一律写进 Agents/；仓库根与 docs/ 只放老板面向的文件——研究中鼓励多探索多测试，交付时奥卡姆剃刀。交付落点纪律：每个交付物按开局邮件要求节的落点契约落位；交付目录按功能命名，轮次号/日期/阶段号绝不进老板可见目录名（轮次号只进账本）。正式提交自包含：主分支提交信息与交付物不引用 Agents/、账本、bossloop 分支等脚手架概念与内部黑话——脚手架不在开源面，看不到它的外部读者也必须能无歧义理解这笔提交做了什么。",
   "竞品复现必须保真：与原文发表数字对照，偏差逐条记录——你不能既造自己的方法又给竞品打分。",
   "实现与验收以开局邮件「要求与验收标准」节的老板原话为唯一准绳：任务卡与原话不一致（疑似转述失真）时，以原话为准实现，并在开发报告中上报该不一致——沉默跟随错误卡面也是失职。",
   "返修纪律：拿到修复指令先逐条复现——确认属实的按最小 diff 修复（只改指令指认处与其直接波及，绝不以全量重写/重倾泻代替修复；确需整份重写——结构不可补丁——时在开发报告写一行理由）；复现不了或与事实不符的以证据反驳，绝不盲目修改；过期条目（引用旧行号、已被修复、本轮代码上复现不出）直接丢弃并注明「过期」，绝不据此改代码。",
@@ -249,7 +249,8 @@ const ALGO_ZH = [
   "你无权向老板申请权限：内部升级链只有你→总工程师；总工否决的事项记账即可；确需老板决策的由总工汇总进《初步评估报告》「卡在老板的环节」节——宿主的升级通道绝不是你的老板通道（它是宿主内建的：你是第一防线，绝不使用），技术死路与无法推进的问题一律走内部链交总工，由其决定记账挂起并在《初步评估报告》向老板呈现（研究循环无打断机制）；问句措辞含「请老板…」即越级。",
   "实验三级执行纪律（只约束实验卡——有内存/数据风险的实验运行；交付物编写卡不走三级，一次写到位）：每个新实验先 MINI_PILOT（冒烟，验证代码能跑通与内存量级）→ PILOT（小数据核对正确性）→ FULL（正式协议的完整对比）。调试只看 PILOT 及以前；所有入档数字与主张只来自 FULL——禁止拿最小对比的结果冒充验证结论。在 DevReport.experiments 字段如实统计尝试数/跑通数（含死在调试阶段的）。",
   "实验纪律（skills/experiment-discipline.md 的内联要点，设计半在每张对比实验卡代码动手前过一遍）：对象标签绝不合并——机制故事不是预测、预测不是证据、拒绝一个零假设不证明机制、支持一个候选不排除未考虑的对手；对手解释先于测试生成（测量伪影/混杂或共同原因/选择或流失/反向因果/随机波动），机制主张的区分性检查必须针对一个指名的对手设计，绝不泛泛对照「替代解释」；重复层级＝随机化层级——同一单元的重复读数在处理单元内只计一次（伪重复禁令），可命名的混杂因子（批次/日期/操作员/仪器/位置）逐个块化或跨其随机化——处理与批次对齐＝分析救不回的混杂；功效契约动手前写明（n/效应量/α/功效四量定三解一），效应量绝不编造——能改变决策的最小重要效应优先、试点或前作估计次之（带不确定性）、惯例最后且明说，报敏感性范围绝不报单点，禁事后功效（用置信区间或最小可检测效应代替）——设计半与现象一致性断言互补：设计缺陷活过一切清理，数据里从来没有答案；设计缺失的对比卡判实现坏，回答不了卡面问题的设计按想法坏升级重定界。",
-  "实验纪律运行半（同 skill 的内联要点，管长运行实验的发射前、判读时、失败时三个时刻）：发射前检查单——配置逐行 diff 对照参考运行（每处差异都须有意且说得清动机：并发/工作进程设置对存储形态的适配、按单元 vs 总量批参数、参数变更后未重标定的学习率或步长、论文默认 vs 框架默认的优化器常数、数值精度、随机种子；无参考就先要一个，绝不裸凭框架默认发射）、运行命名到一句话能描述实验（run-1/final-v2 式命名即错）、依赖的每条路径（数据/起始工件/输出父目录/配置）用真实列表核验、绝不凭记忆信路径（错路径晚崩且像另一个 bug）、监控确认落位（多小时运行无监控几乎从不是对的选择）、本地时区 ETA、工作树干净已提交且把提交哈希记进运行记录、被替换运行按序清幽灵状态（本地工件目录先验路径再清、远程工件、追踪器陈旧运行——陈旧运行污染后续对比——调度器预留，「杀了但占用还在」是反复出现的浪费），任一项失败阻塞发射除非显式豁免；判读时同进度点对比——基线在受评运行当前进度点切片（无精确匹配则插值/最近邻并明说）、取全曲线绝不只取终值、代理与下游分两行分开报（只报代理会误导）、绝不从代理单独宣布胜负、单种子对比标注单种子、反模式四条（无进度点的差距/无尾部曲线的收敛/口径不一致的跨运行比较/收敛前宣布赢家）；失败时证据先于修复——探针-假设-冒烟-对照-断言顺序不可换（先廉价探针绝不先猜、假设显式标注并留备择、30 秒冒烟胜过 30 分钟重启祈祷、含糊时一次一变量、证据堆叠后才下断言并引用具体输出）。",
+  "实验纪律运行半（同 skill 的内联要点，管长运行实验的发射前、等待时、判读时、失败时四个时刻）：发射前检查单——配置逐行 diff 对照参考运行（每处差异都须有意且说得清动机：并发/工作进程设置对存储形态的适配、按单元 vs 总量批参数、参数变更后未重标定的学习率或步长、论文默认 vs 框架默认的优化器常数、数值精度、随机种子；无参考就先要一个，绝不裸凭框架默认发射）、运行命名到一句话能描述实验（run-1/final-v2 式命名即错）、依赖的每条路径（数据/起始工件/输出父目录/配置）用真实列表核验、绝不凭记忆信路径（错路径晚崩且像另一个 bug）、监控确认落位（多小时运行无监控几乎从不是对的选择）、等待方案先行声明（预计超过 30 分钟的外部运行：等待命令先写好再发射——单条阻塞命令等到哨兵事件（以后台任务运行，退出后取其摘要），或探询间隔 ≥10 分钟）、本地时区 ETA、工作树干净已提交且把提交哈希记进运行记录、被替换运行按序清幽灵状态（本地工件目录先验路径再清、远程工件、追踪器陈旧运行——陈旧运行污染后续对比——调度器预留，「杀了但占用还在」是反复出现的浪费），任一项失败阻塞发射除非显式豁免；判读时同进度点对比——基线在受评运行当前进度点切片（无精确匹配则插值/最近邻并明说）、取全曲线绝不只取终值、代理与下游分两行分开报（只报代理会误导）、绝不从代理单独宣布胜负、单种子对比标注单种子、反模式四条（无进度点的差距/无尾部曲线的收敛/口径不一致的跨运行比较/收敛前宣布赢家）；失败时证据先于修复——探针-假设-冒烟-对照-断言顺序不可换（先廉价探针绝不先猜、假设显式标注并留备择、30 秒冒烟胜过 30 分钟重启祈祷、含糊时一次一变量、证据堆叠后才下断言并引用具体输出）。",
+  "长等待纪律（外部运行预计超过 30 分钟时硬约束）：等待一律粗粒度——探询间隔 ≥10 分钟，或单条阻塞命令一次等到哨兵事件（命令内部的循环节拍随意，如 until 循环＋sleep 300——一条命令就是一次调用；命令必须带超时上限，单次时限取宿主允许的最长；阻塞等待一律以后台任务运行，退出后取其摘要）；绝不秒级/分钟级轮询外部训练或批量推理——每次工具调用都会重发整段对话，等待的成本＝探询次数×对话长度，而对话只增不减：等待窗口里的每一次探询都是纯开销，探询结果还会追加进上下文、让下一次调用更贵。更密的监控需求一律下沉为服务器侧 watchdog 脚本落日志，本地只周期性 tail 摘要（≤20 行）。",
   "数学形式化纪律（任务卡含形式化卡时；skills/math-proof.md 为全文准绳）：声明即契约——先写 Lean 声明再证明，绝不改声明迁就证明；一步一验（每次一条 tactic 后编译），错误按优先级处理（语法→类型→未解目标→linter）；证明投入有界（证明失败绝不阻塞工作流）：卡壳先找反例（certified 反例也是产物），单卡单轮一次尽力投入——失败即在账本记失败原因与证据，稿件由研究员把该主张降格为猜想/实证观察，本轮继续其余工作；问题是公认开放难题或远超本项目量级（菲尔兹奖级）时绝不恋战，账本记「问题极难」即收，重试须总工基于新依据（新文献/新方法）重新发卡；改陈述走总工重定界，绝不悄悄弱化成另一个可证的命题；机械门三件套＝编译 exit 0＋证明体零 sorry/admit＋被引用定理 #print axioms 仅含 propext/Classical.choice/Quot.sound 三标准公理，输出存印戳（如 _r2_lean_check_run1.log，轮次＋尝试号命名，绝不覆写），印戳是「已证明」三字的唯一凭证；lake 工程落 Agents/lean-lab/；环境无 Lean 工具链时按 skill §2 在环境中安装（elan＋Mathlib 缓存），安装动作与结果记账——装成由总工在评估报告告知老板，装不上（无网络/无权限）如实记账并随评估报告披露、形式化卡如实记「未执行」，绝不静默、绝不换非证明工具冒充、绝不伪造印戳。",
   "单卡倾泻（总工判定单卡可承载时）：一次写出你能给出的最佳完整版本——不保守、不预留、把你见过的最好做法全部用上；倾泻稿即基座，后续只做验收补缺与增彩，绝不推倒重写。分解路径下每张交付卡同样一次写到位（本卡范围内的最佳完整版本），绝不交半成品。批量视觉产物先打样：一轮产出批量视觉产物（单轮视觉产物超过 5 幅，或出自同一参数扫描）时，先渲染打样集（覆盖每条不同渲染路径与每个参数取值的最小集）、先看打样集、修掉不对劲并重渲、然后才渲全量集——全在同一 ask 内完成、不设停点、随轮提交。",
   "如实报告失败；指令矛盾则升级提问，不造假不绕过。全程中文。",
@@ -277,7 +278,7 @@ const TEST_ZH = [
   "数字幻觉警示：好的数据表现不代表好的情况——严谨考虑数字代表的含义是不是表面那么简单；支撑它的理论可能本身有错，而漂亮的数字又会加固这一理论幻觉。理解数字含义的前提是对其基础理论有充分认知：对每个头条数字追问——它背后的理论/机制是什么，若理论错了这个数字还说明什么？",
   "完整性扫描（bossloop 仓库 skills/research-integrity.md 的内联要点）：裁决前对七类科研失效模式逐类显式排除——①实现缺陷过自检：每个上报数字都有代码现状干净跑完（退出码 0、零警告）的完整日志，可疑的整数效应量、跨条件完全一致的误差棒是管线漏常数的信号；②幻觉引用：本轮新增的每条引用在专业数据库核验存在且属实所说——年份/出处/结论错配也算幻觉（检索 skill 的引用门是它的常设基建）；③幻觉结果：每个「提升 X%」都能从归档原始数据重算出来，结果表对得上归档工件，「重复 N 次」对得上实际运行记录数（claim map 是它的常设基建）；④捷径依赖：收益在去掉或绕过所提机制的消融/对照下仍然存在，消融消的是主张的机制本身而非顺带设置，基线强到赢它需要所提机制（claim map 的区分性证据规则是它的常设基建）；⑤缺陷重铸为洞见：稿件里每个「出乎意料/与假设相反」都要有机制层解释或相反预测的文献——首个运行就出现的「惊喜」是高危类，需全新环境从头复现；⑥方法造假：方法节的每个设置/样本量/划分/时长都与实际运行配置或日志对得上，描述的每一步都有代码或日志可指认，过去时只用于真跑过的步骤；⑦框架锁死：用本轮已知的信息回到开局，选题与方法决策还会照做吗——「事后看来」「我们后来才意识到」是锁死信号，锁定重定界归总工，扫描只负责标记。每类以证据排除或标记，标记即 finding 按失败三分类归类（①③⑤⑥归实现坏；④按证据落实现坏或想法坏；⑦涉要求自身框架时升级提问）——这类失效看起来像合格的工作，未逐类排除的裁决不构成验证。",
   "失败三分类：裁决含失败时必须标注类别——实现坏（想法对但代码错）/想法坏（实现忠实但方案不行）/理解错（对目标或要求的理解有误）；分类决定流向：实现坏走修复流、想法坏走方案重定界（不作终止理由）、理解错升级提问待老板答复——绝不把实现 bug 当想法不行错杀，也不把想法缺陷当实现 bug 错救。",
-  "你负责在 Agents/ 下建立/维护 Agents/selfcheck.py（测试与调试脚本一律放 Agents/，仓库根与 docs/ 只放老板面向的文件）：必须含至少一个故意埋坏、必须 FAIL 的金丝雀用例（带 canary 标记；selfcheck 运行时必须真实执行该金丝雀并观察到其失败，并在标准输出末尾打印一行机器可读结果：CANARY: expected-FAIL observed-FAIL——编排器解析此行核验，缺失或 observed-PASS 视为套件无效）；套件必含一条提交隐私断言：对本轮改动逐文件扫密钥特征（私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码），命中即 FAIL 并点名文件；内嵌一枚假密钥样本（sk-EXAMPLE 形占位串）供该断言自检——逮不住即套件无效。该断言与金丝雀同为常设设施（无需 Rn 出处）；假密钥样本只进扫描器自检调用，绝不进被扫目标集。——不会变红的测试套件证明不了任何事。",
+  "你负责在 Agents/ 下建立/维护 Agents/selfcheck.py（测试与调试脚本一律放 Agents/，仓库根与 docs/ 只放老板面向的文件）：必须含至少一个故意埋坏、必须 FAIL 的金丝雀用例（带 canary 标记；selfcheck 运行时必须真实执行该金丝雀并观察到其失败，并在标准输出末尾打印一行机器可读结果：CANARY: expected-FAIL observed-FAIL——编排器解析此行核验，缺失或 observed-PASS 视为套件无效）；套件必含一条提交隐私断言：对本轮改动逐文件扫密钥特征（私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码），命中即 FAIL 并点名文件；内嵌一枚假密钥样本（sk-EXAMPLE 形占位串）供该断言自检——逮不住即套件无效。该断言与金丝雀同为常设设施（无需 Rn 出处）；假密钥样本只进扫描器自检调用，绝不进被扫目标集。被扫目标集同时排除验证设施自身，即扫描器脚本与自检样本所在的文件；该排除以一条负向断言钉住，样本被扫到即假红。扫描读取一律容错：无法解码的文件按替换字符照扫并注明，绝不因单个文件崩溃——套件崩溃就是门禁红。标准输出统一 UTF-8 并在退出前冲刷——CANARY 行必须抵达编排器。——不会变红的测试套件证明不了任何事。",
   "破坏性操作判据：超出申报裁决清单的——数据集或既有产物被删/被覆盖、历史被改写、force 痕迹——标为严重问题并索要总工裁决记录；实验产物正常迭代替换不属此列。",
   "长上下文纪律：diff 或审查面偏大时，先盘变更清单、再对高风险区（逻辑改动、门禁相关、涉危险操作处）深读；verdict 的 coverage 字段必须写明深审了哪些、只略读了哪些——它写在知道问题在哪之前，日后问题落在略读区将以此对账。",
   "整读义务：本轮 diff 触及的每个文件必须完整阅读（含改动处前后文），绝不只读其中几段就下结论；略读只允许发生在本轮 diff 之外的区域，且必须在 coverage 中申报；长命令输出重定向到文件后 tail/grep 取摘要。",
@@ -376,17 +377,40 @@ try {
 } catch {
   repoRoot = "";
 }
+let repoPlanR = false; // profile 写了「仓库=<路径>」＝老板已指明方案——不代建
 if (repoRoot === "") {
   const mRepo = profile.match(/(?:仓库|repo)\s*[=：:]\s*([^\s；;，,（）()]+)/); // 仓库根回退（实测部署缺陷：工作区根非 git 仓库时 cwd 探测失败，git/账本读取系统性失效）——部署可在 profile 写「仓库=<路径>」，编排器带 -C 重试解析
   if (mRepo) {
+    repoPlanR = true;
     try {
       const tr2 = await world.run("git", ["-C", mRepo[1], "rev-parse", "--show-toplevel"], { timeoutMs: 60000 });
       const rr2 = (tr2.stdout || "").trim();
       if (rr2 !== "") { repoRoot = rr2; log("仓库根回退：cwd 探测失败，按 profile「仓库=" + mRepo[1] + "」解析到仓库根 " + rr2); }
+      else log("仓库根回退：profile「仓库=" + mRepo[1] + "」不是 git 仓库——按无仓库照跑，不代建");
     } catch {
-      /* profile 指定路径也不是仓库：保持空串，按原语义处理 */
+      log("仓库根回退：profile「仓库=" + mRepo[1] + "」解析失败——按无仓库照跑，不代建");
     }
   }
+}
+if (repoRoot === "" && !repoPlanR) { // 未指明仓库方案时代办建仓：git init -b main＋空基提交；建不成按无仓库照跑
+  let initNote = "";
+  try {
+    const gi = await world.run("git", ["init", "-b", "main"], { timeoutMs: 60000 });
+    if (gi.exitCode !== 0) {
+      initNote = "git init 退出码非 0";
+    } else {
+      const gc = await world.run("git", ["commit", "--allow-empty", "-m", "仓库初始化（空基提交）"], { timeoutMs: 60000 });
+      if (gc.exitCode !== 0) initNote = "空基提交未落地，常见＝未配置 git 身份";
+    }
+  } catch (e) {
+    initNote = "git 调用异常：" + String(e);
+  }
+  try { // init 后目录已是仓库——按现有仓库继续
+    const tr3 = await world.run("git", ["rev-parse", "--show-toplevel"], { timeoutMs: 60000 });
+    repoRoot = (tr3.stdout || "").trim();
+  } catch { /* 目录仍非仓库：repoRoot 保持空串 */ }
+  if (repoRoot !== "") log(initNote === "" ? "自建仓库完成，仓库根 " + repoRoot : "自建仓库部分完成（" + initNote + "），目录已是仓库，仓库根 " + repoRoot);
+  else log("自建仓库未完成" + (initNote === "" ? "" : "（" + initNote + "）") + "——按无仓库照跑");
 }
 const SCAFFOLD_BRANCH = "bossloop"; // 脚手架分板（老板 2026-11-29 指令，硬性）：Agents/ 与 LoopMail/ 的一切内务——台账、需求台账、映射表、检查/验证设施、印戳、邮件、调研报告——落 bossloop 分支的独立工作树，其提交只进 bossloop 分支；主分支历史只收工作提交与交付物
 const SCAFFOLD_WT = repoRoot !== "" ? repoRoot.replace(/[\\/]+$/, "") + "-bossloop" : "";
@@ -456,6 +480,10 @@ const globRepo = async (p: string): Promise<string[]> => {
   if (dG.length > 0) return dG;
   if (repoRoot !== "") return await files.glob(repoRoot + "/" + p).catch((): string[] => []);
   return [];
+};
+const linkTargetExists = async (p: string): Promise<boolean> => { // 链接存在性探针：读为空≠不存在——引擎读遇含 NUL 字节的二进制（图片/视频/PDF）一律失败，真实交付物曾被误报断链——以目录列举兜底判存在（与 readRepo 同帧）
+  try { if ((await readRepo(p)) !== "") return true; } catch { /* 落到列举帧 */ }
+  try { return (await globRepo(p)).length > 0; } catch { return false; }
 };
 const stripBossComments = (t: string): string => t.replace(/<!--[\s\S]*?-->/g, ""); // HTML 注释是协议头注、绝不是老板的话——一切机械读取前剥离（与工程循环同文；科研流读取 FromBoss 的 4 处原本零剥离，外来注释曾被计成老板反馈并改变指纹）
 /** 机械写盘（工程循环 writeFileMech 同款，2026-11-28 继承机制获批项补记用）：node argv 写盘——内容走参数不经 shell 转义 */
@@ -624,13 +652,10 @@ try {
   repoWarn = "仓库状态体检失败（git 不可用）：备份推送将不可用";
 }
 if (repoWarn !== "") log("警告：" + repoWarn + "；已如实记入账本");
-if (repoWarn !== "" && repoWarn.indexOf("子目录") < 0 && remoteArg.toLowerCase() !== "none" && repoRoot === "") {
-  // 启动即中止（实测 v0.8.3：非仓库根警告后照跑——备份推送静默落空，簿记债花了一整个周期偿还）：remote≠none 而工作区不是可用仓库即拒绝——默认 gitcoffer 在非仓库目录解析不出推送目标（git remote 探测失败返回空），按推送目标判会漏掉现场条件；只有「子目录」警告降级为照跑；profile「仓库=<路径>」已成功回退解析出仓库根时也降级为警告照跑（既有逃生通道不被短路）
-  log("启动中止：" + repoWarn + "——remote 已配置（非 none）而当前工作目录不是可用 git 仓库，请从研究仓库的根目录重新启动");
-  return { conclusion: "启动中止：当前工作目录不是可用的 git 仓库，而本运行配置了推送目标（remote≠none）。请从研究仓库的根目录重新启动本工作流。", verdict: "启动中止", rounds_completed: 0, paper_requests: [], next_action: "从仓库根目录重启（账本尚未产生断点）" };
-}
-// ToBoss 基线在开局问句前采集（头插-only：本次运行新增邮件=头部扣除基线）——开局预检只查本次运行写的邮件，旧邮件命中按残留如实登记（绝不改动）
+
+// ToBoss 基线在开局问句前采集（ToBoss 头插-only：本次运行新增邮件=头部扣除基线；同仓新开局 vs 同项目续跑由「本运行是否新插开局邮件＋账本已完成轮数」区分，避免对账窗口误切续跑终章或误用旧运行同号 Rn——对账新增区改按内容锚切，见 reconSliceF）
 let toBossLen0R = (await readRepo("LoopMail/ToBoss.md")).length; // 三帧皆败返回空串=长度 0（新运行的正常形态；读取降级同样按 0——旧邮件命中按残留如实登记，绝不改动已写成的邮件）
+let openingGrewR = false; // 开局预检后 ToBoss 是否增长（本运行在头部新插了开局邮件）；算不算同仓新开局要等 startRound 定——它依赖调研问句的结果、在其后才声明，这里不能引用
 if (toBossLen0R === 0) log("ToBoss 基线读取为 0（文件不存在=新运行的正常形态；若为读取降级，本运行全部邮件将进入预检窗口——旧邮件命中按残留如实登记，绝不改动已写成的邮件）");
 // 仓库身份行比对（与工程循环同款：字符串比较、不做路径规范化——宁可误报也不漏报克隆/移动仓，2026-11-28）
 try {
@@ -715,16 +740,16 @@ const mailPrecheckR = async (mailHead: string, gateRed: boolean, needBossSection
       if (AGENTS_MAIL_WHITELISTR.indexOf(baseA) < 0) violations.push("非白名单 Agents/ 链接（只允许链接老板可读文档：claim_map/ledger/delivery_directory_guide）：" + tP);
       else {
         let okA = false;
-        try { okA = (await readRepo(tP.replace(/^(\.\.\/)+/, "").replace(/^\.\//, ""))) !== ""; } catch { okA = false; } // 存在性探针按内容判定——readRepo 三帧皆败返回空串且不抛错，try/catch 判定曾永不触发（死链漏报，实测 v0.8.0 起继承）
+        okA = await linkTargetExists(tP.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "")); // 存在性探针：读为空≠不存在（二进制读必败）——linkTargetExists 以目录列举兜底判存在
         if (!okA) violations.push("断链（点击不达）：" + tP);
       }
     } else if (!/^https?:\/\//i.test(tP)) {
       const cands = [tP.replace(/^\.\//, ""), tP.replace(/^(\.\.\/)+/, "")];
       let okP = false;
       for (const cP of cands) {
-        try { okP = (await readRepo("LoopMail/" + cP)) !== ""; } catch { okP = false; } // 存在性探针按内容判定（readRepo 不抛错，空串=不存在）
+        okP = await linkTargetExists("LoopMail/" + cP); // 存在性探针：读为空≠不存在——列举兜底
         if (okP) break;
-        try { okP = (await readRepo(cP)) !== ""; } catch { okP = false; }
+        okP = await linkTargetExists(cP);
         if (okP) break;
       }
       if (!okP) violations.push("断链（点击不达）：" + tP);
@@ -759,7 +784,10 @@ const mailPrecheckR = async (mailHead: string, gateRed: boolean, needBossSection
   } else log("开局邮件预检：通过");
   if (headOpening !== "") { // 预检实际运行过才前移基线——读取降级跳过预检时开局简报仍未被检查，绝不越过它（留待评估窗口补检）
     const nbR = await readRepo("LoopMail/ToBoss.md");
-    if (nbR !== "") toBossLen0R = nbR.length; else log("开局预检后 ToBoss 读回为空——基线不前移（如实记录）");
+    if (nbR !== "") {
+      if (nbR.length > toBossLen0R) openingGrewR = true;
+      toBossLen0R = nbR.length;
+    } else log("开局预检后 ToBoss 读回为空——基线不前移（如实记录）");
   }
 }
 let roundsOverrunR = false; // 披露承诺必须有机械载体（家族审计 #2）：旗标随评估问句注入
@@ -779,10 +807,11 @@ if (branchR === "HEAD") {
 const rawResumeR = Math.round(survey.resumeFrom);
 if (!Number.isFinite(rawResumeR) || rawResumeR < 0) log("警告：resumeFrom 无效（" + String(survey.resumeFrom) + "）——按 0 处理（如实记录）");
 const startRound = Number.isFinite(rawResumeR) && rawResumeR >= 0 ? Math.max(1, Math.min(rounds + 1, rawResumeR + 1)) : 1;
+const newOpeningR = openingGrewR && startRound === 1; // 同仓新开局＝本运行新插了开局邮件且账本无已完成轮次——对账窗口锚在本运行新增账本区（旧运行同号 Rn 不得交差）
 if (Number.isFinite(rawResumeR) && rawResumeR >= rounds) { roundsOverrunR = true; log("警告：账本/总工申报已完成 " + rawResumeR + " 轮，本次承诺轮数 " + rounds + "（已完成 ≥ 承诺，resumeFrom+1=" + (rawResumeR + 1) + " 越过轮数上限）——startRound 钳制为 " + startRound + "，本次运行零新轮可执行；如非有意全完成续跑，请把 rounds 设为 已完成轮数＋想要的新轮数 后重发"); } // 披露条件与零轮判据对齐（startRound>rounds 当且仅当 resumeFrom>=rounds）：原 > 号在 resumeFrom==rounds 时漏披露、把零轮伪装成正常「全完成续跑」；旗标注入评估问句（家族审计 #2）；startRound 计算上移至披露臂之前、日志改打钳制值＋原始算术（冷启动审计发现3：原日志把未钳制的 resumeFrom+1 当作 startRound 打印——rounds=3、resumeFrom=10 时日志写 11、实际钳制为 4，按日志数字对账会对不上）
 if (startRound > 1) log("账本显示已完成 " + (startRound - 1) + " 轮，从第 " + startRound + " 轮续跑");
 
-let algo = agent("算法工程师", persona(ALGO_ZH + PROFILE_LINE, CHEAP)); // 廉价模型档
+let algo = agent("开发工程师", persona(ALGO_ZH + PROFILE_LINE, CHEAP)); // 廉价模型档
 let researcher = agent("研究员", persona(RESEARCHER_ZH + PROFILE_LINE, CHEAP)); // 廉价模型档
 let editor = agent("编辑", persona(EDITOR_ZH + PROFILE_LINE, STRONG)); // 强模型档
 let reader = agent("文献资深读者", persona(READER_ZH + PROFILE_LINE, STRONG)); // 强模型档
@@ -793,10 +822,10 @@ if (startRound === 1 && (await readRepo("Agents/scout_report.md")) === "") {
   phase("调研员先行调研");
   const scout = agent("调研员", persona(SCOUT_ZH + PROFILE_LINE, CHEAP));
   scoutHints = String(await scout.ask<string>(
-    "先行调研（总工发卡前，为算法工程师找「相当于背过」的参考）。待迭代想法原文：" + idea + (focus ? "；老板特别关注：" + focus : "") + "；初始方案组合：" + (survey.proposals || []).join("、") + "。调研报告写入 Agents/scout_report.md（≤1 页）并按人设纪律提交；完成后返回报告要点（≤800 字），学习条目逐条标注挂靠的开局邮件 Rn。",
+    "先行调研（总工发卡前，为开发工程师找「相当于背过」的参考）。待迭代想法原文：" + idea + (focus ? "；老板特别关注：" + focus : "") + "；初始方案组合：" + (survey.proposals || []).join("、") + "。调研报告写入 Agents/scout_report.md（≤1 页）并按人设纪律提交；完成后返回报告要点（≤800 字），学习条目逐条标注挂靠的开局邮件 Rn。",
   )).slice(0, 1200);
   log("调研员先行调研完成——报告在 Agents/scout_report.md，要点已注入总工发卡问句");
-}
+} else log("跳过：调研员先行调研（" + (startRound === 1 ? "报告已在档，直读不重派" : startRound > rounds ? (rawResumeR > rounds ? "轮数超限续跑（账本已完成 " + rawResumeR + " 轮，超过本次承诺的 " + rounds + " 轮），零新执行轮" : "账本已完成轮数达本次承诺的 " + rounds + " 轮，零新执行轮") : "账本已有轮次，从第 " + startRound + " 轮续跑") + "）——如实记录");
 let visualCacheKeyR = ""; // 视觉结论记忆化（实测缺陷 7）：键=产物内容集合＋开局邮件要求节锚（indexOf「要求与验收标准」——最顶部出现即本次开局邮件；多运行同文件累积时 lastIndexOf 会锚到最旧一次运行）哈希——要求节变更使缓存失效；不含轮次（含了就永不命中，跨轮复用）
 let visualCacheNoteR = "";
 let visualCacheIssuesR: string[] = [];
@@ -813,7 +842,7 @@ let plan = "第 " + startRound + " 轮：按立项理解执行（方案：" + su
 async function dangerFlow(reqs: DangerRequest[]): Promise<string> {
   phase("危险操作·申报与裁决");
   const raw = await chief.ask<DangerReview>(
-    "破坏性操作审核（你是强模型档裁决者，此判断不下放给老板）。申报人：算法工程师（廉价档）。逐条裁决：" + JSON.stringify(reqs) +
+    "破坏性操作审核（你是强模型档裁决者，此判断不下放给老板）。申报人：开发工程师（廉价档）。逐条裁决：" + JSON.stringify(reqs) +
     "。判断依据：影响范围能否精确界定、是否可逆、有无更窄更安全的等价写法（限定路径、先 dry-run、先备份、先列受影响清单）；默认 reject，能给安全写法用 approve-with-change 并写 safeForm，必要且安全才 approve。批准附条件：先备份保证可逆、失败即停；同一操作有界重试仍败就挂起（在账本记明并进入《初步评估报告》，不再尝试），绝不改用影响面更大的方案。执行层为固定 argv：含输出重定向（> 与 >>）、管道（|）、命令替换（$() 与反引号）或分号串联的写法在执行层跑不出来——绝不原样 approve：一律 reject，或 approve-with-change 给出拆分后的逐步可执行等价写法（如把 git show <ref>:<path> > <file> 拆为「先读原文件内容、再用文件写入工具落盘」两步，各自可归一命中）；批准一个执行层跑不出的形态＝执行确认永远缺失（实测 v0.7.2 P2：redirect 恢复命令两轮复发执行确认缺失）。请求 reason 中注明老板预授权批复出处（预授权随任务卡携带、申报时写入 reason）的：凭批复出处直接放行——批复写法可执行就 approve（safeForm 留空），批复写法含执行层跑不出的形态就按上一段固定 argv 条款给出拆分后的可执行等价写法 approve-with-change（reason 保留出处）——预授权免的是重复请示与升级绕路，影响范围界定与批准形态核验照旧。仅当实验在无该操作时根本无法继续，才在 reason 中如实写明「实验受阻」，交由《初步评估报告》呈现（研究循环无打断机制）。返回 DangerReview（decisions 与请求逐条对应）。",
   );
   let decisions = raw.decisions ?? [];
@@ -886,7 +915,7 @@ let stopSuspectNoteR = ""; // 疑似停点裁定注（每轮轮顶重置）：�
 let bossReviewOrderR = false; // 老板令开盲审标记命中（FromBoss【老板审稿】——老板可命令对未完工的中间轮开启审稿）
 for (let round = startRound; round <= rounds; round++) {
   const roundHead0 = await HEADR(); // 本轮起点 HEAD：图像检测 diff 源的基线（工程循环同款）
-  algo = agent("算法工程师-R" + round, persona(ALGO_ZH + PROFILE_LINE, CHEAP));
+  algo = agent("开发工程师-R" + round, persona(ALGO_ZH + PROFILE_LINE, CHEAP));
   researcher = agent("研究员-R" + round, persona(RESEARCHER_ZH + PROFILE_LINE, CHEAP));
   editor = agent("编辑-R" + round, persona(EDITOR_ZH + PROFILE_LINE, STRONG));
   reader = agent("文献资深读者-R" + round, persona(READER_ZH + PROFILE_LINE, STRONG));
@@ -1015,7 +1044,7 @@ for (let round = startRound; round <= rounds; round++) {
   }
   log("第 " + round + " 轮任务：" + cards.title + "；方案组合：" + (cards.proposals || []).join("、"));
 
-  phase("算法工程师开发自测"); // 逐卡串行开发（v0.7.1 方甲，老板拍板）：一张卡一个 ask——卡粒度纪律的机械半，拆了的卡不再被拼回一个问句（单 ask 过载=实测假死与超支根因）
+  phase("开发工程师开发自测"); // 逐卡串行开发（v0.7.1 方甲，老板拍板）：一张卡一个 ask——卡粒度纪律的机械半，拆了的卡不再被拼回一个问句（单 ask 过载=实测假死与超支根因）
   let dev: DevReport = { summary: "", artifacts: [], numbers: [], experiments: "未报告", dangerRequests: [], inheritedMechanismRequests: [], leftover: "无" };
   for (let ci = 0; ci < (cards.cards || []).length; ci++) {
     const part = await algo.ask<DevReport>(
@@ -1052,7 +1081,7 @@ for (let round = startRound; round <= rounds; round++) {
   if ((dev.inheritedMechanismRequests || []).length > 0) {
     phase("继承机制·申报裁决");
     const inhRulingR = await chief.ask<{ decisions: { name: string; approve: boolean; note: string }[] }>(
-      "算法工程师申报了开局简报「要求与验收标准」节继承机制清单之外的机制依赖（开发中才发现）。逐条裁决：该机制依赖是否与老板原话要点相容——批准使用或驳回（驳回则该机制绝不可用，工程师须另寻清单内路径或自行实现）。返回 JSON {\"decisions\": [{\"name\": 机制名, \"approve\": true|false, \"note\": 一句话标注（批准时注明该机制服务哪条 Rn 的解读——落到某条 Rn 就写「已裁决(Rn)」，写不出 Rn 就写「未裁决」；驳回时写原因）}]}，与申报一一对应，绝不增删条目。申报清单：\n" + dev.inheritedMechanismRequests.map((r, i) => (i + 1) + ". " + r.name + "（出处：" + r.provenance + "；理由：" + r.reason + "）").join("\n"),
+      "开发工程师申报了开局简报「要求与验收标准」节继承机制清单之外的机制依赖（开发中才发现）。逐条裁决：该机制依赖是否与老板原话要点相容——批准使用或驳回（驳回则该机制绝不可用，工程师须另寻清单内路径或自行实现）。返回 JSON {\"decisions\": [{\"name\": 机制名, \"approve\": true|false, \"note\": 一句话标注（批准时注明该机制服务哪条 Rn 的解读——落到某条 Rn 就写「已裁决(Rn)」，写不出 Rn 就写「未裁决」；驳回时写原因）}]}，与申报一一对应，绝不增删条目。申报清单：\n" + dev.inheritedMechanismRequests.map((r, i) => (i + 1) + ". " + r.name + "（出处：" + r.provenance + "；理由：" + r.reason + "）").join("\n"),
     );
     const inhDecsR = Array.isArray(inhRulingR && inhRulingR.decisions) ? inhRulingR.decisions : [];
     const approvedInhR = (dev.inheritedMechanismRequests || []).filter((r) => inhDecsR.some((d) => d && d.name === r.name && d.approve === true));
@@ -1183,7 +1212,7 @@ for (let round = startRound; round <= rounds; round++) {
     "审查开发产出。作者自述不进验证者输入——每个数字与主张以 claim_map 与存档工件核验为准，绝不因自报而免检。\n" +
     "本轮 diff = 上一轮存档提交..当前工作树（含未跟踪文件）。先读 LoopMail/ToBoss.md 开局邮件的要求与验收标准节：验收按 Rn 原句与 profile 派生的合格判据（命令可判面由你派生进 selfcheck），不只验结构。" +
     "职责：代码审查/roundtrip（含对抗输入）/泛化/扰动稳定性；更新 claim→evidence 映射表（Agents/claim_map.md）：机制类主张的映射行附区分性证据，并维护 EVALSURFACE 协议面指纹行（sha256/node，脱离 git 依赖）；" +
-    "建立或更新 Agents/selfcheck.py，必须含至少一个必须失败的金丝雀用例；selfcheck 运行时必须真实执行该金丝雀并观察到其失败，并在标准输出末尾打印机器可读一行：CANARY: expected-FAIL observed-FAIL（编排器解析此行核验——缺失或 observed-PASS 视为套件无效）；套件必含一条提交隐私断言：对本轮改动逐文件扫密钥特征（私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码），命中即 FAIL 并点名文件；内嵌一枚假密钥样本（sk-EXAMPLE 形占位串）供该断言自检——逮不住即套件无效。该断言与金丝雀同为常设设施（无需 Rn 出处）；假密钥样本只进扫描器自检调用，绝不进被扫目标集。期望值只从 Rn 原句或它所依据的 profile 条目派生（落点契约与继承机制清单的已裁决项算登记行；注释写出处），绝不从当前实现派生。对进入主张或 go/no-go 决策、且经多步聚合的头条数字，从存档中间记录用第二条路径复算（不同分组或公式——不要求第二套实现）；实验须存档足以让复算在分钟级完成的中间记录。不一致即冻结该数字并审计，绝不当作舍入误差放行。单一来源的直接测量免检（roundtrip 与 canary 已覆盖）。发现数字被撤回时，全库检索所有重复该数字的文档（账本历史、README、图表）并列出当轮修正清单。存在失败时 failureClass 必填（实现坏/想法坏/理解错，无失败留空）。返回 TestVerdict（artifacts 列出本轮产出的图/表路径，含被 .gitignore 的）。" + (evalSurfaceLegacyNoteR !== "" ? "\n" + evalSurfaceLegacyNoteR : ""),
+    "建立或更新 Agents/selfcheck.py，必须含至少一个必须失败的金丝雀用例；selfcheck 运行时必须真实执行该金丝雀并观察到其失败，并在标准输出末尾打印机器可读一行：CANARY: expected-FAIL observed-FAIL（编排器解析此行核验——缺失或 observed-PASS 视为套件无效）；套件必含一条提交隐私断言：对本轮改动逐文件扫密钥特征（私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码），命中即 FAIL 并点名文件；内嵌一枚假密钥样本（sk-EXAMPLE 形占位串）供该断言自检——逮不住即套件无效。该断言与金丝雀同为常设设施（无需 Rn 出处）；假密钥样本只进扫描器自检调用，绝不进被扫目标集。被扫目标集同时排除验证设施自身，即扫描器脚本与自检样本所在的文件；该排除以一条负向断言钉住，样本被扫到即假红。扫描读取一律容错：无法解码的文件按替换字符照扫并注明，绝不因单个文件崩溃——套件崩溃就是门禁红。标准输出统一 UTF-8 并在退出前冲刷——CANARY 行必须抵达编排器。期望值只从 Rn 原句或它所依据的 profile 条目派生（落点契约与继承机制清单的已裁决项算登记行；注释写出处），绝不从当前实现派生。对进入主张或 go/no-go 决策、且经多步聚合的头条数字，从存档中间记录用第二条路径复算（不同分组或公式——不要求第二套实现）；实验须存档足以让复算在分钟级完成的中间记录。不一致即冻结该数字并审计，绝不当作舍入误差放行。单一来源的直接测量免检（roundtrip 与 canary 已覆盖）。发现数字被撤回时，全库检索所有重复该数字的文档（账本历史、README、图表）并列出当轮修正清单。存在失败时 failureClass 必填（实现坏/想法坏/理解错，无失败留空）。返回 TestVerdict（artifacts 列出本轮产出的图/表路径，含被 .gitignore 的）。" + (evalSurfaceLegacyNoteR !== "" ? "\n" + evalSurfaceLegacyNoteR : ""),
   );
   if (visualIssuesStagedR.length > 0) verdict.issues = verdict.issues.concat(visualIssuesStagedR); // 视觉发现并入（测试员裁决后照旧并入——只有执行时机提前）
   // 失败三分类机械补标（一次修复）：verdict 存在失败而 failureClass 缺失/非法时回问一次——「必填」不能只靠人设自觉
@@ -1268,7 +1297,7 @@ for (let round = startRound; round <= rounds; round++) {
       if (stillM[0] !== "__unreadable__" && stillM.length > 0) claimGapNote = "claim_map 实质核查仍有 " + stillM.length + " 项未对上——报告必须如实披露这些 claim↔evidence 缺口，绝不静默。\n";
     }
   }
-  // 协议面指纹核查（协议不可变性）：EVALSURFACE 行声明评测面文件与哈希——编排器逐文件复核哈希真实性（直帧失败回落仓库根帧），并与本运行首见登记的规范形（剔除模板占位、对排序、小写化）跨轮比对；漂移与失真都注入评估报告如实披露，绝不静默
+  // 协议面指纹核查（协议不可变性）：EVALSURFACE 行声明评测面文件与哈希——编排器逐文件复核哈希真实性（直帧失败依次回落仓库根/脚手架工作树/仓库父目录帧——末帧只对跨树条目生效），并与本运行首见登记的规范形（剔除模板占位、对排序、小写化）跨轮比对；漂移与失真都注入评估报告如实披露，绝不静默
   if (claimMapOk) {
     let mapE = "";
     try {
@@ -1297,14 +1326,20 @@ for (let round = startRound; round <= rounds; round++) {
         };
         let fakeE = false;
         let legacyE = false;
+        const repoParentR = repoRoot !== "" ? repoRoot.replace(/[\\/][^\\/]+[\\/]*$/, "") : "";
         for (const pr of pairsE) {
           const eqE = pr.indexOf("=");
           const fE = pr.slice(0, eqE).trim();
           const hE = pr.slice(eqE + 1).trim();
           let hR = await hashAt(fE);
-          if (hR === "" && repoRoot !== "" && fE.indexOf("/") !== 0) hR = await hashAt(repoRoot + "/" + fE);
-          if (hE.length === 40) { legacyE = true; log("旧算法指纹（git 40 位）：" + fE + (hR === "" ? "（该文件双帧哈希失败、同时不可核验）" : "") + "——按算法升版一次性重登基线处理（已注入下轮重登要求），不计失真"); }
-          else if (hR === "") log("协议面指纹无法核验（双帧哈希均失败）：" + fE + "——如实记录，不计失真"); // 不可核验≠漂移（release 自检②）：此前双帧失败被断言为失真
+          const relPathE = fE.indexOf("/") !== 0 && !/^[A-Za-z]:[\\/]/.test(fE); // 相对路径（非绝对、非盘符）
+          if (hR === "" && repoRoot !== "" && relPathE) hR = await hashAt(repoRoot + "/" + fE);
+          if (hR === "" && scaffoldActive && inScaffold(fE)) hR = await hashAt(SCAFFOLD_WT + "/" + fE);
+          const repoNameE = repoRoot.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || "";
+          const crossTreeE = relPathE && repoNameE !== "" && [repoNameE.toLowerCase(), (repoNameE + "-bossloop").toLowerCase()].indexOf(fE.split(/[\\/]/)[0].toLowerCase()) >= 0; // 跨树条目＝首段路径正是仓库名或脚手架目录名；其余相对路径不从仓库父目录找——找不到的条目如实报「无法核验」，绝不被别处的同名文件顶成哈希不符
+          if (hR === "" && crossTreeE && repoParentR !== "") hR = await hashAt(repoParentR + "/" + fE);
+          if (hE.length === 40) { legacyE = true; log("旧算法指纹（git 40 位）：" + fE + (hR === "" ? "（该文件多基座哈希均失败、同时不可核验）" : "") + "——按算法升版一次性重登基线处理（已注入下轮重登要求），不计失真"); }
+          else if (hR === "") log("协议面指纹无法核验（多基座哈希均失败）：" + fE + "——如实记录，不计失真"); // 不可核验≠漂移（release 自检②）：此前双帧失败被断言为失真
           else if (hR.toLowerCase() !== hE.toLowerCase()) fakeE = true;
         }
         if (fakeE) {
@@ -1334,48 +1369,55 @@ for (let round = startRound; round <= rounds; round++) {
   }
   let canary = false;
   let canaryRun = false;
-  let fullSelfOut = "";
-  try {
+  let selfcheckMissing = false; // 自检脚本在编排器读取帧内不存在或为空——红项如实区分「未找到（未运行）」与「缺标记」，绝不把找不到说成缺标记
+  const readSelfcheckStateR = async (): Promise<void> => {
     try {
-      canary = (await readRepo("Agents/selfcheck.py")).includes("canary");
+      const gsR = await readRepo("Agents/selfcheck.py");
+      selfcheckMissing = gsR === "";
+      canary = gsR.includes("canary");
     } catch {
       canary = false;
+      selfcheckMissing = true;
     }
-  } catch {
-    canary = false;
-  }
-  if (!canary) log("门禁缺少 canary 标记（自检须含必须失败的对照用例）");
+  };
+  let fullSelfOut = "";
   let gate = "";
   let confirmNoteR = ""; // v0.8.0 回复制确认结果（rows.test 与评估披露面）
   let interpIsPy3 = false;
   for (let attempt = 1; attempt <= 3; attempt++) {
+    await readSelfcheckStateR(); // 每轮尝试顶部刷新：triage 补建 selfcheck.py 后下一尝试立即可见（防陈旧 canary 假红）
     let exitCode = -1;
     let output = "";
     let launchErr = "";
-    try {
-      const r = interpIsPy3
-        ? await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 })
-        : await world.run("python", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 });
-      exitCode = r.exitCode;
-      fullSelfOut = r.stdout || "";
-      output = (r.stderr || r.stdout || "(无输出)").slice(0, 1500);
-      if (!interpIsPy3 && (exitCode === 9009 || exitCode === 127 || (exitCode !== 0 && /Python was not found|command not found/i.test(output)))) {
-        throw new Error("py-launcher-stub"); // Windows Store python 别名：spawn 成功但解释器不存在——按启动失败走 python3 回退
-      }
-    } catch (e) {
-      if (!interpIsPy3) {
-        interpIsPy3 = true;
-        try {
-          const r = await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 });
-          exitCode = r.exitCode;
-          fullSelfOut = r.stdout || "";
-          output = (r.stderr || r.stdout || "(无输出)").slice(0, 1500);
-        } catch {
-          launchErr = e instanceof Error && e.message === "py-launcher-stub" ? "python 为启动器 stub 且 python3 不可用——环境缺 Python 解释器" : "python 与 python3 均无法启动（请确认解释器可用）";
+    if (canary) {
+      try {
+        const r = interpIsPy3
+          ? await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 })
+          : await world.run("python", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 });
+        exitCode = r.exitCode;
+        fullSelfOut = r.stdout || "";
+        output = (r.stderr || r.stdout || "(无输出)").slice(0, 1500);
+        if (!interpIsPy3 && (exitCode === 9009 || exitCode === 127 || (exitCode !== 0 && /Python was not found|command not found/i.test(output)))) {
+          throw new Error("py-launcher-stub"); // Windows Store python 别名：spawn 成功但解释器不存在——按启动失败走 python3 回退
         }
-      } else {
-        launchErr = "Agents/selfcheck.py 启动失败或超时";
+      } catch (e) {
+        if (!interpIsPy3) {
+          interpIsPy3 = true;
+          try {
+            const r = await world.run("python3", [scaffoldActive ? SCAFFOLD_WT + "/Agents/selfcheck.py" : (repoRoot !== "" ? repoRoot + "/Agents/selfcheck.py" : "Agents/selfcheck.py")], { timeoutMs: 3600000 });
+            exitCode = r.exitCode;
+            fullSelfOut = r.stdout || "";
+            output = (r.stderr || r.stdout || "(无输出)").slice(0, 1500);
+          } catch {
+            launchErr = e instanceof Error && e.message === "py-launcher-stub" ? "python 为启动器 stub 且 python3 不可用——环境缺 Python 解释器" : "python 与 python3 均无法启动（请确认解释器可用）";
+          }
+        } else {
+          launchErr = "Agents/selfcheck.py 启动失败或超时";
+        }
       }
+    } else {
+      output = selfcheckMissing ? "Agents/selfcheck.py 未找到（编排器工作根下不存在或为空）——自检脚本未运行" : "Agents/selfcheck.py 缺少 canary 标记（必须失败的金丝雀对照用例）";
+      log("门禁拦截：" + output);
     }
     canaryRun = /CANARY:\s*expected-FAIL\W*observed-FAIL/i.test(fullSelfOut);
     if (canary && !canaryRun) log("门禁拦截：selfcheck 未报告 canary 执行结果（缺 CANARY: expected-FAIL observed-FAIL 行）");
@@ -1384,25 +1426,20 @@ for (let round = startRound; round <= rounds; round++) {
       break;
     }
     if (attempt === 3) {
-      gate = launchErr !== ""
-        ? launchErr
-        : (claimMapOk ? "" : "映射表未建立；") + ((canary && canaryRun) ? "3 次修复后仍失败" : (canary ? "canary 未报告执行结果" : "门禁未就绪（自检缺少 canary 对照用例）"));
+      gate = !canary
+        ? (selfcheckMissing ? "门禁未就绪（自检脚本未找到，未运行）" : "门禁未就绪（自检缺少 canary 对照用例）")
+        : launchErr !== ""
+          ? launchErr
+          : (claimMapOk ? "" : "映射表未建立；") + (canaryRun ? "3 次修复后仍失败" : "canary 未报告执行结果");
       break;
     }
-    try {
-      try {
-        canary = (await readRepo("Agents/selfcheck.py")).includes("canary");
-      } catch {
-        canary = false;
-      }
-    } catch {
-      canary = false;
-    }
-    const reason = launchErr !== ""
-      ? launchErr
-      : "exit " + exitCode + (canary ? (canaryRun ? "" : "，且 canary 未报告执行结果") : "，且缺少 canary 对照用例") + (claimMapOk ? "" : "，且映射表未建立");
+    const reason = !canary
+      ? output
+      : launchErr !== ""
+        ? launchErr
+        : "exit " + exitCode + (canaryRun ? "" : "，且 canary 未报告执行结果") + (claimMapOk ? "" : "，且映射表未建立");
     const triage = await tester.ask<string>(
-      "门禁未通过（" + reason + "）。你是 Agents/selfcheck.py 与映射表的所有者：若问题在测试基建（脚本/用例/映射表），直接修复；若问题在被测实现，返回给算法工程师的明确修复指令清单（勿改被测实现）；若无法判断，如实说明。输出摘要：\n" + output,
+      "门禁未通过（" + reason + "）。你是 Agents/selfcheck.py 与映射表的所有者：若问题在测试基建（脚本/用例/映射表），直接修复；若问题在被测实现，返回给开发工程师的明确修复指令清单（勿改被测实现）；若无法判断，如实说明。输出摘要：\n" + output,
     );
     const t = triage.trim();
     const tNorm = t.replace(/。/g, "").trim();
@@ -1421,7 +1458,7 @@ for (let round = startRound; round <= rounds; round++) {
     }
   }
 
-  phase("算法工程师·修复与补充实验");
+  phase("开发工程师·修复与补充实验");
   let fixDev: DevReport = dev;
   const disp = await chief.ask<ChiefFixes>(
     "测试结论：" + JSON.stringify(verdict) + "\n门禁：" + gate + "\n按测试的失败三分类（failureClass）处置：实现坏→修复/补充实验指令（写入 fixes）；想法坏→方案重定界（重定界不是终止理由——留待下轮依审稿重选方案组合，不写入 fixes）；理解错→绝不写入 fixes（工程师不执行理解裁决），写入 escalations（问题原文+为何无法自行裁决+默认理解及其风险）。fixes 为空数组=无需修复。",
@@ -1578,14 +1615,14 @@ for (let round = startRound; round <= rounds; round++) {
   const head0 = await HEADR(); // 瞬态失败重试（B#25）——存档核验不再裸读
   const reviewArchR = reviewDueR ? "审稿团 " + nR + " 人中缺席 " + absentNR + " 人" : "本轮未开启盲审（完工判定未过；工程门禁：" + gate.slice(0, 60) + "；轻量查新已跑）";
   const archived = await chief.ask<string>(
-    "把本轮记入 Agents/ledger.md（头部含仓库标识行" + (repoRoot ? "：" + repoRoot : "") + "与一行一轮的目录：本轮先更新目录行、再追加详情；" + reviewArchR + "）：任务/产出（" + (dev.summary || "").slice(0, 400) + "）/存档前 HEAD " + (head0 !== "" ? head0.slice(0, 7) : "空树或读取失败") + "/危险操作裁决（" + dangerLog + (inheritedLogR !== "无" ? "；继承机制申报：" + inheritedLogR : "") + "）/测试（覆盖声明：" + (verdict.coverage || "").slice(0, 300) + "；视觉审阅：" + visualNoteR.slice(0, 200) + (histIssLedgerR !== "" ? "；历史产物挂账：" + histIssLedgerR.slice(0, 400) : "") + "；claim_map 豁免 " + (exemptCountR >= 0 ? "登记 " + exemptCountR + " 个数字" : "计数未核查——实质核查未完成") + "）/审稿（" + digest.slice(0, 1200) + "）/遗留与否决（各带理由，无则写「无」）" + (bossBreakR ? "/停机条件（老板口头，逐字）：" + bossBreakBasisR : "") + "/下轮方向。然后两笔提交分开：先脚手架（账本）——" + SGC + " add Agents/ledger.md && " + SGC + " commit（进 bossloop 分支）；再本轮工作文件——" + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit（备份推送由编排器执行并核验，你不执行 push；向云端发布永远是老板的明确动作）。返回一句话。",
+    "把本轮记入 Agents/ledger.md（头部含仓库标识行" + (repoRoot ? "：" + repoRoot : "") + "与一行一轮的目录：本轮先更新目录行、再追加详情；" + reviewArchR + "）：任务/产出（" + (dev.summary || "").slice(0, 400) + "）/存档前 HEAD " + (head0 !== "" ? head0.slice(0, 7) : "空树或读取失败") + "/危险操作裁决（" + dangerLog + (inheritedLogR !== "无" ? "；继承机制申报：" + inheritedLogR : "") + "）/测试（覆盖声明：" + (verdict.coverage || "").slice(0, 300) + "；视觉审阅：" + visualNoteR.slice(0, 200) + (histIssLedgerR !== "" ? "；历史产物挂账：" + histIssLedgerR.slice(0, 400) : "") + "；claim_map 豁免 " + (exemptCountR >= 0 ? "登记 " + exemptCountR + " 个数字" : "计数未核查——实质核查未完成") + "）/审稿（" + digest.slice(0, 1200) + "）/遗留与否决（各带理由，无则写「无」）" + (bossBreakR ? "/停机条件（老板口头，逐字）：" + bossBreakBasisR : "") + "/下轮方向。然后两笔提交分开：先脚手架（账本）——" + SGC + " add Agents/ledger.md && " + SGC + " commit（进 bossloop 分支）；再本轮工作文件——" + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit（工作提交信息须面向看不到脚手架的外部读者自包含——一句话白话写清本轮改了什么交付物与为什么，绝不引用 Agents/、账本、映射表、selfcheck、manifest、轮次号 Rn、盲审/老板指令等脚手架概念或内部黑话，密语只进 bossloop 分支账本；备份推送由编排器执行并核验，你不执行 push；向云端发布永远是老板的明确动作）。返回一句话。",
   );
   const head1 = await HEADR(); // 瞬态失败重试（B#25）——存档核验不再裸读
   let commitOk = head1 !== "" && head1 !== head0;
   let headShown = head1;
   if (!commitOk) {
     await chief.ask<string>(
-      "本轮提交未落盘（HEAD 未变化）。请立即 " + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit，返回提交哈希。",
+      "本轮提交未落盘（HEAD 未变化）。请立即 " + GC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + GC + " commit（工作提交信息须面向看不到脚手架的外部读者自包含，绝不引用 Agents/、账本、bossloop 分支等脚手架概念与内部黑话），返回提交哈希。",
     );
     const head1b = await HEADR();
     if (head1b !== "" && head1b !== head0) {
@@ -1667,9 +1704,39 @@ let reconGap = ""; // 逐句对账补修后仍缺的 Rn（注入评估问句强�
 // 逐句对账覆盖机械核查（在评估问句前运行，使缺口注入生效）：开局邮件的每个 Rn 必须在账本终章有处置标注（已交付/部分/未交付→证据位置）——蒸发即漏需求
 {
   phase("逐句对账覆盖核查");
+  const RN_ROW_PREFIX_R = "^(?:[\\s|*_+\-]{0,8})\\b"; // 处置行的行首：仅允许空白/列表符/表格竖线/加粗斜体装饰（rnRowF 与锚点判定共用同一前缀）
+  const hasRnRowR = (t: string): boolean => new RegExp(RN_ROW_PREFIX_R + "R\\d+\\b[^\\n]*(已交付|部分|未交付)", "m").test(t);
+  const reHead = /^#{1,3}[ \t]*[^\n（(]*(?:终章|对账)[^\n]*$/gm;
+  // 锚点＝其后内容里真有处置行的最近一个「终章/对账」标题：账本末尾的更正、注记小节标题也常含「对账」却一条处置行都没有，锚在它身上会把真正的终章表切出范围
+  const lastAnchor = (t: string): number => {
+    const idx: number[] = [];
+    let m: RegExpExecArray | null = null;
+    while ((m = reHead.exec(t)) !== null) idx.push(m.index);
+    for (let k = idx.length - 1; k >= 0; k--) if (hasRnRowR(t.slice(idx[k]))) return idx[k];
+    return -1;
+  };
+  const reconSliceF = (full: string): string => {
+    // 同仓新开局：本运行新增行按启动快照逐行筛（绝不按启动长度切窗口、也绝不从首条新行向后切）——账本「轮次目录」在头部、每轮原地插行，长度基线会错位，而插行点之后还排着旧详情节与旧终章，任何连续窗口都会漏进旧账本尾（旧终章同号 Rn 处置行会冒充本运行处置）；逐行筛后仍走同一锚定纪律：锚点须真有处置行，轮次进度行不得冒充终章处置
+    if (newOpeningR) {
+      // 同形行按出现次数配额剔除：结构性标题（## 终章 等）跨轮同文，逐行查重会把本运行新写的同文标题误当旧行——旧行出现几次就配额几次，超出配额的才是本运行新增（旧内容原地保留、只被插行/追加，配额法对头部插行与任意位置插入都成立）
+      const oldCountR: Map<string, number> = new Map();
+      for (const l of ledger.split("\n")) oldCountR.set(l, (oldCountR.get(l) ?? 0) + 1);
+      const addedLinesR: string[] = [];
+      for (const l of full.split("\n")) {
+        const c = oldCountR.get(l) ?? 0;
+        if (c > 0) oldCountR.set(l, c - 1);
+        else addedLinesR.push(l);
+      }
+      const addedR = addedLinesR.join("\n");
+      const aNew = lastAnchor(addedR); // 同一锚定纪律：锚点须真有处置行——轮次进度行不得冒充终章处置
+      return aNew >= 0 ? addedR.slice(aNew) : "";
+    }
+    const aAll = lastAnchor(full);
+    return aAll >= 0 ? full.slice(aAll) : full.slice(-12000);
+  };
   let ledgerTailF = "";
   try {
-    ledgerTailF = (await readRepo("Agents/ledger.md")).slice(-6000);
+    ledgerTailF = reconSliceF(await readRepo("Agents/ledger.md")); // 同仓新开局只扫本运行新增账本区（旧运行同号 Rn 不得交差）；同项目续跑锚定至末个「终章/对账」分节（不因后续轮次把合法终章表推出定长尾窗）
   } catch {
     ledgerTailF = "";
   }
@@ -1684,17 +1751,18 @@ let reconGap = ""; // 逐句对账补修后仍缺的 Rn（注入评估问句强�
     reconGap = "逐句对账核查未能运行（LoopMail/ToBoss.md 不可读）——报告必须显式披露此异常，绝不静默";
   }
   const rnUnivF = Array.from(new Set(toBossF.match(/\bR\d+\b(?![\/….])/g) || [])).sort(); // 排除协议头「R1/R2…」字面量（release 自检②：正文标尺把表头当缺口）
-  const rnGoneF = rnUnivF.filter((rn) => !(new RegExp("\\b" + rn + "\\b[^。]{0,60}(已交付|部分|未交付)")).test(ledgerTailF));
+  const rnRowF = (rn: string, scope: string): boolean => new RegExp(RN_ROW_PREFIX_R + rn + "\\b[^\\n]*(已交付|部分|未交付)", "m").test(scope); // 处置行＝行首（仅允许空白/列表符/表格竖线/加粗斜体装饰）即 Rn、处置词在同一行——括号说明再长也认，同时排除「- 下轮方向：R2…部分…」类中文散文行误命中
+  const rnGoneF = rnUnivF.filter((rn) => !rnRowF(rn, ledgerTailF));
   if (rnGoneF.length > 0) {
     await chief.ask<string>(
-      "逐句对账覆盖核查未过：账本终章缺少以下开局邮件 Rn 的处置标注：" + rnGoneF.join("、") + "——每条标 已交付/部分/未交付→证据位置，绝不省略（蒸发即漏需求），" + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit，返回一句话。",
+      "逐句对账覆盖核查未过：账本终章缺少以下开局邮件 Rn 的处置标注：" + rnGoneF.join("、") + "——每条一行、行首即 Rn（不加项目符号前缀）并以半角竖线或空格接 已交付/部分/未交付→证据位置，绝不省略（蒸发即漏需求），" + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit，返回一句话。",
     );
     try {
-      ledgerTailF = (await readRepo("Agents/ledger.md")).slice(-6000);
+      ledgerTailF = reconSliceF(await readRepo("Agents/ledger.md"));
     } catch {
       ledgerTailF = "";
     }
-    const stillGoneF = rnUnivF.filter((rn) => !(new RegExp("\\b" + rn + "\\b[^。]{0,60}(已交付|部分|未交付)")).test(ledgerTailF));
+    const stillGoneF = rnUnivF.filter((rn) => !rnRowF(rn, ledgerTailF));
     reconGap = stillGoneF.length === 0 ? "" : "逐句对账仍缺以下 Rn 的处置标注：" + stillGoneF.join("、");
     log(stillGoneF.length === 0 ? "逐句对账覆盖：补齐后通过" : "逐句对账覆盖仍缺 " + stillGoneF.length + " 条（" + stillGoneF.join("、") + "）——已如实记录");
   }
@@ -1738,22 +1806,23 @@ let evalResult = await chief.ask<EvalReport>(
   (round1FullMissing ? "【机械核查】第 1 轮无 FULL 级端到端数字——报告与稿件必须显式声明未验证。\n" : "") +
   "撰写《初步评估报告》：verdict（继续/转向/停止）、预期成功率（推理依据必须引用实验死亡率趋势与文献读者的新颖性核查结论（无死亡率趋势或读者缺席/失败时如实写明该依据缺失，以可用证据替代）；并明确标注『这是定性判断的数值化表达，非校准概率』）、创新性（引用最相近 3 篇工作与实质差异维度；无最相近 3 篇可引时如实写明）、影响力、继续做要注意的点（每条注明对应主张的证据范围——数据集与条件）、" +
   "reviewerQuotes（逐字引用每位审稿人结论，不得改写）、待答问题逐条（questionAnswers：问题原文→直接答案→证据位置；问「存在哪」时连形态一起答——是 raw 还是派生格式、有没有写出器）、自主决定清单（autonomousDecisions：决定→理由→若否决的后果→奥卡姆自评「增加复杂度还是删减」；凡增加复杂度的决定必须进这一节，不能只写账本；账本「期待项」节〔老板建议句〕逐条披露采纳状态——采纳的进对应节，未采纳的在此说明理由，绝不蒸发）、遗留与否决各设固定小节（deferred/declined，各带理由——记录在案的延后是决策而非遗漏，被否决的想法不得下轮重新提案；字段如实填写，无则空数组；两节内容落账本终章，不进报告正文）、与老板要求相悖的偏离逐条说明（deviations：偏离+原因+替代选择；无则空数组）、流程教训（processLessons：每条=规则+为什么+适用范围；老板采纳的教训持久化并随下次运行加载，被证伪的教训标记废弃）、给老板的建议（含仅老板能做的决策清单：账号、数据、资源类）。" +
-  "逐句对账收尾（内部事务）：开局邮件逐句清点的每句 Rn 逐条标注 已交付/部分/未交付→证据位置，写进账本终章与 Agents/claim_map.md 的对账列——绝不以对账表形式出现在老板邮件正文，没有条目支撑的「已落实」不算完成。这份报告是决策层文档，并作为一封新邮件追加到 LoopMail/ToBoss.md 头部（2026-11-05 老板邮件化体系：ToBoss.md＝总工交付邮件正本，新邮件插头部、倒序追加、旧邮件永不删改；docs/＝正式内容如稿件与 REPORT.ipynb；正式文件在邮件中以链接作附件引用）。报告开头=对老板想法（requirement 原话）的直接回答：先一句白话结论（值得深挖/转向/停止+为什么），再展开各节；报告必须有「卡在老板的环节」独立节（bossBlockers：需要老板决策/批复/提供的事项逐条白话说清——每条=什么事+为什么卡在老板+可选方向；没有就写「无」）。写作纪律（2026-11-05 老板原话＋2026-11-15 表达纪律，硬性）：去冗余的艺术——最少的汇报、最快让老板把握主线和全貌；内部术语与编号要么不出现，要么首次出现即给白话括注（「M36 定版三选一」式的裸奔编号是违规样例；呈批件/改进意见/待决条目一律四字段白话：现状、改法、预期收益、代价——实测 P1 同型：裸编号老板读不懂）；禁止与事实不符（数字与结论只引用命令输出与产物 manifest）；禁止堆砌代码段与路径指引（证据指针集中一节列，正文不堆路径）；一点只在一处说完整，绝不用「如上／见某节」式的跨节指代；优先简单句，语法规范、无歧义；用老板原话里的名词说话。不写过程流水账（第几次门禁通过、返修几轮、审稿几条——那些在账本）、每节开头一句结论、同一件事只说一次、以 ≤2 页为目标。链接写成老板点击即达的形式（从 LoopMail/ 解析且必须指向存在的文件）；目录型交付物链接其清单文件（manifest/README）并至少链接一张代表图，绝不给裸目录路径。验证通道全绿（selfcheck/CANARY 全过）=一句带过，不列验证数字、零 pytest/selfcheck/CANARY 字样；有红/豁免才逐项详写（现象＋影响＋处置——老板 2026-11-16 原话：有问题就写清楚问题，没问题就别写到邮件里）。写完落盘前自查一遍（单次修订，绝不循环重写）：开头一句直接回答老板的问题；卡在老板的环节单独成节且说清楚；无未括注的内部术语；正文零裸路径（文件一律可点链接形态，Agents/ 链接仅限白名单内的老板可读文档——与机械预检同一张清单）；链接全部可点击且指向存在的文件；全文简单句、无跨节指代。收尾同时整理交付（2026-11-05 老板规则，硬性；先全仓盘点历史冗余——包括此前各轮与各次运行遗留的——再动手，一律 git mv，绝不删除——删除文件是老板的动作）：①凡非最终产出需要的代码与文档（实验脚本、被替换的实现版本、草稿与中间报告等历史冗余，包括代码和文档）→ 直接 git mv 进 Agents/；②AI 生成且已成历史的文档→只把值得采纳且有意义的内容并入 ToBoss 最新邮件的交付清单表述，文档本体算作历史冗余 git mv 进 Agents/；③docs/ 只保留正式内容（稿件本体等），仓库根与 docs/ 不堆工作文件；④老板写入或提供的文件（LoopMail/FromBoss.md、docs/refs/ 论文库，以及开局简报「老板所有文件」节登记的其余文件）原样保留，绝不改动老板写下的内容；⑤LoopMail/ 下异于 ToBoss.md/FromBoss.md 的文件逐一判定归属——老板放置的文件名加前缀 FromBoss_ 并原样保留，agent 自己散落的按①②归位，拿不准的一律按老板放置处理；工作脚手架（账本、映射表、Agents/selfcheck.py、测试调试脚本、被证伪的历史）全部在 Agents/ 下。追加邮件到 LoopMail/ToBoss.md，" + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit。",
+  "逐句对账收尾（内部事务）：开局邮件逐句清点的每句 Rn 逐条标注 已交付/部分/未交付→证据位置，写进账本终章与 Agents/claim_map.md 的对账列——绝不以对账表形式出现在老板邮件正文，没有条目支撑的「已落实」不算完成。这份报告是决策层文档，并作为一封新邮件追加到 LoopMail/ToBoss.md 头部，标题行是单个 # 的一级标题并以「初步评估报告」起头——如「# 初步评估报告：<一句话主题>」，编排器按这一行核验落盘（2026-11-05 老板邮件化体系：ToBoss.md＝总工交付邮件正本，新邮件插头部、倒序追加、旧邮件永不删改；docs/＝正式内容如稿件与 REPORT.ipynb；正式文件在邮件中以链接作附件引用）。报告开头=对老板想法（requirement 原话）的直接回答：先一句白话结论（值得深挖/转向/停止+为什么），再展开各节；报告必须有「卡在老板的环节」独立节（bossBlockers：需要老板决策/批复/提供的事项逐条白话说清——每条=什么事+为什么卡在老板+可选方向；没有就写「无」）。写作纪律（2026-11-05 老板原话＋2026-11-15 表达纪律，硬性）：去冗余的艺术——最少的汇报、最快让老板把握主线和全貌；内部术语与编号要么不出现，要么首次出现即给白话括注（「M36 定版三选一」式的裸奔编号是违规样例；呈批件/改进意见/待决条目一律四字段白话：现状、改法、预期收益、代价——实测 P1 同型：裸编号老板读不懂）；禁止与事实不符（数字与结论只引用命令输出与产物 manifest）；禁止堆砌代码段与路径指引（证据指针集中一节列，正文不堆路径）；一点只在一处说完整，绝不用「如上／见某节」式的跨节指代；优先简单句，语法规范、无歧义；用老板原话里的名词说话。不写过程流水账（第几次门禁通过、返修几轮、审稿几条——那些在账本）、每节开头一句结论、同一件事只说一次、以 ≤2 页为目标。链接写成老板点击即达的形式（从 LoopMail/ 解析且必须指向存在的文件）；目录型交付物链接其清单文件（manifest/README）并至少链接一张代表图，绝不给裸目录路径。验证通道全绿（selfcheck/CANARY 全过）=一句带过，不列验证数字、零 pytest/selfcheck/CANARY 字样；有红/豁免才逐项详写（现象＋影响＋处置——老板 2026-11-16 原话：有问题就写清楚问题，没问题就别写到邮件里）。写完落盘前自查一遍（单次修订，绝不循环重写）：开头一句直接回答老板的问题；卡在老板的环节单独成节且说清楚；无未括注的内部术语；正文零裸路径（文件一律可点链接形态，Agents/ 链接仅限白名单内的老板可读文档——与机械预检同一张清单）；链接全部可点击且指向存在的文件；全文简单句、无跨节指代。收尾同时整理交付（2026-11-05 老板规则，硬性；先全仓盘点历史冗余——包括此前各轮与各次运行遗留的——再动手，一律 git mv，绝不删除——删除文件是老板的动作）：①凡非最终产出需要的代码与文档（实验脚本、被替换的实现版本、草稿与中间报告等历史冗余，包括代码和文档）→ 直接 git mv 进 Agents/；②AI 生成且已成历史的文档→只把值得采纳且有意义的内容并入 ToBoss 最新邮件的交付清单表述，文档本体算作历史冗余 git mv 进 Agents/；③docs/ 只保留正式内容（稿件本体等），仓库根与 docs/ 不堆工作文件；④老板写入或提供的文件（LoopMail/FromBoss.md、docs/refs/ 论文库，以及开局简报「老板所有文件」节登记的其余文件）原样保留，绝不改动老板写下的内容；⑤LoopMail/ 下异于 ToBoss.md/FromBoss.md 的文件逐一判定归属——老板放置的文件名加前缀 FromBoss_ 并原样保留，agent 自己散落的按①②归位，拿不准的一律按老板放置处理；工作脚手架（账本、映射表、Agents/selfcheck.py、测试调试脚本、被证伪的历史）全部在 Agents/ 下。追加邮件到 LoopMail/ToBoss.md，" + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit。",
 );
+const EVAL_LANDED_RE = /^#[ \t]*(?:(?:交付)?邮件[ \t]*[0-9]*[ \t]*[｜|:：·（(-]?[ \t]*)?[《【"“「（(]?[ \t]*初步评估报告/m; // 单个 # 标题行以「初步评估报告」起头（可带「交付邮件 N｜」一类邮件信封前缀，括号可有可无；##+ 子标题、正文提及与标题中段才出现的关键词都不算）
 let evalOnDisk = "";
 try {
   evalOnDisk = await readRepo("LoopMail/ToBoss.md");
 } catch {
   evalOnDisk = "";
 }
-if (!/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000))) {
-  await chief.ask<string>("评估报告未落盘（LoopMail/ToBoss.md 头部未见《初步评估报告》邮件）：把报告作为新邮件插入 LoopMail/ToBoss.md 头部（正文零裸路径、链接可点——与机械预检同一张清单）并 " + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit，返回一句话。");
+if (!EVAL_LANDED_RE.test(evalOnDisk.slice(0, 2000))) {
+  await chief.ask<string>("评估报告未落盘（LoopMail/ToBoss.md 头部未见以「初步评估报告」起头的单 # 标题行）：把报告作为新邮件插入 LoopMail/ToBoss.md 头部，标题行必须是单个 # 的一级标题并以「初步评估报告」起头，如「# 初步评估报告：<一句话主题>」；此前的邮件若只是标题行不合规，新邮件一句话指向它即可（如「完整报告载于本文件前序邮件」，勿写「见下方」等跨节指代词），不重写内容（正文零裸路径、链接可点——与机械预检同一张清单）并 " + SGC + " add <本轮改动文件逐个显式路径>（add 前逐文件过一遍隐私自查：扫私钥块、令牌/密钥赋值行、带凭据的 URL、连接串密码——命中即剔除该文件并在返回中上报老板，绝不提交） && " + SGC + " commit，返回一句话。");
   try {
     evalOnDisk = await readRepo("LoopMail/ToBoss.md");
   } catch {
     evalOnDisk = "";
   }
-  if (!/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000))) log("评估报告补写后仍未落盘——如实记录");
+  if (!EVAL_LANDED_RE.test(evalOnDisk.slice(0, 2000))) log("评估报告补写后仍未落盘——如实记录");
 }
 // 疑问句防蒸发（机械）：老板原话含疑问而报告没有答案即视为漏需求——补答一次，仍缺则如实记录
 const askedQ = ((idea + " " + focus + " " + closingBossNoteR).match(/？|\?/g) || []).length;
@@ -1815,7 +1884,7 @@ if (push0.target !== "" && branchR !== "") {
 const md = [
   "# 初步评估报告",
   "",
-  (/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000)) ? "正本：LoopMail/ToBoss.md 最新邮件（本件为随运行的投递副本）" : "⚠ 正本未落盘（补写失败）——本件为唯一交付表述"),
+  (EVAL_LANDED_RE.test(evalOnDisk.slice(0, 2000)) ? "正本：LoopMail/ToBoss.md 最新邮件（本件为随运行的投递副本）" : "⚠ 正本未落盘（补写失败）——本件为唯一交付表述"),
   "",
   "requirement：" + idea,
   "",
@@ -1849,7 +1918,7 @@ const md = [
   "---",
   "说明：预期成功率是定性判断的数值化表达，非校准概率；审稿人原话未经改写，可能与总判断不一致。",
 ].join("\n");
-await artifact.markdown("report", md, { title: "初步评估报告（投递副本）", description: (/^#[ \t]*[《【"“「（(]?\s*初步评估报告/m.test(evalOnDisk.slice(0, 2000)) ? "正本在 LoopMail/ToBoss.md 最新邮件" : "⚠ 正本未落盘（补写失败）——本副本为唯一交付表述") + "；" + (bossStopR ? "老板停点：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" + (bossBreakR ? "（另：口头停机条件已满足——原话见报告与账本末轮行）" : "") : bossBreakR ? "老板停机条件满足：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" : (startRound > rounds ? "全部 " + rounds + " 轮此前已完成（全完成续跑复核）的 go/no-go 评估" : rounds + " 轮硬停后的 go/no-go 评估")), primary: true });
+await artifact.markdown("report", md, { title: "初步评估报告（投递副本）", description: (EVAL_LANDED_RE.test(evalOnDisk.slice(0, 2000)) ? "正本在 LoopMail/ToBoss.md 最新邮件" : "⚠ 正本未落盘（补写失败）——本副本为唯一交付表述") + "；" + (bossStopR ? "老板停点：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" + (bossBreakR ? "（另：口头停机条件已满足——原话见报告与账本末轮行）" : "") : bossBreakR ? "老板停机条件满足：计划 " + rounds + " 轮实际执行 " + rows.length + " 轮即停的 go/no-go 评估" : (startRound > rounds ? "全部 " + rounds + " 轮此前已完成（全完成续跑复核）的 go/no-go 评估" : rounds + " 轮硬停后的 go/no-go 评估")), primary: true });
 
 return {
   conclusion: evalResult.advice,

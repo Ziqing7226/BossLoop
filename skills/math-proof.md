@@ -1,6 +1,6 @@
 # Skill: Math Proof
 
-Machine-checked theorem proving for the research loop, on Lean 4 + Mathlib. Consumed by the Research Iteration Loop: the Algorithm Engineer formalizes and proves during derivation, the Researcher re-verifies manuscript proofs at writing time, reviewers attack statement fidelity at review time — the Chief judges when to formalize (§1) and the Test Engineer re-runs the gate in the selfcheck (§4). Companion skills: [paper-writing.md](paper-writing.md) (how to write what you proved), [paper-search.md](paper-search.md) (how to find what others proved). Usable standalone.
+Machine-checked theorem proving for the research loop, on Lean 4 + Mathlib. Consumed by the Research Iteration Loop: the Development Engineer formalizes and proves during derivation, the Researcher re-verifies manuscript proofs at writing time, reviewers attack statement fidelity at review time — the Chief judges when to formalize (§1) and the Test Engineer re-runs the gate in the selfcheck (§4). Companion skills: [paper-writing.md](paper-writing.md) (how to write what you proved), [paper-search.md](paper-search.md) (how to find what others proved). Usable standalone.
 
 ---
 
