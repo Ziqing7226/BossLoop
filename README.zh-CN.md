@@ -6,7 +6,7 @@
 
 *无论你的员工有多强，你都需要一个好的组织——模型进化给你更强的员工，好的组织让长程任务行稳致远。*
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v1.1.1-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -28,7 +28,7 @@ bossloop 是两个开源 Agent 工作流，为一个会话装不下的长任务�
 
 每一轮都在一种模式下运行，三种模式共用同一套轮内流程（发卡→执行→独立验证→门禁→记账）：
 
-- **分析**：调研员先把该方向的高质量文献应检尽检（以搜索日志为证）；研究员再回到原文做批判性整理——论文的说法不当事实，点出值得你亲自读的论文。
+- **分析**：调研员检索文献、认清事实（以搜索日志为证）；研究员结合调研事实形成观点、回应你的任务——批判首先落在自己形成的观点上，对论文结论保持默认怀疑——点出值得你亲自读的论文。
 - **实验**：研究员做实验，数字只出自完整对比；测试工程师独立验证。
 - **撰写**：修订稿件；上一轮审稿意见需要新实验才能回答的，由总工对照你的原话裁决是否做实验答复。
 

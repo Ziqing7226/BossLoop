@@ -6,7 +6,7 @@
 
 *No matter how strong your AI employees get, you need a good organization — stronger models give you stronger employees; a good organization keeps long-horizon work steady.*
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v1.1.1-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -28,7 +28,7 @@ bossloop is two open-source agent workflows built for tasks too long for one ses
 
 Every round runs in one mode, and all three share the same round (cards → work → independent verification → gate → ledger):
 
-- **Analysis** — the Scout first retrieves every high-quality source the direction deserves (search log as proof); the Researcher then reads the originals critically — a paper's claims are not taken as fact, and the papers worth your own reading are named.
+- **Analysis** — the Scout retrieves and pins down the facts (search log as proof); the Researcher then forms viewpoints that answer your task on those facts — the critique lands on its own reasoning, while the papers' conclusions stay under a default skepticism — and the papers worth your own reading are named.
 - **Experiment** — the Researcher runs experiments; numbers come only from full comparisons; the Test Engineer verifies independently.
 - **Writing** — the manuscript is revised, and the previous round's reviews get experiment responses where the Chief, ruling on the standard of your words, calls for them.
 
