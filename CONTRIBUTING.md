@@ -32,7 +32,7 @@ This file is the boss's standing word for anyone advancing the project in the bo
 
 ## Repository constraints
 
-**M1** One advance, one commit, with a self-explanatory message. The version is unified in all nine defined places (citation, two README badges, four SPEC headers — the English originals and their Chinese translations — and two implementation descriptions) and bumps in the rightmost digit.
+**M1** One advance, one commit, with a self-explanatory message. The version is unified in all nine defined places (citation, two README badges, four SPEC headers — the English originals and their Chinese translations — and two implementation descriptions) and follows semantic versioning: the rightmost digit for hardening and fixes, the middle digit for feature additions, the left for breaking changes.
 
 **M2** Where a document exists in both languages (the READMEs, each SPEC with its Chinese translation), Chinese and English change in the same pass and are verified by a paired checklist — one row per sentence, one column per language — never file by file. Implementation templates ship in Chinese only; each English SPEC stays the core, its Chinese translation exists to serve Chinese users.
 

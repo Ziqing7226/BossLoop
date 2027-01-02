@@ -6,7 +6,7 @@ The execution-time discipline for systematic surveys — the process side of lit
 
 ## 0. The one doctrine
 
-**A stage is done when its artifacts exist on disk and pass the gate — not when the agent feels it is done.** Every skipped stage is invisible immediately and expensive later: a synthesis built on abstracts only, a novelty claim rested on one query, a report that cites a preprint as if peer-reviewed. The gate makes progress falsifiable — artifacts or it did not happen.
+**A stage is done when its artifacts exist on disk and pass the gate — not when the agent feels it is done.** Every skipped stage is invisible immediately and expensive later: a synthesis built on abstracts only, a novelty claim rested on one query, a report that cites a preprint as if peer-reviewed. The gate makes progress falsifiable — artifacts or it did not happen. The roles may differ per stage — one role plans and retrieves, another triages, others read in parallel — the gates bind the artifacts, never who wrote them.
 
 ## 1. Phase gates (staged advance)
 

@@ -6,7 +6,7 @@
 
 *No matter how strong your AI employees get, you need a good organization — stronger models give you stronger employees; a good organization keeps long-horizon work steady.*
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![Validated on ZCode](https://img.shields.io/badge/validated%20on-ZCode-orange)
 [![Docs](https://img.shields.io/badge/docs-中文-red)](README.zh-CN.md)
@@ -21,8 +21,18 @@ bossloop is two open-source agent workflows built for tasks too long for one ses
 
 | Workflow | What it does | Protocol |
 |---|---|---|
-| **Idea Validation & Research Iteration** | Start from a rough idea. A few rounds of iteration, then blind review, then decide whether it deserves three months — when the answer is yes, keep iterating. | [Research Iteration Loop](research-iteration-loop/SPEC.md) |
+| **Idea Validation & Research Iteration** | Rounds run in modes you choose — analysis, experiment, writing — with blind review at every mode switch. Judge an idea in a few rounds, survey a direction, run a small project end to end, write a survey paper, or take over the experiments or the manuscript of an ongoing project. | [Research Iteration Loop](research-iteration-loop/SPEC.md) |
 | **Engineering Development** | Give it a requirement. Get back a tested, zero-warning, pushed implementation — one honest round at a time. | [Robust Engineering Loop](robust-engineering-loop/SPEC.md) |
+
+### The three modes of the research loop
+
+Every round runs in one mode, and all three share the same round (cards → work → independent verification → gate → ledger):
+
+- **Analysis** — the Scout first retrieves every high-quality source the direction deserves (search log as proof); the Researcher then reads the originals critically — a paper's claims are not taken as fact, and the papers worth your own reading are named.
+- **Experiment** — the Researcher runs experiments; numbers come only from full comparisons; the Test Engineer verifies independently.
+- **Writing** — the manuscript is revised, and the previous round's reviews get experiment responses where the Chief, ruling on the standard of your words, calls for them.
+
+Set the per-round sequence with the `modes` argument; a single mode repeats for as many rounds as you ask, and `rounds` left unset equals the sequence's length. The sequence is the job: `analysis,experiment,experiment` gives a quick verdict on an idea; several analysis rounds survey a direction; an `analysis,experiment,writing` sequence stretched over more rounds runs a small project end to end; analysis plus writing rounds writes a survey paper; pure experiment rounds take over an ongoing project's experimental push; pure writing rounds take over its manuscript. Blind review sits at every mode switch.
 
 **Validation is not a dead end.** When the evaluation report says *continue*, rerun with your decision — the loop keeps iterating your research.
 
@@ -71,7 +81,7 @@ The Research Iteration Loop distills lessons from these research-agent systems �
 - [allenai/codescientist](https://github.com/allenai/codescientist) — staged execution (pilot → full) and outcome counting
 - [llnl/open-ai-co-scientist](https://github.com/llnl/open-ai-co-scientist) — hypothesis ranking and proximity analysis
 - [Ahren09/AgentReview](https://github.com/Ahren09/AgentReview) — quantified reviewer biases that motivated the blind-review discipline
-- [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill) — award-paper writing rules that govern the Researcher role
+- [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill) — award-paper writing rules that govern the Writer role
 - [ScientistTwo](https://scientist-two.github.io/) ([arXiv:2609.19644](https://arxiv.org/abs/2609.19644)) — the evidence-attribution discipline (discriminative evidence, an eval-surface fingerprint, failure triage, evidence-backed rebuttals) draws on the ScientistTwo paper
 - [leanprover/skills](https://github.com/leanprover/skills) & [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills) — machine-checked math proofs: the one-step-at-a-time proving discipline and the axiom doctrine (a proof counts only with zero sorries and standard axioms only) behind the math-proof skill
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) — the seven-mode research failure-mode sweep behind the research-integrity skill: research failures look like competent work, so each mode is ruled out explicitly

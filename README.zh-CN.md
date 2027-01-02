@@ -6,7 +6,7 @@
 
 *无论你的员工有多强，你都需要一个好的组织——模型进化给你更强的员工，好的组织让长程任务行稳致远。*
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](CITATION.cff)
+[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](CITATION.cff)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20Apache--2.0-green)](LICENSE)
 ![已在 ZCode 验证](https://img.shields.io/badge/%E5%B7%B2%E5%9C%A8%20ZCode%20%E9%AA%8C%E8%AF%81-orange)
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
@@ -21,8 +21,18 @@ bossloop 是两个开源 Agent 工作流，为一个会话装不下的长任务�
 
 | 工作流 | 它做什么 | 协议 |
 |---|---|---|
-| **观点验证与科研迭代** | 从一个粗糙的想法出发，迭代几轮之后盲审，再决定要不要投入三个月——答案是值得，就继续迭代下去。 | [科研迭代循环](research-iteration-loop/SPEC.md) |
+| **观点验证与科研迭代** | 每轮在你选定的模式下运行——分析、实验、撰写——模式切换处盲审。几轮快速判断一个想法、多轮辨析一个方向、端到端跑完一个小项目、写一篇综述，或在项目中期接管实验推进、接手写稿环节。 | [科研迭代循环](research-iteration-loop/SPEC.md) |
 | **工程开发** | 给它一条开发要求，还你一份已测试、零警告、已推送的实现——每一轮都诚实地推进。 | [鲁棒工程循环](robust-engineering-loop/SPEC.md) |
+
+### 科研迭代循环的三种模式
+
+每一轮都在一种模式下运行，三种模式共用同一套轮内流程（发卡→执行→独立验证→门禁→记账）：
+
+- **分析**：调研员先把该方向的高质量文献应检尽检（以搜索日志为证）；研究员再回到原文做批判性整理——论文的说法不当事实，点出值得你亲自读的论文。
+- **实验**：研究员做实验，数字只出自完整对比；测试工程师独立验证。
+- **撰写**：修订稿件；上一轮审稿意见需要新实验才能回答的，由总工对照你的原话裁决是否做实验答复。
+
+用 `modes` 参数指定逐轮序列；单模式按你要的轮数重复，`rounds` 不传时等于序列长度。序列即用途：`analysis,experiment,experiment` 几轮快速判断一个想法行不行；多轮 `analysis` 辨析一个研究方向；`analysis,experiment,writing` 拉长轮数端到端完成一个小项目；`analysis` 配 `writing` 多轮写一篇综述；纯 `experiment` 多轮在项目中期接管实验推进；纯 `writing` 多轮接手写稿环节。模式切换处盲审开庭。
 
 **验证不是终点。**当评估报告说「继续」，带着你的决策重跑即可——循环继续推进你的研究。
 
@@ -71,7 +81,7 @@ cp robust-engineering-loop/implementations/zcode/robust-engineering-loop.dwf.ts 
 - [allenai/codescientist](https://github.com/allenai/codescientist)——分级执行（pilot → full）与结论计数
 - [llnl/open-ai-co-scientist](https://github.com/llnl/open-ai-co-scientist)——假设排名与相似度分析
 - [Ahren09/AgentReview](https://github.com/Ahren09/AgentReview)——量化的审稿偏差，促成盲审纪律
-- [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill)——约束研究员角色的获奖论文写作规则
+- [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill)——约束撰稿人角色的获奖论文写作规则
 - [ScientistTwo](https://scientist-two.github.io/)（[arXiv:2609.19644](https://arxiv.org/abs/2609.19644)）——科研迭代循环的证据归因纪律（区分性证据、协议面指纹、失败三分类、以证据闭环的审稿回应）借鉴自 ScientistTwo 论文
 - [leanprover/skills](https://github.com/leanprover/skills) 与 [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills)——机器验证的数学证明：math-proof skill 背后的一步一验证明纪律与公理教义（零 sorry 且仅标准公理才算证明）
 - [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)——research-integrity skill 背后的七类科研失效模式扫描：科研失效看起来像合格的工作，所以逐类显式排除
